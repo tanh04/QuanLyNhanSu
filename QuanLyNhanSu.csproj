@@ -335,5 +335,11 @@
   <ItemGroup>
     <None Include="Resources\changes1.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cross-mark1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\research1.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

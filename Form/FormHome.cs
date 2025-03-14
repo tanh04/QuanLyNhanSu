@@ -10,7 +10,8 @@ namespace QuanLyNhanSu
         FormDashboard dashboard;
         FromChucVu chucVu;
         FormNhanVien nhanVien;
-        //FormThemNhanVien themNV;
+        FormPhongBan phongBan;
+        FormTrinhDo trinhDo;
 
 
         public FormHome()
@@ -218,6 +219,48 @@ namespace QuanLyNhanSu
         private void NhanVien_FormClosed(object sender, FormClosedEventArgs e)
         {
             nhanVien = null;
+        }
+
+        private void btn_PhongBan_Click(object sender, EventArgs e)
+        {
+            if (phongBan == null)
+            {
+                phongBan = new FormPhongBan();
+                phongBan.FormClosed += PhongBan_FormClosed;
+                phongBan.MdiParent = this;
+                phongBan.Dock = DockStyle.Fill;
+                phongBan.Show();
+            }
+            else
+            {
+                phongBan.Activate();
+            }
+        }
+
+        private void PhongBan_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            phongBan = null;
+        }
+
+        private void btn_TrinhDo_Click(object sender, EventArgs e)
+        {
+            if (phongBan == null)
+            {
+                trinhDo = new FormTrinhDo();
+                trinhDo.FormClosed += TrinhDo_FormClosed;
+                trinhDo.MdiParent = this;
+                trinhDo.Dock = DockStyle.Fill;
+                trinhDo.Show();
+            }
+            else
+            {
+                trinhDo.Activate();
+            }
+        }
+
+        private void TrinhDo_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            trinhDo = null;
         }
     }
 }
