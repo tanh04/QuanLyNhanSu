@@ -48,6 +48,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Connection\Connection.cs" />
+    <Compile Include="Form\FormPhongBan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\FormPhongBan.Designer.cs">
+      <DependentUpon>FormPhongBan.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form\FormSuaNhanVien.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -108,12 +114,21 @@
     <Compile Include="Form\FromChucVu.Designer.cs">
       <DependentUpon>FromChucVu.cs</DependentUpon>
     </Compile>
+    <Compile Include="Form\FormTrinhDo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\FormTrinhDo.Designer.cs">
+      <DependentUpon>FormTrinhDo.cs</DependentUpon>
+    </Compile>
     <Compile Include="Function\Modify.cs" />
     <Compile Include="OOP\mdiProperties.cs" />
     <Compile Include="OOP\NhanVien.cs" />
     <Compile Include="OOP\TaiKhoan.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Form\FormPhongBan.resx">
+      <DependentUpon>FormPhongBan.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form\DangKy.resx">
       <DependentUpon>DangKy.cs</DependentUpon>
     </EmbeddedResource>
@@ -137,6 +152,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Form\FromChucVu.resx">
       <DependentUpon>FromChucVu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\FormTrinhDo.resx">
+      <DependentUpon>FormTrinhDo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form\QuenMatKhau.resx">
       <DependentUpon>QuenMatKhau.cs</DependentUpon>
