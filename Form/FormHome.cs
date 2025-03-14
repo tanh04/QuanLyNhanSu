@@ -10,7 +10,8 @@ namespace QuanLyNhanSu
         FormDashboard dashboard;
         FromChucVu chucVu;
         FormNhanVien nhanVien;
-        
+        //FormThemNhanVien themNV;
+
 
         public FormHome()
         {
@@ -24,6 +25,7 @@ namespace QuanLyNhanSu
             this.SetBevel(false);
             Controls.OfType<MdiClient>().FirstOrDefault().BackColor = Color.FromArgb(232, 234, 237);
         }
+
 
         // Trạng thái mở rộng của các danh mục
         bool manageExpand = false;

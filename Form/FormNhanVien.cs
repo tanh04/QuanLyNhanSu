@@ -12,6 +12,8 @@ namespace QuanLyNhanSu
 {
     public partial class FormNhanVien: Form
     {
+        FormThemNhanVien themNV;
+        FormSuaNhanVien suaNV;
         public FormNhanVien()
         {
             InitializeComponent();
@@ -36,6 +38,46 @@ namespace QuanLyNhanSu
 
         }
 
-        
+        private void btn_Them_Click(object sender, EventArgs e)
+        {
+            if (themNV == null)
+            {
+                themNV = new FormThemNhanVien();
+                themNV.FormClosed += ThemNV_FormClosed;
+                //themNV.MdiParent = this;
+                themNV.Dock = DockStyle.Fill; // Form sẽ chiếm toàn bộ vùng làm việc
+                themNV.Show();
+            }
+            else
+            {
+                themNV.Activate();
+            }
+        }
+
+        private void ThemNV_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            themNV = null;
+        }
+
+        private void btn_Sua_Click(object sender, EventArgs e)
+        {
+            if (suaNV == null)
+            {
+                suaNV = new FormSuaNhanVien();
+                suaNV.FormClosed += SuaNV_FormClosed;
+                //themNV.MdiParent = this;
+                suaNV.Dock = DockStyle.Fill; // Form sẽ chiếm toàn bộ vùng làm việc
+                suaNV.Show();
+            }
+            else
+            {
+                suaNV.Activate();
+            }
+        }
+
+        private void SuaNV_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            suaNV = null;
+        }
     }
 }

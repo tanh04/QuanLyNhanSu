@@ -58,7 +58,7 @@
             this.label4 = new System.Windows.Forms.Label();
             this.textBox8 = new System.Windows.Forms.TextBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.button2 = new System.Windows.Forms.Button();
+            this.btn_CapNhat = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.button1 = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
@@ -327,7 +327,7 @@
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel1.Controls.Add(this.button2);
+            this.panel1.Controls.Add(this.btn_CapNhat);
             this.panel1.Controls.Add(this.dateTimePicker2);
             this.panel1.Controls.Add(this.comboBox7);
             this.panel1.Controls.Add(this.comboBox6);
@@ -365,22 +365,23 @@
             this.panel1.Size = new System.Drawing.Size(1130, 500);
             this.panel1.TabIndex = 36;
             // 
-            // button2
+            // btn_CapNhat
             // 
-            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(136)))), ((int)(((byte)(25)))));
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.button2.Image = global::QuanLyNhanSu.Properties.Resources.changes1;
-            this.button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button2.Location = new System.Drawing.Point(958, 447);
-            this.button2.Margin = new System.Windows.Forms.Padding(4);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(131, 35);
-            this.button2.TabIndex = 48;
-            this.button2.Text = "      Cập nhật";
-            this.button2.UseVisualStyleBackColor = false;
+            this.btn_CapNhat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(136)))), ((int)(((byte)(25)))));
+            this.btn_CapNhat.FlatAppearance.BorderSize = 0;
+            this.btn_CapNhat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_CapNhat.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_CapNhat.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.btn_CapNhat.Image = global::QuanLyNhanSu.Properties.Resources.changes1;
+            this.btn_CapNhat.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_CapNhat.Location = new System.Drawing.Point(958, 447);
+            this.btn_CapNhat.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_CapNhat.Name = "btn_CapNhat";
+            this.btn_CapNhat.Size = new System.Drawing.Size(131, 35);
+            this.btn_CapNhat.TabIndex = 48;
+            this.btn_CapNhat.Text = "      Cập nhật";
+            this.btn_CapNhat.UseVisualStyleBackColor = false;
+         
             // 
             // pictureBox1
             // 
@@ -431,7 +432,7 @@
 
         #endregion
 
-        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button btn_CapNhat;
         private System.Windows.Forms.DateTimePicker dateTimePicker2;
         private System.Windows.Forms.ComboBox comboBox7;
         private System.Windows.Forms.ComboBox comboBox6;
