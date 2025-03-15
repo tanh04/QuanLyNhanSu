@@ -17,8 +17,9 @@ namespace QuanLyNhanSu
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             //Application.Run(new FormNhanVien());
+            //Application.Run(new FormHome());
             Application.Run(new FormHome());
-            //Application.Run(new FormSuaNhanVien());
+            //Application.Run(new FormBaoHiem());
         }
     }
 }

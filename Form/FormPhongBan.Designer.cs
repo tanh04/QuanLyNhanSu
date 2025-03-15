@@ -40,12 +40,14 @@
             // 
             // panel1
             // 
+            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.Controls.Add(this.btn_TimKiem);
             this.panel1.Controls.Add(this.txtPhongBan);
             this.panel1.Controls.Add(this.dgvPhongBan);
             this.panel1.Location = new System.Drawing.Point(12, 12);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(581, 250);
+            this.panel1.Size = new System.Drawing.Size(506, 249);
             this.panel1.TabIndex = 3;
             // 
             // btn_TimKiem
@@ -57,7 +59,7 @@
             this.btn_TimKiem.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.btn_TimKiem.Image = global::QuanLyNhanSu.Properties.Resources.research1;
             this.btn_TimKiem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_TimKiem.Location = new System.Drawing.Point(332, 13);
+            this.btn_TimKiem.Location = new System.Drawing.Point(312, 16);
             this.btn_TimKiem.Name = "btn_TimKiem";
             this.btn_TimKiem.Size = new System.Drawing.Size(138, 35);
             this.btn_TimKiem.TabIndex = 2;
@@ -66,9 +68,10 @@
             // 
             // txtPhongBan
             // 
-            this.txtPhongBan.Location = new System.Drawing.Point(12, 21);
+            this.txtPhongBan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPhongBan.Location = new System.Drawing.Point(56, 24);
             this.txtPhongBan.Name = "txtPhongBan";
-            this.txtPhongBan.Size = new System.Drawing.Size(303, 22);
+            this.txtPhongBan.Size = new System.Drawing.Size(250, 22);
             this.txtPhongBan.TabIndex = 0;
             // 
             // dgvPhongBan
@@ -78,11 +81,11 @@
             this.dgvPhongBan.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.MaPB,
             this.TenPB});
-            this.dgvPhongBan.Location = new System.Drawing.Point(12, 74);
+            this.dgvPhongBan.Location = new System.Drawing.Point(56, 73);
             this.dgvPhongBan.Name = "dgvPhongBan";
             this.dgvPhongBan.RowHeadersWidth = 51;
             this.dgvPhongBan.RowTemplate.Height = 24;
-            this.dgvPhongBan.Size = new System.Drawing.Size(542, 150);
+            this.dgvPhongBan.Size = new System.Drawing.Size(366, 150);
             this.dgvPhongBan.TabIndex = 1;
             // 
             // MaPB
@@ -103,7 +106,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(607, 273);
+            this.ClientSize = new System.Drawing.Size(543, 295);
             this.ControlBox = false;
             this.Controls.Add(this.panel1);
             this.Name = "FormPhongBan";

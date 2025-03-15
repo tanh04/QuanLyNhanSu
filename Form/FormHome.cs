@@ -8,10 +8,19 @@ namespace QuanLyNhanSu
     public partial class FormHome : Form
     {
         FormDashboard dashboard;
+        //Quản lý
         FromChucVu chucVu;
         FormNhanVien nhanVien;
         FormPhongBan phongBan;
         FormTrinhDo trinhDo;
+        //Nhân sự
+        FormChamCong chamCong;
+        FormTinhLuong tinhLuong;
+        //Điều khoản
+        FormHopDong hopDong;
+        FormBaoHiem baoHiem;
+        FormThuong thuong;
+        FormPhat phat;
 
 
         public FormHome()
@@ -242,12 +251,12 @@ namespace QuanLyNhanSu
             phongBan = null;
         }
 
-        private void btn_TrinhDo_Click(object sender, EventArgs e)
+        private void btn_TrinhDo_Click_1(object sender, EventArgs e)
         {
-            if (phongBan == null)
+            if (trinhDo == null)
             {
                 trinhDo = new FormTrinhDo();
-                trinhDo.FormClosed += TrinhDo_FormClosed;
+                trinhDo.FormClosed += TrinhDo_FormClosed1;
                 trinhDo.MdiParent = this;
                 trinhDo.Dock = DockStyle.Fill;
                 trinhDo.Show();
@@ -257,10 +266,137 @@ namespace QuanLyNhanSu
                 trinhDo.Activate();
             }
         }
-
-        private void TrinhDo_FormClosed(object sender, FormClosedEventArgs e)
+        private void TrinhDo_FormClosed1(object sender, FormClosedEventArgs e)
         {
             trinhDo = null;
+        }
+
+
+        private void btn_ChamCong_Click(object sender, EventArgs e)
+        {
+            if (chamCong == null)
+            {
+                chamCong = new FormChamCong();
+                chamCong.FormClosed += ChamCong_FormClosed;
+                chamCong.MdiParent = this;
+                chamCong.Dock = DockStyle.Fill;
+                chamCong.Show();
+            }
+            else
+            {
+                chamCong.Activate();
+            }
+        }
+        private void ChamCong_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            chamCong = null;
+        }
+
+        private void btn_TinhLuong_Click(object sender, EventArgs e)
+        {
+            if (tinhLuong == null)
+            {
+                tinhLuong = new FormTinhLuong();
+                tinhLuong.FormClosed += TinhLuong_FormClosed;
+                tinhLuong.MdiParent = this;
+                tinhLuong.Dock = DockStyle.Fill;
+                tinhLuong.Show();
+            }
+            else
+            {
+                tinhLuong.Activate();
+            }
+        }
+
+        private void TinhLuong_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            tinhLuong = null;
+        }
+
+        
+
+        private void HopDong_Click(object sender, EventArgs e)
+        {
+            if (hopDong == null)
+            {
+                hopDong = new FormHopDong();
+                hopDong.FormClosed += HopDong_FormClosed;
+                hopDong.MdiParent = this;
+                hopDong.Dock = DockStyle.Fill;
+                hopDong.Show();
+            }
+            else
+            {
+                hopDong.Activate();
+            }
+        }
+
+        private void HopDong_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            hopDong = null;
+        }
+
+        private void btn_BaoHiem_Click(object sender, EventArgs e)
+        {
+            if (baoHiem == null)
+            {
+                baoHiem = new FormBaoHiem();
+                baoHiem.FormClosed += BaoHiem_FormClosed;
+                baoHiem.MdiParent = this;
+                baoHiem.Dock = DockStyle.Fill;
+                baoHiem.Show();
+            }
+            else
+            {
+                baoHiem.Activate();
+            }
+        }
+
+        private void BaoHiem_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            baoHiem = null;
+        }
+
+        private void btn_Thuong_Click(object sender, EventArgs e)
+        {
+            if (thuong == null)
+            {
+                thuong = new FormThuong();
+                thuong.FormClosed += Thuong_FormClosed;
+                thuong.MdiParent = this;
+                thuong.Dock = DockStyle.Fill;
+                thuong.Show();
+            }
+            else
+            {
+                thuong.Activate();
+            }
+        }
+
+        private void Thuong_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            thuong = null;
+        }
+
+        private void btn_Phat_Click(object sender, EventArgs e)
+        {
+            if (phat == null)
+            {
+                phat = new FormPhat();
+                phat.FormClosed += Phat_FormClosed;
+                phat.MdiParent = this;
+                phat.Dock = DockStyle.Fill;
+                phat.Show();
+            }
+            else
+            {
+                phat.Activate();
+            }
+        }
+
+        private void Phat_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            phat = null;
         }
     }
 }

@@ -61,14 +61,14 @@
             this.btn_NhanVien = new System.Windows.Forms.Button();
             this.btn_TrinhDo = new System.Windows.Forms.Button();
             this.btn_employee = new System.Windows.Forms.Button();
-            this.button10 = new System.Windows.Forms.Button();
-            this.button9 = new System.Windows.Forms.Button();
+            this.btn_ChamCong = new System.Windows.Forms.Button();
+            this.btn_TinhLuong = new System.Windows.Forms.Button();
             this.btn_clause = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
+            this.btn_HopDong = new System.Windows.Forms.Button();
             this.button8 = new System.Windows.Forms.Button();
-            this.button12 = new System.Windows.Forms.Button();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button7 = new System.Windows.Forms.Button();
+            this.btn_BaoHiem = new System.Windows.Forms.Button();
+            this.btn_Thuong = new System.Windows.Forms.Button();
+            this.btn_Phat = new System.Windows.Forms.Button();
             this.btn_ThongKe = new System.Windows.Forms.Button();
             this.btn_home = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
@@ -141,7 +141,7 @@
             this.manageContainer.Location = new System.Drawing.Point(0, 55);
             this.manageContainer.Margin = new System.Windows.Forms.Padding(0);
             this.manageContainer.Name = "manageContainer";
-            this.manageContainer.Size = new System.Drawing.Size(210, 271);
+            this.manageContainer.Size = new System.Drawing.Size(210, 49);
             this.manageContainer.TabIndex = 10;
             // 
             // panel6
@@ -202,10 +202,10 @@
             this.employeeContainer.Controls.Add(this.panel12);
             this.employeeContainer.Controls.Add(this.panel11);
             this.employeeContainer.Controls.Add(this.panel10);
-            this.employeeContainer.Location = new System.Drawing.Point(0, 326);
+            this.employeeContainer.Location = new System.Drawing.Point(0, 104);
             this.employeeContainer.Margin = new System.Windows.Forms.Padding(0);
             this.employeeContainer.Name = "employeeContainer";
-            this.employeeContainer.Size = new System.Drawing.Size(210, 55);
+            this.employeeContainer.Size = new System.Drawing.Size(210, 53);
             this.employeeContainer.TabIndex = 12;
             // 
             // panel12
@@ -220,7 +220,7 @@
             // 
             // panel11
             // 
-            this.panel11.Controls.Add(this.button10);
+            this.panel11.Controls.Add(this.btn_ChamCong);
             this.panel11.Location = new System.Drawing.Point(0, 55);
             this.panel11.Margin = new System.Windows.Forms.Padding(0);
             this.panel11.Name = "panel11";
@@ -230,7 +230,7 @@
             // 
             // panel10
             // 
-            this.panel10.Controls.Add(this.button9);
+            this.panel10.Controls.Add(this.btn_TinhLuong);
             this.panel10.Location = new System.Drawing.Point(0, 110);
             this.panel10.Margin = new System.Windows.Forms.Padding(0);
             this.panel10.Name = "panel10";
@@ -246,10 +246,10 @@
             this.clauseContainer.Controls.Add(this.panel13);
             this.clauseContainer.Controls.Add(this.panel7);
             this.clauseContainer.Controls.Add(this.panel8);
-            this.clauseContainer.Location = new System.Drawing.Point(0, 381);
+            this.clauseContainer.Location = new System.Drawing.Point(0, 157);
             this.clauseContainer.Margin = new System.Windows.Forms.Padding(0);
             this.clauseContainer.Name = "clauseContainer";
-            this.clauseContainer.Size = new System.Drawing.Size(210, 57);
+            this.clauseContainer.Size = new System.Drawing.Size(210, 55);
             this.clauseContainer.TabIndex = 11;
             // 
             // panel16
@@ -264,7 +264,7 @@
             // 
             // panel5
             // 
-            this.panel5.Controls.Add(this.button4);
+            this.panel5.Controls.Add(this.btn_HopDong);
             this.panel5.Controls.Add(this.panel9);
             this.panel5.Location = new System.Drawing.Point(0, 57);
             this.panel5.Margin = new System.Windows.Forms.Padding(0);
@@ -285,7 +285,7 @@
             // 
             // panel13
             // 
-            this.panel13.Controls.Add(this.button12);
+            this.panel13.Controls.Add(this.btn_BaoHiem);
             this.panel13.Location = new System.Drawing.Point(0, 112);
             this.panel13.Margin = new System.Windows.Forms.Padding(0);
             this.panel13.Name = "panel13";
@@ -295,7 +295,7 @@
             // 
             // panel7
             // 
-            this.panel7.Controls.Add(this.button6);
+            this.panel7.Controls.Add(this.btn_Thuong);
             this.panel7.Location = new System.Drawing.Point(0, 167);
             this.panel7.Margin = new System.Windows.Forms.Padding(0);
             this.panel7.Name = "panel7";
@@ -305,7 +305,7 @@
             // 
             // panel8
             // 
-            this.panel8.Controls.Add(this.button7);
+            this.panel8.Controls.Add(this.btn_Phat);
             this.panel8.Location = new System.Drawing.Point(0, 222);
             this.panel8.Margin = new System.Windows.Forms.Padding(0);
             this.panel8.Name = "panel8";
@@ -316,7 +316,7 @@
             // pn_thongKe
             // 
             this.pn_thongKe.Controls.Add(this.btn_ThongKe);
-            this.pn_thongKe.Location = new System.Drawing.Point(0, 438);
+            this.pn_thongKe.Location = new System.Drawing.Point(0, 212);
             this.pn_thongKe.Margin = new System.Windows.Forms.Padding(0);
             this.pn_thongKe.Name = "pn_thongKe";
             this.pn_thongKe.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
@@ -455,7 +455,7 @@
             this.btn_TrinhDo.Text = "       Trình độ";
             this.btn_TrinhDo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btn_TrinhDo.UseVisualStyleBackColor = true;
-            this.btn_TrinhDo.Click += new System.EventHandler(this.btn_TrinhDo_Click);
+            this.btn_TrinhDo.Click += new System.EventHandler(this.btn_TrinhDo_Click_1);
             // 
             // btn_employee
             // 
@@ -476,41 +476,43 @@
             this.btn_employee.UseVisualStyleBackColor = true;
             this.btn_employee.Click += new System.EventHandler(this.btn_employee_Click_1);
             // 
-            // button10
+            // btn_ChamCong
             // 
-            this.button10.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.btn_ChamCong.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button10.FlatAppearance.BorderSize = 0;
-            this.button10.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button10.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button10.Image = global::QuanLyNhanSu.Properties.Resources.business;
-            this.button10.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button10.Location = new System.Drawing.Point(28, 12);
-            this.button10.Name = "button10";
-            this.button10.Size = new System.Drawing.Size(156, 35);
-            this.button10.TabIndex = 3;
-            this.button10.Text = "       Chấm công";
-            this.button10.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button10.UseVisualStyleBackColor = true;
+            this.btn_ChamCong.FlatAppearance.BorderSize = 0;
+            this.btn_ChamCong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_ChamCong.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_ChamCong.Image = global::QuanLyNhanSu.Properties.Resources.business;
+            this.btn_ChamCong.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_ChamCong.Location = new System.Drawing.Point(28, 12);
+            this.btn_ChamCong.Name = "btn_ChamCong";
+            this.btn_ChamCong.Size = new System.Drawing.Size(156, 35);
+            this.btn_ChamCong.TabIndex = 3;
+            this.btn_ChamCong.Text = "       Chấm công";
+            this.btn_ChamCong.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_ChamCong.UseVisualStyleBackColor = true;
+            this.btn_ChamCong.Click += new System.EventHandler(this.btn_ChamCong_Click);
             // 
-            // button9
+            // btn_TinhLuong
             // 
-            this.button9.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.btn_TinhLuong.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button9.FlatAppearance.BorderSize = 0;
-            this.button9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button9.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button9.Image = global::QuanLyNhanSu.Properties.Resources.pay;
-            this.button9.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button9.Location = new System.Drawing.Point(28, 12);
-            this.button9.Name = "button9";
-            this.button9.Size = new System.Drawing.Size(156, 35);
-            this.button9.TabIndex = 3;
-            this.button9.Text = "       Tính lương";
-            this.button9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button9.UseVisualStyleBackColor = true;
+            this.btn_TinhLuong.FlatAppearance.BorderSize = 0;
+            this.btn_TinhLuong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_TinhLuong.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_TinhLuong.Image = global::QuanLyNhanSu.Properties.Resources.pay;
+            this.btn_TinhLuong.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_TinhLuong.Location = new System.Drawing.Point(28, 12);
+            this.btn_TinhLuong.Name = "btn_TinhLuong";
+            this.btn_TinhLuong.Size = new System.Drawing.Size(156, 35);
+            this.btn_TinhLuong.TabIndex = 3;
+            this.btn_TinhLuong.Text = "       Tính lương";
+            this.btn_TinhLuong.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_TinhLuong.UseVisualStyleBackColor = true;
+            this.btn_TinhLuong.Click += new System.EventHandler(this.btn_TinhLuong_Click);
             // 
             // btn_clause
             // 
@@ -531,23 +533,24 @@
             this.btn_clause.UseVisualStyleBackColor = true;
             this.btn_clause.Click += new System.EventHandler(this.btn_clause_Click);
             // 
-            // button4
+            // btn_HopDong
             // 
-            this.button4.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.btn_HopDong.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button4.FlatAppearance.BorderSize = 0;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button4.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button4.Image = global::QuanLyNhanSu.Properties.Resources.project_manager;
-            this.button4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button4.Location = new System.Drawing.Point(28, 12);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(156, 35);
-            this.button4.TabIndex = 3;
-            this.button4.Text = "       Hợp đồng";
-            this.button4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button4.UseVisualStyleBackColor = true;
+            this.btn_HopDong.FlatAppearance.BorderSize = 0;
+            this.btn_HopDong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_HopDong.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_HopDong.Image = global::QuanLyNhanSu.Properties.Resources.project_manager;
+            this.btn_HopDong.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_HopDong.Location = new System.Drawing.Point(28, 12);
+            this.btn_HopDong.Name = "btn_HopDong";
+            this.btn_HopDong.Size = new System.Drawing.Size(156, 35);
+            this.btn_HopDong.TabIndex = 3;
+            this.btn_HopDong.Text = "       Hợp đồng";
+            this.btn_HopDong.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_HopDong.UseVisualStyleBackColor = true;
+            this.btn_HopDong.Click += new System.EventHandler(this.HopDong_Click);
             // 
             // button8
             // 
@@ -567,59 +570,62 @@
             this.button8.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button8.UseVisualStyleBackColor = true;
             // 
-            // button12
+            // btn_BaoHiem
             // 
-            this.button12.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.btn_BaoHiem.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button12.FlatAppearance.BorderSize = 0;
-            this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button12.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button12.Image = global::QuanLyNhanSu.Properties.Resources.family;
-            this.button12.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button12.Location = new System.Drawing.Point(28, 12);
-            this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(156, 35);
-            this.button12.TabIndex = 3;
-            this.button12.Text = "       Bảo hiểm";
-            this.button12.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button12.UseVisualStyleBackColor = true;
+            this.btn_BaoHiem.FlatAppearance.BorderSize = 0;
+            this.btn_BaoHiem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_BaoHiem.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_BaoHiem.Image = global::QuanLyNhanSu.Properties.Resources.family;
+            this.btn_BaoHiem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_BaoHiem.Location = new System.Drawing.Point(28, 12);
+            this.btn_BaoHiem.Name = "btn_BaoHiem";
+            this.btn_BaoHiem.Size = new System.Drawing.Size(156, 35);
+            this.btn_BaoHiem.TabIndex = 3;
+            this.btn_BaoHiem.Text = "       Bảo hiểm";
+            this.btn_BaoHiem.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_BaoHiem.UseVisualStyleBackColor = true;
+            this.btn_BaoHiem.Click += new System.EventHandler(this.btn_BaoHiem_Click);
             // 
-            // button6
+            // btn_Thuong
             // 
-            this.button6.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.btn_Thuong.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button6.FlatAppearance.BorderSize = 0;
-            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button6.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button6.Image = global::QuanLyNhanSu.Properties.Resources.bonus;
-            this.button6.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button6.Location = new System.Drawing.Point(28, 12);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(156, 35);
-            this.button6.TabIndex = 3;
-            this.button6.Text = "       Thưởng";
-            this.button6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button6.UseVisualStyleBackColor = true;
+            this.btn_Thuong.FlatAppearance.BorderSize = 0;
+            this.btn_Thuong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Thuong.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_Thuong.Image = global::QuanLyNhanSu.Properties.Resources.bonus;
+            this.btn_Thuong.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_Thuong.Location = new System.Drawing.Point(28, 12);
+            this.btn_Thuong.Name = "btn_Thuong";
+            this.btn_Thuong.Size = new System.Drawing.Size(156, 35);
+            this.btn_Thuong.TabIndex = 3;
+            this.btn_Thuong.Text = "       Thưởng";
+            this.btn_Thuong.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_Thuong.UseVisualStyleBackColor = true;
+            this.btn_Thuong.Click += new System.EventHandler(this.btn_Thuong_Click);
             // 
-            // button7
+            // btn_Phat
             // 
-            this.button7.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.btn_Phat.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.button7.FlatAppearance.BorderSize = 0;
-            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button7.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button7.Image = global::QuanLyNhanSu.Properties.Resources.penalty;
-            this.button7.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button7.Location = new System.Drawing.Point(28, 12);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(156, 35);
-            this.button7.TabIndex = 3;
-            this.button7.Text = "       Phạt";
-            this.button7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button7.UseVisualStyleBackColor = true;
+            this.btn_Phat.FlatAppearance.BorderSize = 0;
+            this.btn_Phat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Phat.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_Phat.Image = global::QuanLyNhanSu.Properties.Resources.penalty;
+            this.btn_Phat.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_Phat.Location = new System.Drawing.Point(28, 12);
+            this.btn_Phat.Name = "btn_Phat";
+            this.btn_Phat.Size = new System.Drawing.Size(156, 35);
+            this.btn_Phat.TabIndex = 3;
+            this.btn_Phat.Text = "       Phạt";
+            this.btn_Phat.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_Phat.UseVisualStyleBackColor = true;
+            this.btn_Phat.Click += new System.EventHandler(this.btn_Phat_Click);
             // 
             // btn_ThongKe
             // 
@@ -659,7 +665,7 @@
             this.Controls.Add(this.panel1);
             this.IsMdiContainer = true;
             this.Name = "FormHome";
-            this.Text = "FormHome";
+            this.Text = "Quản lý nhân sự";
             this.Load += new System.EventHandler(this.FormHome_Load);
             this.panel1.ResumeLayout(false);
             this.sidebar.ResumeLayout(false);
@@ -699,23 +705,23 @@
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Button btn_ChucVu;
         private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button btn_HopDong;
         private System.Windows.Forms.Panel panel6;
         private System.Windows.Forms.Button btn_manage;
         private System.Windows.Forms.Panel panel9;
         private System.Windows.Forms.Button button8;
         private System.Windows.Forms.Panel panel7;
         private System.Windows.Forms.Panel panel8;
-        private System.Windows.Forms.Button button7;
-        private System.Windows.Forms.Button button6;
+        private System.Windows.Forms.Button btn_Phat;
+        private System.Windows.Forms.Button btn_Thuong;
         private System.Windows.Forms.Panel panel12;
         private System.Windows.Forms.Button btn_employee;
         private System.Windows.Forms.Panel panel10;
         private System.Windows.Forms.Panel panel11;
-        private System.Windows.Forms.Button button10;
-        private System.Windows.Forms.Button button9;
+        private System.Windows.Forms.Button btn_ChamCong;
+        private System.Windows.Forms.Button btn_TinhLuong;
         private System.Windows.Forms.Panel panel13;
-        private System.Windows.Forms.Button button12;
+        private System.Windows.Forms.Button btn_BaoHiem;
         private System.Windows.Forms.Panel pn_thongKe;
         private System.Windows.Forms.Button btn_ThongKe;
         private System.Windows.Forms.FlowLayoutPanel manageContainer;

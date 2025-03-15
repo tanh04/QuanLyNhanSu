@@ -48,6 +48,42 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Connection\Connection.cs" />
+    <Compile Include="Form\FormHopDong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\FormHopDong.Designer.cs">
+      <DependentUpon>FormHopDong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\FormPhat.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\FormPhat.Designer.cs">
+      <DependentUpon>FormPhat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\FormThuong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\FormThuong.Designer.cs">
+      <DependentUpon>FormThuong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\FormBaoHiem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\FormBaoHiem.Designer.cs">
+      <DependentUpon>FormBaoHiem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\FormChamCong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\FormChamCong.Designer.cs">
+      <DependentUpon>FormChamCong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form\FormTinhLuong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form\FormTinhLuong.Designer.cs">
+      <DependentUpon>FormTinhLuong.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form\FormPhongBan.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -126,6 +162,18 @@
     <Compile Include="OOP\TaiKhoan.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Form\FormHopDong.resx">
+      <DependentUpon>FormHopDong.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\FormBaoHiem.resx">
+      <DependentUpon>FormBaoHiem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\FormChamCong.resx">
+      <DependentUpon>FormChamCong.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\FormPhat.resx">
+      <DependentUpon>FormPhat.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form\FormPhongBan.resx">
       <DependentUpon>FormPhongBan.cs</DependentUpon>
     </EmbeddedResource>
@@ -149,6 +197,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Form\FormThemNhanVien.resx">
       <DependentUpon>FormThemNhanVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\FormThuong.resx">
+      <DependentUpon>FormThuong.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form\FormTinhLuong.resx">
+      <DependentUpon>FormTinhLuong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form\FromChucVu.resx">
       <DependentUpon>FromChucVu.cs</DependentUpon>
