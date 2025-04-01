@@ -7,6 +7,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuanLyNhanSu", "QuanLyNhanS
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BUS", "BUS\BUS.csproj", "{606A49F0-15D8-4B67-B113-0C0CA7AA1CFE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTO", "DTO\DTO.csproj", "{8E80CFD9-601C-453C-8457-99252C4FA14B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAO", "DAO\DAO.csproj", "{82CD2BC1-9BD5-4DF7-8242-986693A404AF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -17,6 +23,18 @@ Global
 		{91A2C6B0-7E1B-4182-B8C1-ED07F51E1679}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{91A2C6B0-7E1B-4182-B8C1-ED07F51E1679}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{91A2C6B0-7E1B-4182-B8C1-ED07F51E1679}.Release|Any CPU.Build.0 = Release|Any CPU
+		{606A49F0-15D8-4B67-B113-0C0CA7AA1CFE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{606A49F0-15D8-4B67-B113-0C0CA7AA1CFE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{606A49F0-15D8-4B67-B113-0C0CA7AA1CFE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{606A49F0-15D8-4B67-B113-0C0CA7AA1CFE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E80CFD9-601C-453C-8457-99252C4FA14B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E80CFD9-601C-453C-8457-99252C4FA14B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E80CFD9-601C-453C-8457-99252C4FA14B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E80CFD9-601C-453C-8457-99252C4FA14B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82CD2BC1-9BD5-4DF7-8242-986693A404AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82CD2BC1-9BD5-4DF7-8242-986693A404AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82CD2BC1-9BD5-4DF7-8242-986693A404AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82CD2BC1-9BD5-4DF7-8242-986693A404AF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
