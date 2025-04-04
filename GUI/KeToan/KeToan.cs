@@ -16,8 +16,8 @@ namespace QuanLyNhanSu
         FormChamCong chamCong;
         FormTinhLuong tinhLuong;
         //Điều khoản
-        FormHopDong hopDong;
-        FormBaoHiem baoHiem;
+        //FormHopDong hopDong;
+        //FormBaoHiem baoHiem;
         FormThuong thuong;
         FormPhat phat;
 

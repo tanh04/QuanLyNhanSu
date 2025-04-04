@@ -1,0 +1,49 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Data;
+
+namespace QuanLyNhanSu
+{
+    public class HopDongBus
+    {
+        private HopDongDAO dao = new HopDongDAO();
+        private static string connectionString = "Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
+
+        public DataTable GetAllHopDong()
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = @"SELECT MaHopDong, TenHopDong, LuongCoBan, PhuCap FROM HopDong";
+
+                SqlDataAdapter da = new SqlDataAdapter(query, conn);
+                da.Fill(dt);
+            }
+
+            return dt;
+        }
+
+        public bool AddHopDong(HopDongDTO hd)
+        {
+            return dao.AddHopDong(hd);
+        }
+
+        public bool UpdateHopDong(HopDongDTO hd)
+        {
+            return dao.UpdateHopDong(hd);
+        }
+
+        public bool DeleteHopDong(string MaHopDong)
+        {
+            return dao.DeleteHopDong(MaHopDong);
+        }
+
+        public DataTable SearchHopDong(string keyword)
+        {
+            return dao.SearchHopDong(keyword);
+        }
+    }
+}

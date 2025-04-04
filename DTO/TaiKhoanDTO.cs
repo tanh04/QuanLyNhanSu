@@ -2,6 +2,8 @@
 {
     public class TaiKhoanDTO
     {
+        private string tenTaiKhoan;
+        private string matKhau;
         public string TenTaiKhoan { get; set; }
         public string MatKhau { get; set; }
         public string MaVaiTro { get; set; }  // Thêm MaVaiTro để lưu thông tin về vai trò

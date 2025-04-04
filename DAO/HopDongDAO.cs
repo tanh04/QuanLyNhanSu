@@ -1,0 +1,154 @@
+﻿using System;
+using System.Data.SqlClient;
+using System.Data;
+using System.Collections.Generic;
+
+namespace QuanLyNhanSu
+{
+    public class HopDongDAO
+    {
+        private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
+
+        public List<HopDongDTO> GetAllHopDong()
+        {
+            List<HopDongDTO> result = new List<HopDongDTO>();
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = "SELECT * FROM HopDong";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    SqlDataReader reader = cmd.ExecuteReader();
+
+                    while (reader.Read())
+                    {
+                        HopDongDTO hd = new HopDongDTO()
+                        {
+                            MaHopDong = reader["MaHopDong"].ToString(),
+                            TenHopDong = reader["TenHopDong"].ToString(),
+                            LuongCoBan = Convert.ToDecimal(reader["LuongCoBan"]),
+                            PhuCap = Convert.ToDecimal(reader["PhuCap"])
+                        };
+                        result.Add(hd);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error fetching HopDong: " + ex.Message);
+            }
+            return result;
+        }
+
+        public bool AddHopDong(HopDongDTO hd)
+        {
+            try
+            {
+                using (SqlConnection sqlConnection = new SqlConnection(connectionString))
+                {
+                    sqlConnection.Open();
+                    string query = @"INSERT INTO HopDong (MaHopDong, TenHopDong, LuongCoBan, PhuCap) 
+                                VALUES (@MaHopDong, @TenHopDong, @LuongCoBan, @PhuCap)";
+
+                    using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
+                    {
+                        cmd.Parameters.AddWithValue("@MaHopDong", hd.MaHopDong);
+                        cmd.Parameters.AddWithValue("@TenHopDong", hd.TenHopDong);
+                        cmd.Parameters.AddWithValue("@LuongCoBan", hd.LuongCoBan);
+                        cmd.Parameters.AddWithValue("@PhuCap", hd.PhuCap);
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+                        return rowsAffected > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error adding HopDong: " + ex.Message);
+                return false;
+            }
+        }
+
+        public bool UpdateHopDong(HopDongDTO hd)
+        {
+            try
+            {
+                using (SqlConnection sqlConnection = new SqlConnection(connectionString))
+                {
+                    sqlConnection.Open();
+                    string query = @"UPDATE HopDong 
+                                SET TenHopDong = @TenHopDong, LuongCoBan = @LuongCoBan, PhuCap = @PhuCap
+                                WHERE MaHopDong = @MaHopDong";
+
+                    using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
+                    {
+                        cmd.Parameters.AddWithValue("@MaHopDong", hd.MaHopDong);
+                        cmd.Parameters.AddWithValue("@TenHopDong", hd.TenHopDong);
+                        cmd.Parameters.AddWithValue("@LuongCoBan", hd.LuongCoBan);
+                        cmd.Parameters.AddWithValue("@PhuCap", hd.PhuCap);
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+                        return rowsAffected > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error updating HopDong: " + ex.Message);
+                return false;
+            }
+        }
+
+        public bool DeleteHopDong(string MaHopDong)
+        {
+            try
+            {
+                using (SqlConnection sqlConnection = new SqlConnection(connectionString))
+                {
+                    sqlConnection.Open();
+                    string query = @"DELETE FROM HopDong WHERE MaHopDong = @MaHopDong";
+                    using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
+                    {
+                        cmd.Parameters.AddWithValue("@MaHopDong", MaHopDong);
+                        int rowsAffected = cmd.ExecuteNonQuery();
+                        return rowsAffected > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error deleting HopDong: " + ex.Message);
+                return false;
+            }
+        }
+
+        public DataTable SearchHopDong(string keyword)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = @"
+                SELECT * FROM HopDong 
+                WHERE MaHopDong LIKE @keyword 
+                OR TenHopDong LIKE @keyword";
+
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@keyword", "%" + keyword + "%");
+                        SqlDataAdapter da = new SqlDataAdapter(cmd);
+                        da.Fill(dt);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error searching HopDong: " + ex.Message);
+            }
+            return dt;
+        }
+    }
+}

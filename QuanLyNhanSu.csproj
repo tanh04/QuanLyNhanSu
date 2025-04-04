@@ -95,18 +95,6 @@
     <Compile Include="GUI\QuanLy\FormPhongBan.Designer.cs">
       <DependentUpon>FormPhongBan.cs</DependentUpon>
     </Compile>
-    <Compile Include="GUI\QuanLy\FormSuaNhanVien.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="GUI\QuanLy\FormSuaNhanVien.Designer.cs">
-      <DependentUpon>FormSuaNhanVien.cs</DependentUpon>
-    </Compile>
-    <Compile Include="GUI\QuanLy\FormThemNhanVien.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="GUI\QuanLy\FormThemNhanVien.Designer.cs">
-      <DependentUpon>FormThemNhanVien.cs</DependentUpon>
-    </Compile>
     <Compile Include="GUI\FormDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -178,12 +166,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\QuanLy\FormNhanVien.resx">
       <DependentUpon>FormNhanVien.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="GUI\QuanLy\FormSuaNhanVien.resx">
-      <DependentUpon>FormSuaNhanVien.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="GUI\QuanLy\FormThemNhanVien.resx">
-      <DependentUpon>FormThemNhanVien.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\KeToan\FormThuong.resx">
       <DependentUpon>FormThuong.cs</DependentUpon>

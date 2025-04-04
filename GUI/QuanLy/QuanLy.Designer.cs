@@ -74,9 +74,7 @@
             // 
             // btn_DangXuat
             // 
-            this.btn_DangXuat.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btn_DangXuat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btn_DangXuat.FlatAppearance.BorderSize = 0;
             this.btn_DangXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_DangXuat.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -376,7 +374,6 @@
 
         #endregion
 
-        private System.Windows.Forms.Timer employeeTransition;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btn_DangXuat;
         private System.Windows.Forms.PictureBox btn_home;

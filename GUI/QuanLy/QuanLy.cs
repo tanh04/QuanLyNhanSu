@@ -14,7 +14,7 @@ namespace QuanLyNhanSu
     {
         FormDashboard dashboard;
         //Quản lý
-        FromChucVu chucVu;
+        FormChucVu chucVu;
         FormNhanVien nhanVien;
         FormPhongBan phongBan;
         FormTrinhDo trinhDo;
@@ -92,7 +92,7 @@ namespace QuanLyNhanSu
         {
             if (chucVu == null)
             {
-                chucVu = new FromChucVu();
+                chucVu = new FormChucVu();
                 chucVu.FormClosed += ChucVu_FormClosed;
                 chucVu.MdiParent = this;
                 chucVu.Dock = DockStyle.Fill;
