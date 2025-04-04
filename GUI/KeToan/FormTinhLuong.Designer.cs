@@ -29,25 +29,25 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.btn_TimKiem = new System.Windows.Forms.Button();
+            this.comboBox3 = new System.Windows.Forms.ComboBox();
+            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.txt_TimKiem = new System.Windows.Forms.TextBox();
             this.dgvLuong = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
-            this.comboBox3 = new System.Windows.Forms.ComboBox();
-            this.btn_TimKiem = new System.Windows.Forms.Button();
-            this.MaNV = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TenNV = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TenCV = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TenPB = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MaNhanVien = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TenNhanVien = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TenChucVu = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MaPhongBan = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgayTinhLuong = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.LuongCB = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Luongmm_yy = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.LuongCoBan = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.LuongThang = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.PhuCap = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.SoNgayLam = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Thuong = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Phat = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TienBH = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TienThue = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ThucNhan = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLuong)).BeginInit();
@@ -62,7 +62,7 @@
             this.groupBox1.Controls.Add(this.comboBox3);
             this.groupBox1.Controls.Add(this.comboBox2);
             this.groupBox1.Controls.Add(this.comboBox1);
-            this.groupBox1.Controls.Add(this.textBox1);
+            this.groupBox1.Controls.Add(this.txt_TimKiem);
             this.groupBox1.Cursor = System.Windows.Forms.Cursors.Arrow;
             this.groupBox1.Location = new System.Drawing.Point(44, 17);
             this.groupBox1.Name = "groupBox1";
@@ -71,13 +71,53 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Tìm kiếm";
             // 
-            // textBox1
+            // btn_TimKiem
             // 
-            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox1.Location = new System.Drawing.Point(16, 37);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(235, 22);
-            this.textBox1.TabIndex = 0;
+            this.btn_TimKiem.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btn_TimKiem.FlatAppearance.BorderSize = 0;
+            this.btn_TimKiem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_TimKiem.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_TimKiem.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.btn_TimKiem.Image = global::QuanLyNhanSu.Properties.Resources.research;
+            this.btn_TimKiem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_TimKiem.Location = new System.Drawing.Point(266, 29);
+            this.btn_TimKiem.Name = "btn_TimKiem";
+            this.btn_TimKiem.Size = new System.Drawing.Size(140, 35);
+            this.btn_TimKiem.TabIndex = 7;
+            this.btn_TimKiem.Text = "     Tìm kiếm";
+            this.btn_TimKiem.UseVisualStyleBackColor = false;
+            // 
+            // comboBox3
+            // 
+            this.comboBox3.FormattingEnabled = true;
+            this.comboBox3.Location = new System.Drawing.Point(736, 37);
+            this.comboBox3.Name = "comboBox3";
+            this.comboBox3.Size = new System.Drawing.Size(121, 24);
+            this.comboBox3.TabIndex = 6;
+            // 
+            // comboBox2
+            // 
+            this.comboBox2.FormattingEnabled = true;
+            this.comboBox2.Location = new System.Drawing.Point(433, 37);
+            this.comboBox2.Name = "comboBox2";
+            this.comboBox2.Size = new System.Drawing.Size(121, 24);
+            this.comboBox2.TabIndex = 5;
+            // 
+            // comboBox1
+            // 
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Location = new System.Drawing.Point(586, 36);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(121, 24);
+            this.comboBox1.TabIndex = 4;
+            // 
+            // txt_TimKiem
+            // 
+            this.txt_TimKiem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txt_TimKiem.Location = new System.Drawing.Point(16, 37);
+            this.txt_TimKiem.Name = "txt_TimKiem";
+            this.txt_TimKiem.Size = new System.Drawing.Size(235, 22);
+            this.txt_TimKiem.TabIndex = 0;
             // 
             // dgvLuong
             // 
@@ -86,18 +126,18 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvLuong.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvLuong.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.MaNV,
-            this.TenNV,
-            this.TenCV,
-            this.TenPB,
+            this.MaNhanVien,
+            this.TenNhanVien,
+            this.TenChucVu,
+            this.MaPhongBan,
             this.NgayTinhLuong,
-            this.LuongCB,
-            this.Luongmm_yy,
+            this.LuongCoBan,
+            this.LuongThang,
             this.PhuCap,
             this.SoNgayLam,
             this.Thuong,
             this.Phat,
-            this.TienBH,
+            this.TienThue,
             this.ThucNhan});
             this.dgvLuong.Location = new System.Drawing.Point(3, 132);
             this.dgvLuong.Name = "dgvLuong";
@@ -118,73 +158,33 @@
             this.panel1.Size = new System.Drawing.Size(964, 523);
             this.panel1.TabIndex = 2;
             // 
-            // comboBox1
+            // MaNhanVien
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(586, 36);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(121, 24);
-            this.comboBox1.TabIndex = 4;
+            this.MaNhanVien.HeaderText = "Mã nhân viên";
+            this.MaNhanVien.MinimumWidth = 6;
+            this.MaNhanVien.Name = "MaNhanVien";
+            this.MaNhanVien.Width = 125;
             // 
-            // comboBox2
+            // TenNhanVien
             // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(433, 37);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(121, 24);
-            this.comboBox2.TabIndex = 5;
+            this.TenNhanVien.HeaderText = "Nhân viên";
+            this.TenNhanVien.MinimumWidth = 6;
+            this.TenNhanVien.Name = "TenNhanVien";
+            this.TenNhanVien.Width = 125;
             // 
-            // comboBox3
+            // TenChucVu
             // 
-            this.comboBox3.FormattingEnabled = true;
-            this.comboBox3.Location = new System.Drawing.Point(736, 37);
-            this.comboBox3.Name = "comboBox3";
-            this.comboBox3.Size = new System.Drawing.Size(121, 24);
-            this.comboBox3.TabIndex = 6;
+            this.TenChucVu.HeaderText = "Chức vụ";
+            this.TenChucVu.MinimumWidth = 6;
+            this.TenChucVu.Name = "TenChucVu";
+            this.TenChucVu.Width = 125;
             // 
-            // btn_TimKiem
+            // MaPhongBan
             // 
-            this.btn_TimKiem.BackColor = System.Drawing.SystemColors.Highlight;
-            this.btn_TimKiem.FlatAppearance.BorderSize = 0;
-            this.btn_TimKiem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_TimKiem.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btn_TimKiem.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btn_TimKiem.Image = global::QuanLyNhanSu.Properties.Resources.research;
-            this.btn_TimKiem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_TimKiem.Location = new System.Drawing.Point(266, 29);
-            this.btn_TimKiem.Name = "btn_TimKiem";
-            this.btn_TimKiem.Size = new System.Drawing.Size(140, 35);
-            this.btn_TimKiem.TabIndex = 7;
-            this.btn_TimKiem.Text = "     Tìm kiếm";
-            this.btn_TimKiem.UseVisualStyleBackColor = false;
-            // 
-            // MaNV
-            // 
-            this.MaNV.HeaderText = "Mã nhân viên";
-            this.MaNV.MinimumWidth = 6;
-            this.MaNV.Name = "MaNV";
-            this.MaNV.Width = 125;
-            // 
-            // TenNV
-            // 
-            this.TenNV.HeaderText = "Nhân viên";
-            this.TenNV.MinimumWidth = 6;
-            this.TenNV.Name = "TenNV";
-            this.TenNV.Width = 125;
-            // 
-            // TenCV
-            // 
-            this.TenCV.HeaderText = "Chức vụ";
-            this.TenCV.MinimumWidth = 6;
-            this.TenCV.Name = "TenCV";
-            this.TenCV.Width = 125;
-            // 
-            // TenPB
-            // 
-            this.TenPB.HeaderText = "Phòng ban";
-            this.TenPB.MinimumWidth = 6;
-            this.TenPB.Name = "TenPB";
-            this.TenPB.Width = 125;
+            this.MaPhongBan.HeaderText = "Phòng ban";
+            this.MaPhongBan.MinimumWidth = 6;
+            this.MaPhongBan.Name = "MaPhongBan";
+            this.MaPhongBan.Width = 125;
             // 
             // NgayTinhLuong
             // 
@@ -193,19 +193,19 @@
             this.NgayTinhLuong.Name = "NgayTinhLuong";
             this.NgayTinhLuong.Width = 125;
             // 
-            // LuongCB
+            // LuongCoBan
             // 
-            this.LuongCB.HeaderText = "Lương cơ bản";
-            this.LuongCB.MinimumWidth = 6;
-            this.LuongCB.Name = "LuongCB";
-            this.LuongCB.Width = 125;
+            this.LuongCoBan.HeaderText = "Lương cơ bản";
+            this.LuongCoBan.MinimumWidth = 6;
+            this.LuongCoBan.Name = "LuongCoBan";
+            this.LuongCoBan.Width = 125;
             // 
-            // Luongmm_yy
+            // LuongThang
             // 
-            this.Luongmm_yy.HeaderText = "Lương tháng/năm";
-            this.Luongmm_yy.MinimumWidth = 6;
-            this.Luongmm_yy.Name = "Luongmm_yy";
-            this.Luongmm_yy.Width = 125;
+            this.LuongThang.HeaderText = "Lương tháng/năm";
+            this.LuongThang.MinimumWidth = 6;
+            this.LuongThang.Name = "LuongThang";
+            this.LuongThang.Width = 125;
             // 
             // PhuCap
             // 
@@ -235,12 +235,12 @@
             this.Phat.Name = "Phat";
             this.Phat.Width = 125;
             // 
-            // TienBH
+            // TienThue
             // 
-            this.TienBH.HeaderText = "Tiền bảo hiểm";
-            this.TienBH.MinimumWidth = 6;
-            this.TienBH.Name = "TienBH";
-            this.TienBH.Width = 125;
+            this.TienThue.HeaderText = "Tiền thuế";
+            this.TienThue.MinimumWidth = 6;
+            this.TienThue.Name = "TienThue";
+            this.TienThue.Width = 125;
             // 
             // ThucNhan
             // 
@@ -269,25 +269,25 @@
         #endregion
 
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txt_TimKiem;
         private System.Windows.Forms.DataGridView dgvLuong;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.ComboBox comboBox3;
         private System.Windows.Forms.ComboBox comboBox2;
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.Button btn_TimKiem;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MaNV;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TenNV;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TenCV;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TenPB;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MaNhanVien;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TenNhanVien;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TenChucVu;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MaPhongBan;
         private System.Windows.Forms.DataGridViewTextBoxColumn NgayTinhLuong;
-        private System.Windows.Forms.DataGridViewTextBoxColumn LuongCB;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Luongmm_yy;
+        private System.Windows.Forms.DataGridViewTextBoxColumn LuongCoBan;
+        private System.Windows.Forms.DataGridViewTextBoxColumn LuongThang;
         private System.Windows.Forms.DataGridViewTextBoxColumn PhuCap;
         private System.Windows.Forms.DataGridViewTextBoxColumn SoNgayLam;
         private System.Windows.Forms.DataGridViewTextBoxColumn Thuong;
         private System.Windows.Forms.DataGridViewTextBoxColumn Phat;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TienBH;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TienThue;
         private System.Windows.Forms.DataGridViewTextBoxColumn ThucNhan;
     }
 }

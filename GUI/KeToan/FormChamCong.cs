@@ -17,5 +17,14 @@ namespace QuanLyNhanSu
             InitializeComponent();
         }
 
+        private void TheoThang_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btn_TimKiem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

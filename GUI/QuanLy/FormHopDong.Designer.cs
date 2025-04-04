@@ -30,6 +30,14 @@
         {
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.txtPhuCap = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.txtLuongCoBan = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.txtTenHopDong = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.txtMaHopDong = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.btn_Reset = new System.Windows.Forms.Button();
             this.btn_Them = new System.Windows.Forms.Button();
@@ -59,14 +67,6 @@
             this.NgayKyHD = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgayBD = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgayKT = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.txtTenHopDong = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.txtMaHopDong = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtPhuCap = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtLuongCoBan = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -107,6 +107,78 @@
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Loại hợp đồng";
             this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // txtPhuCap
+            // 
+            this.txtPhuCap.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPhuCap.Location = new System.Drawing.Point(332, 92);
+            this.txtPhuCap.Name = "txtPhuCap";
+            this.txtPhuCap.Size = new System.Drawing.Size(210, 22);
+            this.txtPhuCap.TabIndex = 24;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(330, 69);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(64, 20);
+            this.label3.TabIndex = 23;
+            this.label3.Text = "Phụ cấp:";
+            // 
+            // txtLuongCoBan
+            // 
+            this.txtLuongCoBan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtLuongCoBan.Location = new System.Drawing.Point(56, 92);
+            this.txtLuongCoBan.Name = "txtLuongCoBan";
+            this.txtLuongCoBan.Size = new System.Drawing.Size(210, 22);
+            this.txtLuongCoBan.TabIndex = 22;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(52, 69);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(103, 20);
+            this.label4.TabIndex = 21;
+            this.label4.Text = "Lương cơ bản:";
+            // 
+            // txtTenHopDong
+            // 
+            this.txtTenHopDong.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtTenHopDong.Location = new System.Drawing.Point(332, 32);
+            this.txtTenHopDong.Name = "txtTenHopDong";
+            this.txtTenHopDong.Size = new System.Drawing.Size(210, 22);
+            this.txtTenHopDong.TabIndex = 20;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(330, 9);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(104, 20);
+            this.label2.TabIndex = 19;
+            this.label2.Text = "Tên hợp đồng:";
+            // 
+            // txtMaHopDong
+            // 
+            this.txtMaHopDong.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtMaHopDong.Location = new System.Drawing.Point(56, 32);
+            this.txtMaHopDong.Name = "txtMaHopDong";
+            this.txtMaHopDong.Size = new System.Drawing.Size(210, 22);
+            this.txtMaHopDong.TabIndex = 18;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(52, 9);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(102, 20);
+            this.label1.TabIndex = 17;
+            this.label1.Text = "Mã hợp đồng:";
             // 
             // groupBox1
             // 
@@ -153,7 +225,7 @@
             this.btn_Them.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_Them.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn_Them.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btn_Them.Image = global::QuanLyNhanSu.Properties.Resources.add1;
+            this.btn_Them.Image = global::QuanLyNhanSu.Properties.Resources.add11;
             this.btn_Them.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btn_Them.Location = new System.Drawing.Point(184, 23);
             this.btn_Them.Margin = new System.Windows.Forms.Padding(2);
@@ -281,7 +353,7 @@
             this.tabPage2.Location = new System.Drawing.Point(4, 25);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(768, 382);
+            this.tabPage2.Size = new System.Drawing.Size(963, 512);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Danh sách nhân viên";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -479,78 +551,6 @@
             this.NgayKT.MinimumWidth = 6;
             this.NgayKT.Name = "NgayKT";
             this.NgayKT.Width = 125;
-            // 
-            // txtTenHopDong
-            // 
-            this.txtTenHopDong.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtTenHopDong.Location = new System.Drawing.Point(332, 32);
-            this.txtTenHopDong.Name = "txtTenHopDong";
-            this.txtTenHopDong.Size = new System.Drawing.Size(210, 22);
-            this.txtTenHopDong.TabIndex = 20;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(330, 9);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(104, 20);
-            this.label2.TabIndex = 19;
-            this.label2.Text = "Tên hợp đồng:";
-            // 
-            // txtMaHopDong
-            // 
-            this.txtMaHopDong.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtMaHopDong.Location = new System.Drawing.Point(56, 32);
-            this.txtMaHopDong.Name = "txtMaHopDong";
-            this.txtMaHopDong.Size = new System.Drawing.Size(210, 22);
-            this.txtMaHopDong.TabIndex = 18;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(52, 9);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(102, 20);
-            this.label1.TabIndex = 17;
-            this.label1.Text = "Mã hợp đồng:";
-            // 
-            // txtPhuCap
-            // 
-            this.txtPhuCap.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPhuCap.Location = new System.Drawing.Point(332, 92);
-            this.txtPhuCap.Name = "txtPhuCap";
-            this.txtPhuCap.Size = new System.Drawing.Size(210, 22);
-            this.txtPhuCap.TabIndex = 24;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(330, 69);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(64, 20);
-            this.label3.TabIndex = 23;
-            this.label3.Text = "Phụ cấp:";
-            // 
-            // txtLuongCoBan
-            // 
-            this.txtLuongCoBan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtLuongCoBan.Location = new System.Drawing.Point(56, 92);
-            this.txtLuongCoBan.Name = "txtLuongCoBan";
-            this.txtLuongCoBan.Size = new System.Drawing.Size(210, 22);
-            this.txtLuongCoBan.TabIndex = 22;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(52, 69);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(103, 20);
-            this.label4.TabIndex = 21;
-            this.label4.Text = "Lương cơ bản:";
             // 
             // FormHopDong
             // 

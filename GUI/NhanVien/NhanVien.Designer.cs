@@ -35,10 +35,10 @@
             this.manageTransition = new System.Windows.Forms.Timer(this.components);
             this.sidebar = new System.Windows.Forms.FlowLayoutPanel();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.pn_thongKe = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.btn_ThongTin = new System.Windows.Forms.Button();
+            this.pn_thongKe = new System.Windows.Forms.Panel();
             this.btn_cc = new System.Windows.Forms.Button();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.btn_DangXuat = new System.Windows.Forms.Button();
             this.btn_home = new System.Windows.Forms.PictureBox();
             this.sidebar.SuspendLayout();
@@ -73,7 +73,7 @@
             this.sidebar.Location = new System.Drawing.Point(0, 47);
             this.sidebar.Margin = new System.Windows.Forms.Padding(0);
             this.sidebar.Name = "sidebar";
-            this.sidebar.Size = new System.Drawing.Size(210, 403);
+            this.sidebar.Size = new System.Drawing.Size(210, 511);
             this.sidebar.TabIndex = 3;
             // 
             // panel4
@@ -86,31 +86,10 @@
             this.panel4.Size = new System.Drawing.Size(210, 55);
             this.panel4.TabIndex = 4;
             // 
-            // pn_thongKe
-            // 
-            this.pn_thongKe.Controls.Add(this.btn_cc);
-            this.pn_thongKe.Location = new System.Drawing.Point(0, 55);
-            this.pn_thongKe.Margin = new System.Windows.Forms.Padding(0);
-            this.pn_thongKe.Name = "pn_thongKe";
-            this.pn_thongKe.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
-            this.pn_thongKe.Size = new System.Drawing.Size(210, 55);
-            this.pn_thongKe.TabIndex = 9;
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(189)))), ((int)(((byte)(216)))), ((int)(((byte)(252)))));
-            this.panel1.Controls.Add(this.btn_DangXuat);
-            this.panel1.Controls.Add(this.btn_home);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(800, 47);
-            this.panel1.TabIndex = 2;
-            // 
             // btn_ThongTin
             // 
-            this.btn_ThongTin.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.btn_ThongTin.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btn_ThongTin.FlatAppearance.BorderSize = 0;
             this.btn_ThongTin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -121,15 +100,24 @@
             this.btn_ThongTin.Name = "btn_ThongTin";
             this.btn_ThongTin.Size = new System.Drawing.Size(195, 35);
             this.btn_ThongTin.TabIndex = 3;
-            this.btn_ThongTin.Text = "       Xem thông tin";
+            this.btn_ThongTin.Text = "       Hồ sơ nhân viên";
             this.btn_ThongTin.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btn_ThongTin.UseVisualStyleBackColor = true;
-
+            // 
+            // pn_thongKe
+            // 
+            this.pn_thongKe.Controls.Add(this.btn_cc);
+            this.pn_thongKe.Location = new System.Drawing.Point(0, 55);
+            this.pn_thongKe.Margin = new System.Windows.Forms.Padding(0);
+            this.pn_thongKe.Name = "pn_thongKe";
+            this.pn_thongKe.Padding = new System.Windows.Forms.Padding(25, 0, 0, 0);
+            this.pn_thongKe.Size = new System.Drawing.Size(210, 55);
+            this.pn_thongKe.TabIndex = 9;
             // 
             // btn_cc
             // 
-            this.btn_cc.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.btn_cc.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btn_cc.FlatAppearance.BorderSize = 0;
             this.btn_cc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -144,19 +132,28 @@
             this.btn_cc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btn_cc.UseVisualStyleBackColor = true;
             // 
+            // panel1
+            // 
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(189)))), ((int)(((byte)(216)))), ((int)(((byte)(252)))));
+            this.panel1.Controls.Add(this.btn_DangXuat);
+            this.panel1.Controls.Add(this.btn_home);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(954, 47);
+            this.panel1.TabIndex = 2;
+            // 
             // btn_DangXuat
             // 
-            this.btn_DangXuat.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btn_DangXuat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btn_DangXuat.FlatAppearance.BorderSize = 0;
             this.btn_DangXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_DangXuat.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn_DangXuat.Image = global::QuanLyNhanSu.Properties.Resources.logout;
             this.btn_DangXuat.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_DangXuat.Location = new System.Drawing.Point(648, 3);
+            this.btn_DangXuat.Location = new System.Drawing.Point(788, 4);
             this.btn_DangXuat.Name = "btn_DangXuat";
-            this.btn_DangXuat.Size = new System.Drawing.Size(149, 40);
+            this.btn_DangXuat.Size = new System.Drawing.Size(154, 40);
             this.btn_DangXuat.TabIndex = 4;
             this.btn_DangXuat.Text = "       Đăng xuất";
             this.btn_DangXuat.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -176,7 +173,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(954, 558);
             this.Controls.Add(this.sidebar);
             this.Controls.Add(this.panel1);
             this.Name = "NhanVien";

@@ -29,18 +29,18 @@
         private void InitializeComponent()
         {
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.btn_TimKiem = new System.Windows.Forms.Button();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.dgvThuong = new System.Windows.Forms.DataGridView();
-            this.btn_TimKiem = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btn_Reset = new System.Windows.Forms.Button();
             this.btn_Them = new System.Windows.Forms.Button();
             this.btn_Sua = new System.Windows.Forms.Button();
             this.btn_Xoa = new System.Windows.Forms.Button();
+            this.dgvThuong = new System.Windows.Forms.DataGridView();
             this.panel1 = new System.Windows.Forms.Panel();
             this.MaThuong = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaNV = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.HoTen = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MaNhanVien = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TenNhanVien = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GioiTinh = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgaySinh = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgayThuong = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -66,54 +66,6 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Bộ lọc";
             // 
-            // txtTimKiem
-            // 
-            this.txtTimKiem.Location = new System.Drawing.Point(7, 25);
-            this.txtTimKiem.Name = "txtTimKiem";
-            this.txtTimKiem.Size = new System.Drawing.Size(241, 30);
-            this.txtTimKiem.TabIndex = 2;
-            // 
-            // groupBox1
-            // 
-            this.groupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.groupBox1.Controls.Add(this.button1);
-            this.groupBox1.Controls.Add(this.btn_Them);
-            this.groupBox1.Controls.Add(this.btn_Sua);
-            this.groupBox1.Controls.Add(this.btn_Xoa);
-            this.groupBox1.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(46, 448);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(917, 108);
-            this.groupBox1.TabIndex = 13;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Thao tác";
-            // 
-            // dgvThuong
-            // 
-            this.dgvThuong.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvThuong.BackgroundColor = System.Drawing.SystemColors.ControlLightLight;
-            this.dgvThuong.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvThuong.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.MaThuong,
-            this.MaNV,
-            this.HoTen,
-            this.GioiTinh,
-            this.NgaySinh,
-            this.NgayThuong,
-            this.LoaiThuong,
-            this.SoTienThuong,
-            this.LyDo,
-            this.NguoiPheDuyet});
-            this.dgvThuong.Location = new System.Drawing.Point(61, 111);
-            this.dgvThuong.Name = "dgvThuong";
-            this.dgvThuong.RowHeadersWidth = 51;
-            this.dgvThuong.RowTemplate.Height = 24;
-            this.dgvThuong.Size = new System.Drawing.Size(916, 332);
-            this.dgvThuong.TabIndex = 12;
-            // 
             // btn_TimKiem
             // 
             this.btn_TimKiem.BackColor = System.Drawing.SystemColors.ActiveCaption;
@@ -130,22 +82,45 @@
             this.btn_TimKiem.Text = "     Tìm Kiếm";
             this.btn_TimKiem.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // txtTimKiem
             // 
-            this.button1.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(209)))), ((int)(((byte)(0)))));
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.button1.Image = global::QuanLyNhanSu.Properties.Resources.cross_mark;
-            this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.Location = new System.Drawing.Point(672, 41);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(104, 35);
-            this.button1.TabIndex = 9;
-            this.button1.Text = "     Hủy";
-            this.button1.UseVisualStyleBackColor = false;
+            this.txtTimKiem.Location = new System.Drawing.Point(7, 25);
+            this.txtTimKiem.Name = "txtTimKiem";
+            this.txtTimKiem.Size = new System.Drawing.Size(241, 30);
+            this.txtTimKiem.TabIndex = 2;
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox1.Controls.Add(this.btn_Reset);
+            this.groupBox1.Controls.Add(this.btn_Them);
+            this.groupBox1.Controls.Add(this.btn_Sua);
+            this.groupBox1.Controls.Add(this.btn_Xoa);
+            this.groupBox1.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.Location = new System.Drawing.Point(46, 448);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(917, 108);
+            this.groupBox1.TabIndex = 13;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Thao tác";
+            // 
+            // btn_Reset
+            // 
+            this.btn_Reset.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btn_Reset.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(209)))), ((int)(((byte)(0)))));
+            this.btn_Reset.FlatAppearance.BorderSize = 0;
+            this.btn_Reset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Reset.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_Reset.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.btn_Reset.Image = global::QuanLyNhanSu.Properties.Resources.cross_mark;
+            this.btn_Reset.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btn_Reset.Location = new System.Drawing.Point(672, 41);
+            this.btn_Reset.Name = "btn_Reset";
+            this.btn_Reset.Size = new System.Drawing.Size(104, 35);
+            this.btn_Reset.TabIndex = 9;
+            this.btn_Reset.Text = "     Reset";
+            this.btn_Reset.UseVisualStyleBackColor = false;
             // 
             // btn_Them
             // 
@@ -198,6 +173,31 @@
             this.btn_Xoa.Text = "     Xóa";
             this.btn_Xoa.UseVisualStyleBackColor = false;
             // 
+            // dgvThuong
+            // 
+            this.dgvThuong.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvThuong.BackgroundColor = System.Drawing.SystemColors.ControlLightLight;
+            this.dgvThuong.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvThuong.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.MaThuong,
+            this.MaNhanVien,
+            this.TenNhanVien,
+            this.GioiTinh,
+            this.NgaySinh,
+            this.NgayThuong,
+            this.LoaiThuong,
+            this.SoTienThuong,
+            this.LyDo,
+            this.NguoiPheDuyet});
+            this.dgvThuong.Location = new System.Drawing.Point(61, 111);
+            this.dgvThuong.Name = "dgvThuong";
+            this.dgvThuong.RowHeadersWidth = 51;
+            this.dgvThuong.RowTemplate.Height = 24;
+            this.dgvThuong.Size = new System.Drawing.Size(916, 332);
+            this.dgvThuong.TabIndex = 12;
+            // 
             // panel1
             // 
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -216,19 +216,19 @@
             this.MaThuong.Name = "MaThuong";
             this.MaThuong.Width = 125;
             // 
-            // MaNV
+            // MaNhanVien
             // 
-            this.MaNV.HeaderText = "Mã nhân viên";
-            this.MaNV.MinimumWidth = 6;
-            this.MaNV.Name = "MaNV";
-            this.MaNV.Width = 50;
+            this.MaNhanVien.HeaderText = "Mã nhân viên";
+            this.MaNhanVien.MinimumWidth = 6;
+            this.MaNhanVien.Name = "MaNhanVien";
+            this.MaNhanVien.Width = 50;
             // 
-            // HoTen
+            // TenNhanVien
             // 
-            this.HoTen.HeaderText = "Tên Nhân Viên";
-            this.HoTen.MinimumWidth = 6;
-            this.HoTen.Name = "HoTen";
-            this.HoTen.Width = 125;
+            this.TenNhanVien.HeaderText = "Tên Nhân Viên";
+            this.TenNhanVien.MinimumWidth = 6;
+            this.TenNhanVien.Name = "TenNhanVien";
+            this.TenNhanVien.Width = 125;
             // 
             // GioiTinh
             // 
@@ -305,14 +305,15 @@
         private System.Windows.Forms.Button btn_TimKiem;
         private System.Windows.Forms.TextBox txtTimKiem;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btn_Reset;
         private System.Windows.Forms.Button btn_Them;
         private System.Windows.Forms.Button btn_Sua;
         private System.Windows.Forms.Button btn_Xoa;
         private System.Windows.Forms.DataGridView dgvThuong;
+        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.DataGridViewTextBoxColumn MaThuong;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MaNV;
-        private System.Windows.Forms.DataGridViewTextBoxColumn HoTen;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MaNhanVien;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TenNhanVien;
         private System.Windows.Forms.DataGridViewTextBoxColumn GioiTinh;
         private System.Windows.Forms.DataGridViewTextBoxColumn NgaySinh;
         private System.Windows.Forms.DataGridViewTextBoxColumn NgayThuong;
@@ -320,6 +321,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn SoTienThuong;
         private System.Windows.Forms.DataGridViewTextBoxColumn LyDo;
         private System.Windows.Forms.DataGridViewTextBoxColumn NguoiPheDuyet;
-        private System.Windows.Forms.Panel panel1;
     }
 }
