@@ -132,7 +132,7 @@ namespace QuanLyNhanSu
             if (MessageBox.Show("Bạn có muốn đăng xuất không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
             {
                 this.Hide();
-                DangNhap dangNhap = new DangNhap();
+                HoSoNhanVien dangNhap = new HoSoNhanVien();
                 dangNhap.ShowDialog();
             }
 

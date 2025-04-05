@@ -65,11 +65,11 @@
     <Compile Include="GUI\KeToan\TheoThang.Designer.cs">
       <DependentUpon>TheoThang.cs</DependentUpon>
     </Compile>
-    <Compile Include="GUI\NhanVien\HoSoNhanVien.cs">
+    <Compile Include="GUI\NhanVien\XemChamCong.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="GUI\NhanVien\HoSoNhanVien.Designer.cs">
-      <DependentUpon>HoSoNhanVien.cs</DependentUpon>
+    <Compile Include="GUI\NhanVien\XemChamCong.Designer.cs">
+      <DependentUpon>XemChamCong.cs</DependentUpon>
     </Compile>
     <Compile Include="GUI\QuanLy\FormHopDong.cs">
       <SubType>Form</SubType>
@@ -170,6 +170,12 @@
     <Compile Include="OOP\mdiProperties.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="GUI\NhanVien\ThongTinNV.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\NhanVien\ThongTinNV.Designer.cs">
+      <DependentUpon>ThongTinNV.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="GUI\KeToan\TheoNgay.resx">
       <DependentUpon>TheoNgay.cs</DependentUpon>
     </EmbeddedResource>
@@ -179,8 +185,11 @@
     <EmbeddedResource Include="GUI\KeToan\TheoTuan.resx">
       <DependentUpon>TheoTuan.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="GUI\NhanVien\HoSoNhanVien.resx">
-      <DependentUpon>HoSoNhanVien.cs</DependentUpon>
+    <EmbeddedResource Include="GUI\NhanVien\ThongTinNV.resx">
+      <DependentUpon>ThongTinNV.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\NhanVien\XemChamCong.resx">
+      <DependentUpon>XemChamCong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\QuanLy\FormHopDong.resx">
       <DependentUpon>FormHopDong.cs</DependentUpon>

@@ -66,7 +66,7 @@
             this.btn_LayLai.TabIndex = 3;
             this.btn_LayLai.Text = "Lấy lại mật khẩu";
             this.btn_LayLai.UseVisualStyleBackColor = false;
-            this.btn_LayLai.Click += new System.EventHandler(this.btn_LayLai_Click);
+           // this.btn_LayLai.Click += new System.EventHandler(this.btn_LayLai_Click);
             // 
             // txtEmaildky
             // 

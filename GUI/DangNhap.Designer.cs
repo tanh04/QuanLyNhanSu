@@ -1,6 +1,6 @@
 ﻿namespace QuanLyNhanSu
 {
-    partial class DangNhap
+    partial class HoSoNhanVien
     {
         /// <summary>
         /// Required designer variable.
