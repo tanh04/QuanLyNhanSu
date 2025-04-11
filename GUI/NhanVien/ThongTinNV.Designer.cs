@@ -29,26 +29,7 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.chkNam = new System.Windows.Forms.CheckBox();
-            this.txtDiaChi = new System.Windows.Forms.TextBox();
-            this.lblGioiTinh = new System.Windows.Forms.Label();
-            this.chkNu = new System.Windows.Forms.CheckBox();
-            this.txtCCCD = new System.Windows.Forms.TextBox();
-            this.lblCCCD = new System.Windows.Forms.Label();
-            this.lblNgaySinh = new System.Windows.Forms.Label();
-            this.lblDiaChi = new System.Windows.Forms.Label();
-            this.txtEmail = new System.Windows.Forms.TextBox();
-            this.lblEmail = new System.Windows.Forms.Label();
-            this.txtSoDienThoai = new System.Windows.Forms.TextBox();
-            this.lblSoDienThoai = new System.Windows.Forms.Label();
-            this.txtTenNhanVien = new System.Windows.Forms.TextBox();
-            this.lblTenNhanVien = new System.Windows.Forms.Label();
-            this.txtMaNhanVien = new System.Windows.Forms.TextBox();
-            this.lblMaNhanVien = new System.Windows.Forms.Label();
-            this.dtNgaySinh = new System.Windows.Forms.DateTimePicker();
             this.txtNgayVaoLam = new System.Windows.Forms.TextBox();
             this.txtTenHopDong = new System.Windows.Forms.TextBox();
             this.lblHopDong = new System.Windows.Forms.Label();
@@ -61,10 +42,29 @@
             this.lblPhongBan = new System.Windows.Forms.Label();
             this.txtChucVu = new System.Windows.Forms.TextBox();
             this.lblChucVu = new System.Windows.Forms.Label();
+            this.chkNam = new System.Windows.Forms.CheckBox();
+            this.txtDiaChi = new System.Windows.Forms.TextBox();
+            this.lblGioiTinh = new System.Windows.Forms.Label();
+            this.chkNu = new System.Windows.Forms.CheckBox();
+            this.txtCCCD = new System.Windows.Forms.TextBox();
+            this.lblCCCD = new System.Windows.Forms.Label();
+            this.dtNgaySinh = new System.Windows.Forms.DateTimePicker();
+            this.lblNgaySinh = new System.Windows.Forms.Label();
+            this.lblDiaChi = new System.Windows.Forms.Label();
+            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.lblEmail = new System.Windows.Forms.Label();
+            this.txtSoDienThoai = new System.Windows.Forms.TextBox();
+            this.lblSoDienThoai = new System.Windows.Forms.Label();
+            this.txtTenNhanVien = new System.Windows.Forms.TextBox();
+            this.lblTenNhanVien = new System.Windows.Forms.Label();
+            this.txtMaNhanVien = new System.Windows.Forms.TextBox();
+            this.lblMaNhanVien = new System.Windows.Forms.Label();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
+            this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -74,32 +74,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.Controls.Add(this.groupBox1);
             this.panel1.Controls.Add(this.groupBox2);
-            this.panel1.Enabled = false;
             this.panel1.Location = new System.Drawing.Point(12, 14);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1119, 350);
             this.panel1.TabIndex = 0;
-            // 
-            // groupBox2
-            // 
-            this.groupBox2.Controls.Add(this.pictureBox1);
-            this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(17, 13);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(150, 221);
-            this.groupBox2.TabIndex = 2;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Hình ảnh";
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = global::QuanLyNhanSu.Properties.Resources.avatar;
-            this.pictureBox1.Location = new System.Drawing.Point(6, 35);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(138, 154);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
             // 
             // groupBox1
             // 
@@ -143,6 +121,120 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin cá nhân";
             // 
+            // txtNgayVaoLam
+            // 
+            this.txtNgayVaoLam.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtNgayVaoLam.Location = new System.Drawing.Point(692, 120);
+            this.txtNgayVaoLam.Name = "txtNgayVaoLam";
+            this.txtNgayVaoLam.ReadOnly = true;
+            this.txtNgayVaoLam.Size = new System.Drawing.Size(210, 30);
+            this.txtNgayVaoLam.TabIndex = 71;
+            // 
+            // txtTenHopDong
+            // 
+            this.txtTenHopDong.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtTenHopDong.Location = new System.Drawing.Point(464, 247);
+            this.txtTenHopDong.Name = "txtTenHopDong";
+            this.txtTenHopDong.ReadOnly = true;
+            this.txtTenHopDong.Size = new System.Drawing.Size(210, 30);
+            this.txtTenHopDong.TabIndex = 70;
+            // 
+            // lblHopDong
+            // 
+            this.lblHopDong.AutoSize = true;
+            this.lblHopDong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHopDong.Location = new System.Drawing.Point(461, 225);
+            this.lblHopDong.Name = "lblHopDong";
+            this.lblHopDong.Size = new System.Drawing.Size(80, 20);
+            this.lblHopDong.TabIndex = 69;
+            this.lblHopDong.Text = "Hợp đồng:";
+            // 
+            // lblNgayVaoLam
+            // 
+            this.lblNgayVaoLam.AutoSize = true;
+            this.lblNgayVaoLam.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNgayVaoLam.Location = new System.Drawing.Point(688, 96);
+            this.lblNgayVaoLam.Name = "lblNgayVaoLam";
+            this.lblNgayVaoLam.Size = new System.Drawing.Size(104, 20);
+            this.lblNgayVaoLam.TabIndex = 65;
+            this.lblNgayVaoLam.Text = "Ngày vào làm:";
+            // 
+            // txtTenBaoHiem
+            // 
+            this.txtTenBaoHiem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtTenBaoHiem.Location = new System.Drawing.Point(691, 58);
+            this.txtTenBaoHiem.Name = "txtTenBaoHiem";
+            this.txtTenBaoHiem.ReadOnly = true;
+            this.txtTenBaoHiem.Size = new System.Drawing.Size(210, 30);
+            this.txtTenBaoHiem.TabIndex = 64;
+            // 
+            // lblTenBaoHiem
+            // 
+            this.lblTenBaoHiem.AutoSize = true;
+            this.lblTenBaoHiem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTenBaoHiem.Location = new System.Drawing.Point(688, 35);
+            this.lblTenBaoHiem.Name = "lblTenBaoHiem";
+            this.lblTenBaoHiem.Size = new System.Drawing.Size(107, 20);
+            this.lblTenBaoHiem.TabIndex = 63;
+            this.lblTenBaoHiem.Text = "Loại bảo hiểm:";
+            // 
+            // txtTrinhDo
+            // 
+            this.txtTrinhDo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtTrinhDo.Location = new System.Drawing.Point(464, 185);
+            this.txtTrinhDo.Name = "txtTrinhDo";
+            this.txtTrinhDo.ReadOnly = true;
+            this.txtTrinhDo.Size = new System.Drawing.Size(210, 30);
+            this.txtTrinhDo.TabIndex = 62;
+            // 
+            // lblTrinhDo
+            // 
+            this.lblTrinhDo.AutoSize = true;
+            this.lblTrinhDo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTrinhDo.Location = new System.Drawing.Point(461, 163);
+            this.lblTrinhDo.Name = "lblTrinhDo";
+            this.lblTrinhDo.Size = new System.Drawing.Size(66, 20);
+            this.lblTrinhDo.TabIndex = 61;
+            this.lblTrinhDo.Text = "Trình độ:";
+            // 
+            // txtPhongBan
+            // 
+            this.txtPhongBan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPhongBan.Location = new System.Drawing.Point(463, 119);
+            this.txtPhongBan.Name = "txtPhongBan";
+            this.txtPhongBan.ReadOnly = true;
+            this.txtPhongBan.Size = new System.Drawing.Size(210, 30);
+            this.txtPhongBan.TabIndex = 60;
+            // 
+            // lblPhongBan
+            // 
+            this.lblPhongBan.AutoSize = true;
+            this.lblPhongBan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPhongBan.Location = new System.Drawing.Point(461, 96);
+            this.lblPhongBan.Name = "lblPhongBan";
+            this.lblPhongBan.Size = new System.Drawing.Size(83, 20);
+            this.lblPhongBan.TabIndex = 57;
+            this.lblPhongBan.Text = "Phòng ban:";
+            // 
+            // txtChucVu
+            // 
+            this.txtChucVu.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtChucVu.Location = new System.Drawing.Point(463, 58);
+            this.txtChucVu.Name = "txtChucVu";
+            this.txtChucVu.ReadOnly = true;
+            this.txtChucVu.Size = new System.Drawing.Size(210, 30);
+            this.txtChucVu.TabIndex = 56;
+            // 
+            // lblChucVu
+            // 
+            this.lblChucVu.AutoSize = true;
+            this.lblChucVu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblChucVu.Location = new System.Drawing.Point(459, 35);
+            this.lblChucVu.Name = "lblChucVu";
+            this.lblChucVu.Size = new System.Drawing.Size(64, 20);
+            this.lblChucVu.TabIndex = 55;
+            this.lblChucVu.Text = "Chức vụ:";
+            // 
             // chkNam
             // 
             this.chkNam.AutoSize = true;
@@ -159,6 +251,7 @@
             this.txtDiaChi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDiaChi.Location = new System.Drawing.Point(235, 120);
             this.txtDiaChi.Name = "txtDiaChi";
+            this.txtDiaChi.ReadOnly = true;
             this.txtDiaChi.Size = new System.Drawing.Size(210, 30);
             this.txtDiaChi.TabIndex = 54;
             // 
@@ -188,6 +281,7 @@
             this.txtCCCD.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtCCCD.Location = new System.Drawing.Point(7, 247);
             this.txtCCCD.Name = "txtCCCD";
+            this.txtCCCD.ReadOnly = true;
             this.txtCCCD.Size = new System.Drawing.Size(210, 30);
             this.txtCCCD.TabIndex = 53;
             // 
@@ -200,6 +294,17 @@
             this.lblCCCD.Size = new System.Drawing.Size(100, 20);
             this.lblCCCD.TabIndex = 52;
             this.lblCCCD.Text = "CCCD/CMND:";
+            // 
+            // dtNgaySinh
+            // 
+            this.dtNgaySinh.Enabled = false;
+            this.dtNgaySinh.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtNgaySinh.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtNgaySinh.Location = new System.Drawing.Point(240, 244);
+            this.dtNgaySinh.Name = "dtNgaySinh";
+            this.dtNgaySinh.Size = new System.Drawing.Size(127, 27);
+            this.dtNgaySinh.TabIndex = 42;
+            this.dtNgaySinh.Value = new System.DateTime(2025, 3, 5, 0, 0, 0, 0);
             // 
             // lblNgaySinh
             // 
@@ -226,6 +331,7 @@
             this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtEmail.Location = new System.Drawing.Point(234, 58);
             this.txtEmail.Name = "txtEmail";
+            this.txtEmail.ReadOnly = true;
             this.txtEmail.Size = new System.Drawing.Size(210, 30);
             this.txtEmail.TabIndex = 47;
             // 
@@ -244,6 +350,7 @@
             this.txtSoDienThoai.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtSoDienThoai.Location = new System.Drawing.Point(7, 185);
             this.txtSoDienThoai.Name = "txtSoDienThoai";
+            this.txtSoDienThoai.ReadOnly = true;
             this.txtSoDienThoai.Size = new System.Drawing.Size(210, 30);
             this.txtSoDienThoai.TabIndex = 45;
             // 
@@ -262,6 +369,7 @@
             this.txtTenNhanVien.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTenNhanVien.Location = new System.Drawing.Point(6, 119);
             this.txtTenNhanVien.Name = "txtTenNhanVien";
+            this.txtTenNhanVien.ReadOnly = true;
             this.txtTenNhanVien.Size = new System.Drawing.Size(210, 30);
             this.txtTenNhanVien.TabIndex = 43;
             // 
@@ -280,6 +388,7 @@
             this.txtMaNhanVien.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtMaNhanVien.Location = new System.Drawing.Point(6, 58);
             this.txtMaNhanVien.Name = "txtMaNhanVien";
+            this.txtMaNhanVien.ReadOnly = true;
             this.txtMaNhanVien.Size = new System.Drawing.Size(210, 30);
             this.txtMaNhanVien.TabIndex = 39;
             // 
@@ -293,124 +402,27 @@
             this.lblMaNhanVien.TabIndex = 38;
             this.lblMaNhanVien.Text = "Mã nhân viên:";
             // 
-            // dtNgaySinh
+            // groupBox2
             // 
-            this.dtNgaySinh.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtNgaySinh.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtNgaySinh.Location = new System.Drawing.Point(240, 244);
-            this.dtNgaySinh.Name = "dtNgaySinh";
-            this.dtNgaySinh.Size = new System.Drawing.Size(127, 27);
-            this.dtNgaySinh.TabIndex = 42;
-            this.dtNgaySinh.Value = new System.DateTime(2025, 3, 5, 0, 0, 0, 0);
+            this.groupBox2.Controls.Add(this.pictureBox1);
+            this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox2.Location = new System.Drawing.Point(17, 13);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(150, 221);
+            this.groupBox2.TabIndex = 2;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Hình ảnh";
             // 
-            // txtNgayVaoLam
+            // pictureBox1
             // 
-            this.txtNgayVaoLam.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtNgayVaoLam.Location = new System.Drawing.Point(692, 120);
-            this.txtNgayVaoLam.Name = "txtNgayVaoLam";
-            this.txtNgayVaoLam.Size = new System.Drawing.Size(210, 30);
-            this.txtNgayVaoLam.TabIndex = 71;
-            // 
-            // txtTenHopDong
-            // 
-            this.txtTenHopDong.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtTenHopDong.Location = new System.Drawing.Point(464, 247);
-            this.txtTenHopDong.Name = "txtTenHopDong";
-            this.txtTenHopDong.Size = new System.Drawing.Size(210, 30);
-            this.txtTenHopDong.TabIndex = 70;
-            // 
-            // lblHopDong
-            // 
-            this.lblHopDong.AutoSize = true;
-            this.lblHopDong.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHopDong.Location = new System.Drawing.Point(461, 225);
-            this.lblHopDong.Name = "lblHopDong";
-            this.lblHopDong.Size = new System.Drawing.Size(80, 20);
-            this.lblHopDong.TabIndex = 69;
-            this.lblHopDong.Text = "Hợp đồng:";
-            // 
-            // lblNgayVaoLam
-            // 
-            this.lblNgayVaoLam.AutoSize = true;
-            this.lblNgayVaoLam.Enabled = false;
-            this.lblNgayVaoLam.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNgayVaoLam.Location = new System.Drawing.Point(688, 96);
-            this.lblNgayVaoLam.Name = "lblNgayVaoLam";
-            this.lblNgayVaoLam.Size = new System.Drawing.Size(104, 20);
-            this.lblNgayVaoLam.TabIndex = 65;
-            this.lblNgayVaoLam.Text = "Ngày vào làm:";
-            // 
-            // txtTenBaoHiem
-            // 
-            this.txtTenBaoHiem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtTenBaoHiem.Location = new System.Drawing.Point(691, 58);
-            this.txtTenBaoHiem.Name = "txtTenBaoHiem";
-            this.txtTenBaoHiem.Size = new System.Drawing.Size(210, 30);
-            this.txtTenBaoHiem.TabIndex = 64;
-            // 
-            // lblTenBaoHiem
-            // 
-            this.lblTenBaoHiem.AutoSize = true;
-            this.lblTenBaoHiem.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTenBaoHiem.Location = new System.Drawing.Point(688, 35);
-            this.lblTenBaoHiem.Name = "lblTenBaoHiem";
-            this.lblTenBaoHiem.Size = new System.Drawing.Size(107, 20);
-            this.lblTenBaoHiem.TabIndex = 63;
-            this.lblTenBaoHiem.Text = "Loại bảo hiểm:";
-            // 
-            // txtTrinhDo
-            // 
-            this.txtTrinhDo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtTrinhDo.Location = new System.Drawing.Point(464, 185);
-            this.txtTrinhDo.Name = "txtTrinhDo";
-            this.txtTrinhDo.Size = new System.Drawing.Size(210, 30);
-            this.txtTrinhDo.TabIndex = 62;
-            // 
-            // lblTrinhDo
-            // 
-            this.lblTrinhDo.AutoSize = true;
-            this.lblTrinhDo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTrinhDo.Location = new System.Drawing.Point(461, 163);
-            this.lblTrinhDo.Name = "lblTrinhDo";
-            this.lblTrinhDo.Size = new System.Drawing.Size(66, 20);
-            this.lblTrinhDo.TabIndex = 61;
-            this.lblTrinhDo.Text = "Trình độ:";
-            // 
-            // txtPhongBan
-            // 
-            this.txtPhongBan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPhongBan.Location = new System.Drawing.Point(463, 119);
-            this.txtPhongBan.Name = "txtPhongBan";
-            this.txtPhongBan.Size = new System.Drawing.Size(210, 30);
-            this.txtPhongBan.TabIndex = 60;
-            // 
-            // lblPhongBan
-            // 
-            this.lblPhongBan.AutoSize = true;
-            this.lblPhongBan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPhongBan.Location = new System.Drawing.Point(461, 96);
-            this.lblPhongBan.Name = "lblPhongBan";
-            this.lblPhongBan.Size = new System.Drawing.Size(83, 20);
-            this.lblPhongBan.TabIndex = 57;
-            this.lblPhongBan.Text = "Phòng ban:";
-            // 
-            // txtChucVu
-            // 
-            this.txtChucVu.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtChucVu.Location = new System.Drawing.Point(463, 58);
-            this.txtChucVu.Name = "txtChucVu";
-            this.txtChucVu.Size = new System.Drawing.Size(210, 30);
-            this.txtChucVu.TabIndex = 56;
-            // 
-            // lblChucVu
-            // 
-            this.lblChucVu.AutoSize = true;
-            this.lblChucVu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblChucVu.Location = new System.Drawing.Point(459, 35);
-            this.lblChucVu.Name = "lblChucVu";
-            this.lblChucVu.Size = new System.Drawing.Size(64, 20);
-            this.lblChucVu.TabIndex = 55;
-            this.lblChucVu.Text = "Chức vụ:";
+            this.pictureBox1.Enabled = false;
+            this.pictureBox1.Image = global::QuanLyNhanSu.Properties.Resources.avatar;
+            this.pictureBox1.Location = new System.Drawing.Point(6, 35);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(138, 154);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
             // 
             // ThongTinNV
             // 
@@ -421,10 +433,10 @@
             this.Name = "ThongTinNV";
             this.Text = "ThongTinNV";
             this.panel1.ResumeLayout(false);
-            this.groupBox2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
         }

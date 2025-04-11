@@ -25,15 +25,18 @@ namespace QuanLyNhanSu
 
             return dt;
         }
-
+        public bool IsMaHopDongExists(string maHopDong)
+        {
+            return dao.CheckMaHopDongExists(maHopDong); // Hàm trong DAL kiểm tra tồn tại
+        }
         public bool AddHopDong(HopDongDTO hd)
         {
             return dao.AddHopDong(hd);
         }
 
-        public bool UpdateHopDong(HopDongDTO hd)
+        public bool UpdateHopDong(HopDongDTO hd, string maCu)
         {
-            return dao.UpdateHopDong(hd);
+            return dao.UpdateHopDong(hd, maCu);
         }
 
         public bool DeleteHopDong(string MaHopDong)

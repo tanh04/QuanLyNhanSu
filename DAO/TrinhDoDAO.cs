@@ -38,6 +38,28 @@ namespace QuanLyNhanSu
             }
             return result;
         }
+        public bool CheckMaTrinhDoExists(string ma)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = "SELECT COUNT(*) FROM TrinhDo WHERE MaTrinhDo = @ma";
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@ma", ma);
+                        int count = (int)cmd.ExecuteScalar();
+                        return count > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error checking MaTrinhDo: " + ex.Message);
+                return false;
+            }
+        }
 
         public bool AddTrinhDo(TrinhDoDTO td)
         {
@@ -66,23 +88,28 @@ namespace QuanLyNhanSu
             }
         }
 
-        public bool UpdateTrinhDo(TrinhDoDTO td)
+        public bool UpdateTrinhDo(TrinhDoDTO td, string maCu)
         {
             try
             {
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
-                    string query = @"UPDATE TrinhDo 
-                                SET TenTrinhDo = @TenTrinhDo 
-                                WHERE MaTrinhDo = @MaTrinhDo";
+                    string query = @"UPDATE TrinhDo  SET 
+                                 MaTrinhDo = @MaMoi,
+                                 TenTrinhDo = @TenTrinhDo
+                                WHERE MaTrinhDo= @MaCu";
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
                         cmd.Parameters.AddWithValue("@MaTrinhDo", td.MaTrinhDo);
                         cmd.Parameters.AddWithValue("@TenTrinhDo", td.TenTrinhDo);
+                        cmd.Parameters.AddWithValue("@MaCu", maCu);
 
-                        int rowsAffected = cmd.ExecuteNonQuery();
-                        return rowsAffected > 0;
+
+                        int rows = cmd.ExecuteNonQuery();
+                        return rows > 0;
+
+
                     }
                 }
             }

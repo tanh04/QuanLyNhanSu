@@ -25,15 +25,19 @@ namespace QuanLyNhanSu
 
             return dt;
         }
+        public bool IsMaPhongBanExists(string maPhongBan)
+        {
+            return dao.CheckPhongBanExists(maPhongBan);
+        }
 
         public bool AddPhongBan(PhongBanDTO pb)
         {
             return dao.AddPhongBan(pb);
         }
 
-        public bool UpdatePhongBan(PhongBanDTO pb)
+        public bool UpdatePhongBan(PhongBanDTO pb, string maCu)
         {
-            return dao.UpdatePhongBan(pb);
+            return dao.UpdatePhongBan(pb, maCu);
         }
 
         public bool DeletePhongBan(string MaPhongBan)

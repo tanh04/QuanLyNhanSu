@@ -42,16 +42,45 @@ namespace QuanLyNhanSu
             }
             return result;
         }
+        public bool CheckMaBaoHiemExists(string ma)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = "SELECT COUNT(*) FROM BaoHiem WHERE MaBaoHiem = @ma";
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@ma", ma);
+                        int count = (int)cmd.ExecuteScalar();
+                        return count > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error checking MaBaoHiem: " + ex.Message);
+                return false;
+            }
+        }
+
 
         public bool AddBaoHiem(BaoHiemDTO bh)
         {
             try
             {
+                //if (CheckMaBaoHiemExists(bh.MaBaoHiem))
+                //{
+                //    Console.WriteLine("Mã bảo hiểm đã tồn tại.");
+                //    return false; // Không thêm nếu mã trùng
+                //}
+
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
                     string query = @"INSERT INTO BaoHiem (MaBaoHiem, TenBaoHiem, MucDongBaoHiem, NgayBatDau, NgayKetThuc, TrangThai) 
-                                VALUES (@MaBaoHiem, @TenBaoHiem, @MucDongBaoHiem, @NgayBatDau, @NgayKetThuc, @TrangThai)";
+                            VALUES (@MaBaoHiem, @TenBaoHiem, @MucDongBaoHiem, @NgayBatDau, @NgayKetThuc, @TrangThai)";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
@@ -73,39 +102,33 @@ namespace QuanLyNhanSu
             }
         }
 
-        public bool UpdateBaoHiem(BaoHiemDTO bh)
+        public bool UpdateBaoHiem(BaoHiemDTO bh, string maCu)
         {
-            try
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                using (SqlConnection sqlConnection = new SqlConnection(connectionString))
+                conn.Open();
+                string query = @"UPDATE BaoHiem SET 
+                            MaBaoHiem = @MaMoi,
+                            TenBaoHiem = @Ten,
+                            MucDongBaoHiem = @Muc,
+                            NgayBatDau = @BatDau,
+                            NgayKetThuc = @KetThuc,
+                            TrangThai = @TrangThai
+                         WHERE MaBaoHiem = @MaCu";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
-                    sqlConnection.Open();
-                    string query = @"UPDATE BaoHiem 
-                            SET TenBaoHiem = @TenBaoHiem, 
-                                MucDongBaoHiem = @MucDongBaoHiem, 
-                                NgayBatDau = @NgayBatDau, 
-                                NgayKetThuc = @NgayKetThuc,
-                                TrangThai = @TrangThai 
-                            WHERE MaBaoHiem = @MaBaoHiem";
+                    cmd.Parameters.AddWithValue("@MaMoi", bh.MaBaoHiem);
+                    cmd.Parameters.AddWithValue("@Ten", bh.TenBaoHiem);
+                    cmd.Parameters.AddWithValue("@Muc", bh.MucDongBaoHiem);
+                    cmd.Parameters.AddWithValue("@BatDau", bh.NgayBatDau);
+                    cmd.Parameters.AddWithValue("@KetThuc", bh.NgayKetThuc);
+                    cmd.Parameters.AddWithValue("@TrangThai", bh.TrangThai);
+                    cmd.Parameters.AddWithValue("@MaCu", maCu);
 
-                    using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
-                    {
-                        cmd.Parameters.AddWithValue("@MaBaoHiem", bh.MaBaoHiem);
-                        cmd.Parameters.AddWithValue("@TenBaoHiem", bh.TenBaoHiem);
-                        cmd.Parameters.AddWithValue("@MucDongBaoHiem", bh.MucDongBaoHiem);
-                        cmd.Parameters.AddWithValue("@NgayBatDau", bh.NgayBatDau);
-                        cmd.Parameters.AddWithValue("@NgayKetThuc", bh.NgayKetThuc);
-                        cmd.Parameters.AddWithValue("@TrangThai", bh.TrangThai);
-
-                        int rowsAffected = cmd.ExecuteNonQuery();
-                        return rowsAffected > 0;
-                    }
+                    int rows = cmd.ExecuteNonQuery();
+                    return rows > 0;
                 }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Error updating BaoHiem: " + ex.Message);
-                return false;
             }
         }
 

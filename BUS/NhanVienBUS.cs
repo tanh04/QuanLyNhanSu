@@ -99,5 +99,12 @@ namespace QuanLyNhanSu
             NhanVienDAO dao = new NhanVienDAO();
             return dao.GetDanhSachBaoHiem();
         }
+
+        ///KẾ TOÁN
+        public static DataTable LayTatCaNhanVien()
+        {
+            return NhanVienDAO.LayTatCaNhanVien();
+        }
+
     }
 }

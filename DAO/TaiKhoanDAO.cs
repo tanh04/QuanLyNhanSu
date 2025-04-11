@@ -39,5 +39,30 @@ namespace QuanLyNhanSu
             return null; // Đăng nhập thất bại
         }
 
+        public string LayMatKhauTheoEmail(string email)
+        {
+            string matKhau = null;
+
+            string query = @"
+        SELECT tk.MatKhau 
+        FROM TaiKhoan tk
+        JOIN NhanVien nv ON tk.MaNhanVien = nv.MaNhanVien
+        WHERE nv.Email = @Email";
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.AddWithValue("@Email", email);
+                conn.Open();
+
+                object result = cmd.ExecuteScalar();
+                if (result != null)
+                    matKhau = result.ToString();
+            }
+
+            return matKhau;
+        }
+
+
     }
 }

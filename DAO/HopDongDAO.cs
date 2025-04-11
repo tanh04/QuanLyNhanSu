@@ -40,6 +40,29 @@ namespace QuanLyNhanSu
             }
             return result;
         }
+        public bool CheckMaHopDongExists(string ma)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = "SELECT COUNT(*) FROM HopDong WHERE MaHopDong = @ma";
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@ma", ma);
+                        int count = (int)cmd.ExecuteScalar();
+                        return count > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error checking MaHopDong: " + ex.Message);
+                return false;
+            }
+        }
+
 
         public bool AddHopDong(HopDongDTO hd)
         {
@@ -70,26 +93,30 @@ namespace QuanLyNhanSu
             }
         }
 
-        public bool UpdateHopDong(HopDongDTO hd)
+        public bool UpdateHopDong(HopDongDTO hd, string maCu)
         {
             try
             {
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
-                    string query = @"UPDATE HopDong 
-                                SET TenHopDong = @TenHopDong, LuongCoBan = @LuongCoBan, PhuCap = @PhuCap
+                    string query = @"UPDATE HopDong  SET 
+                                MaBaoHiem = @MaMoi,
+                                TenHopDong = @TenHopDong, 
+                                LuongCoBan = @LuongCoBan, 
+                                PhuCap = @PhuCap
                                 WHERE MaHopDong = @MaHopDong";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
-                        cmd.Parameters.AddWithValue("@MaHopDong", hd.MaHopDong);
+                        cmd.Parameters.AddWithValue("@MaMoi", hd.MaHopDong);
                         cmd.Parameters.AddWithValue("@TenHopDong", hd.TenHopDong);
                         cmd.Parameters.AddWithValue("@LuongCoBan", hd.LuongCoBan);
                         cmd.Parameters.AddWithValue("@PhuCap", hd.PhuCap);
+                        cmd.Parameters.AddWithValue("@MaCu", maCu);
 
-                        int rowsAffected = cmd.ExecuteNonQuery();
-                        return rowsAffected > 0;
+                        int rows = cmd.ExecuteNonQuery();
+                        return rows > 0;
                     }
                 }
             }

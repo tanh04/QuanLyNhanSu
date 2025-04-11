@@ -5,7 +5,7 @@ using System.Data;
 
 namespace QuanLyNhanSu
 {
-    public class chucVuBus
+    public class ChucVuBus
     {
         private ChucVuDAO dao = new ChucVuDAO();
         private static string connectionString = "Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
@@ -25,15 +25,18 @@ namespace QuanLyNhanSu
 
             return dt;
         }
-
+        public bool IsMaChucVuExists(string maChucVu)
+        {
+            return dao.CheckMaChucVuExists(maChucVu); // Hàm trong DAL kiểm tra tồn tại
+        }
         public bool AddChucVu(ChucVuDTO cv)
         {
             return dao.AddChucVu(cv);
 
         }
-        public bool UpdateChucVu(ChucVuDTO cv)
+        public bool UpdateChucVu(ChucVuDTO cv, string maCu)
         {
-            return dao.UpdateChucVu(cv);
+            return dao.UpdateChucVu(cv, maCu);
         }
         public bool DeleteChucVu(string MaChucVu)
         {

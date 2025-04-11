@@ -25,15 +25,19 @@ namespace QuanLyNhanSu
 
             return dt;
         }
+        public bool IsMaTrinhDoExists(string maTrinhDo)
+        {
+            return dao.CheckMaTrinhDoExists(maTrinhDo); // Hàm trong DAL kiểm tra tồn tại
+        }
 
         public bool AddTrinhDo(TrinhDoDTO td)
         {
             return dao.AddTrinhDo(td);
         }
 
-        public bool UpdateTrinhDo(TrinhDoDTO td)
+        public bool UpdateTrinhDo(TrinhDoDTO td, string maCu)
         {
-            return dao.UpdateTrinhDo(td);
+            return dao.UpdateTrinhDo(td, maCu);
         }
 
         public bool DeleteTrinhDo(string MaTrinhDo)

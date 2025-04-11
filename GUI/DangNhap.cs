@@ -1,69 +1,95 @@
 ﻿using System;
 using System.Windows.Forms;
+using MaterialSkin;
+using MaterialSkin.Controls;
 
 namespace QuanLyNhanSu
 {
-    public partial class HoSoNhanVien : Form
+    public partial class DangNhap : MaterialSkin.Controls.MaterialForm
     {
         private TaiKhoanBUS taiKhoanBUS = new TaiKhoanBUS();
 
-        public HoSoNhanVien()
+        public DangNhap()
         {
             InitializeComponent();
+            this.materialQuenMatKhau.Click += MaterialQuenMatKhau_Click;
+            this.materialChb_HienMatKhau.CheckedChanged += materialChb_HienMatKhau_CheckedChanged;
+
+            // MaterialSkin setup
+            var materialSkinManager = MaterialSkinManager.Instance;
+            materialSkinManager.AddFormToManage(this);
+            materialSkinManager.Theme = MaterialSkinManager.Themes.LIGHT;
+
+            materialSkinManager.ColorScheme = new ColorScheme(
+                Primary.Blue600, Primary.Blue700,
+                Primary.Blue200, Accent.LightBlue200,
+                TextShade.WHITE
+            );
+
+            this.materialMatKhau.PasswordChar = '*';  // Ẩn mật khẩu
         }
 
-        private void btnDangNhap_Click(object sender, EventArgs e)
-{
-    string tenTaiKhoan = txtTenTaiKhoan.Text;
-    string matKhau = txtMatKhau.Text;
-
-    // Check for empty inputs
-    if (string.IsNullOrEmpty(tenTaiKhoan) || string.IsNullOrEmpty(matKhau))
-    {
-        MessageBox.Show("Please enter your credentials!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        return;
-    }
-
-    // Validate login
-    TaiKhoanDTO taiKhoan = taiKhoanBUS.DangNhap(tenTaiKhoan, matKhau);
-
-    if (taiKhoan != null)
-    {
-        MessageBox.Show("Đăng nhập thành công!", "Notification", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-        // Depending on the role, navigate accordingly
-        switch (taiKhoan.MaVaiTro)
+        private void MaterialQuenMatKhau_Click(object sender, EventArgs e)
         {
-            case "QL": // Manager
-                QuanLy formQuanLy = new QuanLy();
-                formQuanLy.ShowDialog();
-                break;
-            case "KT": // Accountant
-                KeToan formKeToan = new KeToan();
-                formKeToan.ShowDialog();
-                break;
-            case "NV": // Employee
-                // Pass MaNhanVien to the NhanVien form
-                NhanVien formNhanVien = new NhanVien(taiKhoan.MaNhanVien);
-                formNhanVien.ShowDialog();
-                break;
-            default:
-                MessageBox.Show("Invalid role!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                break;
+            QuenMatKhau formQuen = new QuenMatKhau();
+            formQuen.ShowDialog(); // Hiện form quên mật khẩu
         }
 
-        this.Hide(); // Hide the login form
-    }
-    else
-    {
-        MessageBox.Show("Incorrect username or password!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-    }
-}
-
-        private void link_QuenMatKhau_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        private void materialDanhNhap_Click(object sender, EventArgs e)
         {
-            QuenMatKhau formQuenMatKhau = new QuenMatKhau();
-            formQuenMatKhau.ShowDialog();
+            string tenTaiKhoan = materialTenDangNhap.Text;
+            string matKhau = materialMatKhau.Text;
+
+            if (string.IsNullOrEmpty(tenTaiKhoan) || string.IsNullOrEmpty(matKhau))
+            {
+                MessageBox.Show("Vui lòng nhập tài khoản và mật khẩu!");
+                return;
+            }
+
+            TaiKhoanDTO taiKhoan = taiKhoanBUS.DangNhap(tenTaiKhoan, matKhau);
+
+            if (taiKhoan != null)
+            {
+                this.Hide(); // Ẩn form đăng nhập
+
+                // Gọi form chào mừng
+                FormChaoMung chaoMung = new FormChaoMung(taiKhoan.TenTaiKhoan);
+                var result = chaoMung.ShowDialog();
+
+                if (result == DialogResult.OK)
+                {
+                    switch (taiKhoan.MaVaiTro)
+                    {
+                        case "QL":
+                            new QuanLy().Show();
+                            break;
+                        case "KT":
+                            new KeToan().Show();
+                            break;
+                        case "NV":
+                            new NhanVien(taiKhoan.MaNhanVien).Show();
+                            break;
+                        default:
+                            MessageBox.Show("Vai trò không hợp lệ!");
+                            Application.Exit();
+                            break;
+                    }
+                }
+                else
+                {
+                    // Người dùng không nhấn Next, thoát
+                    Application.Exit();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Sai tên đăng nhập hoặc mật khẩu!");
+            }
+        }
+
+        private void materialChb_HienMatKhau_CheckedChanged(object sender, EventArgs e)
+        {
+            materialMatKhau.PasswordChar = materialChb_HienMatKhau.Checked ? '\0' : '*';
         }
     }
 }

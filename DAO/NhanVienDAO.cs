@@ -213,6 +213,13 @@ namespace QuanLyNhanSu
             return DataProvider.Instance.ExecuteQuery(query);
         }
 
+        ///KẾ TOÁN
+        public static DataTable LayTatCaNhanVien()
+        {
+            string query = "SELECT MaNhanVien FROM NhanVien";
+            return DataProvider.Instance.ExecuteQuery(query);
+        }
+
     }
 
 }

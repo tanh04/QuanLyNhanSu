@@ -38,6 +38,29 @@ namespace QuanLyNhanSu
             }
             return result;
         }
+        public bool CheckPhongBanExists(string ma)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = "SELECT COUNT(*) FROM PhongBan WHERE MaPhongBan = @ma";
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@ma", ma);
+                        int count = (int)cmd.ExecuteScalar();
+                        return count > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error checking MaPhongban: " + ex.Message);
+                return false;
+            }
+        }
+
 
         public bool AddPhongBan(PhongBanDTO pb)
         {
@@ -66,31 +89,34 @@ namespace QuanLyNhanSu
             }
         }
 
-        public bool UpdatePhongBan(PhongBanDTO pb)
+        public bool UpdatePhongBan(PhongBanDTO pb, string maCu)
         {
             try
             {
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
-                    string query = @"UPDATE PhongBan 
-                                SET TenPhongBan = @TenPhongBan 
-                                WHERE MaPhongBan = @MaPhongBan";
+                    string query = @"UPDATE Phongban  SET 
+                                 MaPhongBan = @MaMoi,
+                                 TenPhongBan = @TenPhongBan
+                                WHERE MaPhongBan = @MaCu";
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
                         cmd.Parameters.AddWithValue("@MaPhongBan", pb.MaPhongBan);
                         cmd.Parameters.AddWithValue("@TenPhongBan", pb.TenPhongBan);
-                        // Execute UPDATE statement
-                        int rowsAffected = cmd.ExecuteNonQuery();
+                        cmd.Parameters.AddWithValue("@MaCu", maCu);
 
-                        // Check if any row was affected, indicating success
-                        return rowsAffected > 0;
+
+                        int rows = cmd.ExecuteNonQuery();
+                        return rows > 0;
+
+
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine("Error updating PhongBan: " + ex.Message);
+                Console.WriteLine("Lỗi khi cập nhật Phòng ban: " + ex.Message);
                 return false;
             }
         }

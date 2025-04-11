@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BaoHiemBUS.cs" />
+    <Compile Include="ChamCongBUS.cs" />
     <Compile Include="ChucVuBUS.cs" />
     <Compile Include="HopDongBUS.cs" />
     <Compile Include="NhanVienBUS.cs" />

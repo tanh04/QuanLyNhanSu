@@ -25,16 +25,22 @@ namespace QuanLyNhanSu
 
             return dt;
         }
+        public bool IsMaBaoHiemExists(string maBaoHiem)
+        {
+            return dao.CheckMaBaoHiemExists(maBaoHiem); // Hàm trong DAL kiểm tra tồn tại
+        }
+
 
         public bool AddBaoHiem(BaoHiemDTO bh)
         {
             return dao.AddBaoHiem(bh);
         }
 
-        public bool UpdateBaoHiem(BaoHiemDTO bh)
+        public bool UpdateBaoHiem(BaoHiemDTO bh, string maCu)
         {
-            return dao.UpdateBaoHiem(bh);
+            return dao.UpdateBaoHiem(bh, maCu);
         }
+
 
         public bool DeleteBaoHiem(string MaBaoHiem)
         {

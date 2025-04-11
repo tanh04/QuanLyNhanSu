@@ -1,12 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ProgressBar;
+using MaterialSkin.Controls;
+using System.Drawing.Drawing2D;
 
 namespace QuanLyNhanSu
 {
     public partial class FormPhongBan : Form
     {
+        private int currentPage = 1;
+        private int pageSize = 20;
+        private int totalRecords = 0;
+        private int totalPages = 0;
         private PhongBanBus phongBanBUS = new PhongBanBus(); // Đổi từ ChucVuBUS sang PhongBanBUS
 
         public FormPhongBan()
@@ -21,21 +30,29 @@ namespace QuanLyNhanSu
             // Tải dữ liệu cho ComboBox và DataGridView khi người dùng nhấn nút Load
             LoadData(); // Tải danh sách phòng ban vào DataGridView
         }
+        public void LoadData()
+        {
+            // Tải dữ liệu cho ComboBox và DataGridView
+            LoadDataPhongBan(); // Tải danh sách phòng ban vào DataGridView
+        }
 
         private void LoadDataPhongBan()
         {
-            // Lấy dữ liệu từ BUS (Phòng Ban)
-            DataTable result = phongBanBUS.GetAllPhongBan(); // Giả sử bạn đã cập nhật phương thức này trong BUS
+            DataTable allData = phongBanBUS.GetAllPhongBan(); // chỉ gọi 1 lần
+            totalRecords = allData.Rows.Count;
+            totalPages = (int)Math.Ceiling((double)totalRecords / pageSize);
 
-            // Tắt tự động tạo cột
+            int startRow = (currentPage - 1) * pageSize;
+            DataTable pageData = allData.Clone();
+
+            for (int i = startRow; i < startRow + pageSize && i < totalRecords; i++)
+            {
+                pageData.ImportRow(allData.Rows[i]);
+            }
+
+
             dgvPB.AutoGenerateColumns = false;
-
-            // Gán dữ liệu vào DataGridView
-            dgvPB.DataSource = result;
-
-            // Đảm bảo cột trong DataGridView tương ứng với cột trong cơ sở dữ liệu
-            dgvPB.Columns["MaPhongBan"].DataPropertyName = "MaPhongBan";
-            dgvPB.Columns["TenPhongBan"].DataPropertyName = "TenPhongBan";
+            dgvPB.DataSource = pageData;
 
             // Đảm bảo rằng các cột đã được thêm vào với đúng tên cột
             if (dgvPB.Columns.Count == 0)
@@ -43,14 +60,13 @@ namespace QuanLyNhanSu
                 dgvPB.Columns.Add("MaPhongBan", "Mã Phòng Ban");
                 dgvPB.Columns.Add("TenPhongBan", "Tên Phòng Ban");
             }
-        }
+            // Đảm bảo cột trong DataGridView tương ứng với cột trong cơ sở dữ liệu
+            dgvPB.Columns["MaPhongBan"].DataPropertyName = "MaPhongBan";
+            dgvPB.Columns["TenPhongBan"].DataPropertyName = "TenPhongBan";
 
-        public void LoadData()
-        {
-            // Tải dữ liệu cho ComboBox và DataGridView
-            LoadDataPhongBan(); // Tải danh sách phòng ban vào DataGridView
-        }
+            lblTrang.Text = $"Số trang: {currentPage} / {totalPages}";
 
+        }
         private void FormPhongBan_Load(object sender, EventArgs e)
         {
             //LoadData();
@@ -62,8 +78,20 @@ namespace QuanLyNhanSu
             LoadData(); // Tải danh sách phòng ban vào DataGridView
         }
 
-        private void btn_Them_Click(object sender, EventArgs e)
+        private void btn_Them_Click_1(object sender, EventArgs e)
         {
+            if (!ValidateInput(out string error, true))
+            {
+                MessageBox.Show("Dữ liệu không hợp lệ:\n" + error, "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            // Kiểm tra mã bảo hiểm đã tồn tại trước khi thêm
+            if (phongBanBUS.IsMaPhongBanExists(txtMaPhongBan.Text.Trim()))
+            {
+                MessageBox.Show("Mã phòng ban đã tồn tại!");
+                return;
+            }
+
             PhongBanDTO newPhongBan = new PhongBanDTO
             {
                 MaPhongBan = txtMaPhongBan.Text,
@@ -71,54 +99,63 @@ namespace QuanLyNhanSu
             };
 
             PhongBanDAO phongBanDAO = new PhongBanDAO();
-            bool isAdded = phongBanDAO.AddPhongBan(newPhongBan);
+            bool isAdded = phongBanBUS.AddPhongBan(newPhongBan);
 
             if (isAdded)
             {
                 MessageBox.Show("Thêm phòng ban thành công.");
-                LoadData(); // Hàm này sẽ làm mới danh sách dữ liệu sau khi thêm
+                LoadData();
+                //ClearForm();
             }
             else
             {
                 MessageBox.Show("Thêm phòng ban thất bại.");
             }
         }
-
         private void btn_Sua_Click(object sender, EventArgs e)
         {
-            try
+            if (string.IsNullOrEmpty(txtMaPhongBan.Text))
             {
-                // Kiểm tra nếu mã phòng ban trống
-                if (string.IsNullOrEmpty(txtMaPhongBan.Text))
-                {
-                    MessageBox.Show("Vui lòng chọn phòng ban cần cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                // Tạo đối tượng PhongBanDTO với dữ liệu từ form
-                PhongBanDTO pb = new PhongBanDTO()
-                {
-                    MaPhongBan = txtMaPhongBan.Text,
-                    TenPhongBan = txtTenPhongBan.Text,
-                };
-
-                // Gọi phương thức cập nhật phòng ban từ BUS
-                bool success = phongBanBUS.UpdatePhongBan(pb);
-
-                if (success)
-                {
-                    MessageBox.Show("Cập nhật phòng ban thành công!");
-                    LoadData();  // Tải lại danh sách phòng ban
-                }
-                else
-                {
-                    MessageBox.Show("Không thể cập nhật phòng ban. Kiểm tra lại dữ liệu.");
-                }
+                MessageBox.Show("Vui lòng chọn phòng ban cần cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
-            catch (Exception ex)
+
+            if (!ValidateInput(out string error, false))
             {
-                MessageBox.Show("Lỗi: " + ex.Message);
+                MessageBox.Show("Dữ liệu không hợp lệ:\n" + error, "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
+
+            // Lấy mã gốc từ dòng đang chọn
+            string maCu = dgvPB.SelectedRows[0].Cells["MaPhongBan"].Value.ToString();
+
+            string maMoi = txtMaPhongBan.Text.Trim();
+
+            // Nếu người dùng đổi mã, kiểm tra xem mã mới có bị trùng không
+            if (maCu != maMoi && phongBanBUS.IsMaPhongBanExists(maMoi))
+            {
+                MessageBox.Show("Mã phòng ban mới đã tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            // Tạo đối tượng PhongBanDTO với dữ liệu từ form
+            PhongBanDTO pb = new PhongBanDTO()
+            {
+                MaPhongBan = txtMaPhongBan.Text,
+                TenPhongBan = txtTenPhongBan.Text,
+            };
+
+            bool success = phongBanBUS.UpdatePhongBan(pb, maCu); // Truyền cả mã cũ để cập nhật
+
+            if (success)
+            {
+                MessageBox.Show("Cập nhật phòng ban thành công.");
+                LoadData();
+            }
+            else
+            {
+                MessageBox.Show("Cập nhật phòng ban thất bại.");
+            }
+
         }
 
         private void btn_Xoa_Click(object sender, EventArgs e)
@@ -160,7 +197,16 @@ namespace QuanLyNhanSu
 
         private void btn_TimKiem_Click(object sender, EventArgs e)
         {
-            string keyword = txtTimKiem.Text.Trim(); // Lấy từ khóa tìm kiếm
+            string keyword = materialTimKiem.Text.Trim(); // Lấy từ khóa tìm kiếm
+                                                     // Kiểm tra ràng buộc chuỗi tìm kiếm
+            string pattern = @"^[a-zA-Z0-9\s]{1,50}$";
+            if (!System.Text.RegularExpressions.Regex.IsMatch(keyword, pattern))
+            {
+                MessageBox.Show("Từ khóa tìm kiếm không hợp lệ (không quá 50 ký tự, không chứa ký tự đặc biệt).",
+                                "Lỗi tìm kiếm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            // Tìm kiếm phòng ban
 
             if (!string.IsNullOrEmpty(keyword))
             {
@@ -197,5 +243,55 @@ namespace QuanLyNhanSu
                 txtTenPhongBan.Text = row.Cells["TenPhongBan"].Value.ToString();
             }
         }
+
+        private bool ValidateInput(out string errorMessage, bool isAddMode = true)
+        {
+            errorMessage = "";
+
+            string patternMa = @"^[\p{L}0-9\s]{1,50}$";
+            if (!Regex.IsMatch(txtMaPhongBan.Text.Trim(), patternMa))
+                errorMessage += "- Mã phòng ban không hợp lệ (không quá 50 ký tự, không chứa ký tự đặc biệt).\n";
+
+            string input = txtTenPhongBan.Text.Trim();
+            Regex regex = new Regex(@"^[\p{L}\s]{1,50}$");
+            if (string.IsNullOrEmpty(input) || !regex.IsMatch(input))
+                errorMessage += "- Tên phòng ban hợp lệ (chỉ chứa chữ cái, tối đa 50 ký tự).\n";
+        
+            // Kiểm tra trùng mã chỉ khi thêm mới
+            if (isAddMode && phongBanBUS.IsMaPhongBanExists(txtMaPhongBan.Text.Trim()))
+                errorMessage += "- Mã bảo hiểm đã tồn tại. Vui lòng nhập mã khác.\n";
+
+            return string.IsNullOrEmpty(errorMessage);
+        }
+        private void btnFirst_Click(object sender, EventArgs e)
+        {
+            currentPage = 1;
+            LoadDataPhongBan();
+        }
+
+        private void btnPrev_Click(object sender, EventArgs e)
+        {
+            if (currentPage > 1)
+            {
+                currentPage--;
+                LoadDataPhongBan();
+            }
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            if (currentPage < totalPages)
+            {
+                currentPage++;
+                LoadDataPhongBan();
+            }
+        }
+
+        private void btnLast_Click(object sender, EventArgs e)
+        {
+            currentPage = totalPages;
+            LoadDataPhongBan();
+        }
+
     }
 }

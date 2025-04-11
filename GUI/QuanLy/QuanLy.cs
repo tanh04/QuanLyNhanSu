@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Collections.Specialized.BitVector32;
 
 namespace QuanLyNhanSu
 {
@@ -22,13 +23,22 @@ namespace QuanLyNhanSu
         //Điều khoản
         FormHopDong hopDong;
         FormBaoHiem baoHiem;
-       
+        FormPhanQuyen phanQuyen;
+
+        //private string tenNguoiDung;
+        //private string vaiTro;
+
 
         public QuanLy()
         {
             InitializeComponent();
+            //this.tenNguoiDung = tenNguoiDung;
+            //this.vaiTro = vaiTro;
             mdiProp();
+            //this.Load += QuanLy_Load;
         }
+
+
         private void mdiProp()
         {
             this.IsMdiContainer = true; // Đặt form làm MDI Parent
@@ -45,6 +55,8 @@ namespace QuanLyNhanSu
                 MessageBox.Show("MdiClient không tìm thấy! Có thể form chưa được render xong.");
             }
         }
+
+     
 
         private void btn_NhanVien_Click(object sender, EventArgs e)
         {
@@ -193,9 +205,30 @@ namespace QuanLyNhanSu
             if (MessageBox.Show("Bạn có muốn đăng xuất không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
             {
                 this.Hide();
-                HoSoNhanVien dangNhap = new HoSoNhanVien();
+                DangNhap dangNhap = new DangNhap();
                 dangNhap.ShowDialog();
             }
+        }
+
+        private void btn_PhanQuyen_Click(object sender, EventArgs e)
+        {
+            if (phanQuyen == null)
+            {
+                phanQuyen = new FormPhanQuyen();
+                phanQuyen.FormClosed += PhanQuyen_FormClosed;
+                phanQuyen.MdiParent = this;
+                phanQuyen.Dock = DockStyle.Fill;
+                phanQuyen.Show();
+            }
+            else
+            {
+                phanQuyen.Activate();
+            }
+        }
+
+        private void PhanQuyen_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            phanQuyen = null;
         }
     }
 

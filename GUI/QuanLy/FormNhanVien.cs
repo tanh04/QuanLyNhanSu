@@ -8,13 +8,19 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
+using MaterialSkin.Controls;
 
 namespace QuanLyNhanSu
 {
     //private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
     public partial class FormNhanVien : Form
     {
-        private NhanVienBUS bus = new NhanVienBUS();
+        private int currentPage = 1;
+        private int pageSize = 20;
+        private int totalRecords = 0;
+        private int totalPages = 0;
+
+        private NhanVienBUS nhanVienBUS = new NhanVienBUS();
 
         public FormNhanVien()
         {
@@ -40,36 +46,27 @@ namespace QuanLyNhanSu
         {
             
         }
-
-        private void LoadData()
+        public void LoadData()
         {
-            // Lấy dữ liệu từ BUS (chắc bạn đã cập nhật phương thức này để lấy tất cả các cột)
-            DataTable result = bus.GetAllNhanVien();
+            // Tải dữ liệu cho ComboBox và DataGridView
+            LoadDataNhanVien(); // Tải danh sách phòng ban vào DataGridView
+        }
+        private void LoadDataNhanVien()
+        {
+            DataTable allData = nhanVienBUS.GetAllNhanVien(); // chỉ gọi 1 lần
+            totalRecords = allData.Rows.Count;
+            totalPages = (int)Math.Ceiling((double)totalRecords / pageSize);
 
-            // Tắt tự động tạo cột
+            int startRow = (currentPage - 1) * pageSize;
+            DataTable pageData = allData.Clone();
+
+            for (int i = startRow; i < startRow + pageSize && i < totalRecords; i++)
+            {
+                pageData.ImportRow(allData.Rows[i]);
+            }
+
             dgvNV.AutoGenerateColumns = false;
-
-            // Gán dữ liệu vào DataGridView
-            dgvNV.DataSource = result;
-
-            // Đảm bảo cột trong DataGridView tương ứng với cột trong cơ sở dữ liệu
-            dgvNV.Columns["MaNhanVien"].DataPropertyName = "MaNhanVien";
-            dgvNV.Columns["HoTen"].DataPropertyName = "HoTen";
-            dgvNV.Columns["CCCD"].DataPropertyName = "CCCD";
-            dgvNV.Columns["NgayVaoLam"].DataPropertyName = "NgayVaoLam";
-            dgvNV.Columns["NgaySinh"].DataPropertyName = "NgaySinh";
-            dgvNV.Columns["GioiTinh"].DataPropertyName = "GioiTinh";
-            dgvNV.Columns["SoDienThoai"].DataPropertyName = "SoDienThoai";
-            dgvNV.Columns["Email"].DataPropertyName = "Email";
-            dgvNV.Columns["DiaChi"].DataPropertyName = "DiaChi";
-            dgvNV.Columns["MaPhongBan"].DataPropertyName = "MaPhongBan";
-            dgvNV.Columns["MaChucVu"].DataPropertyName = "MaChucVu";
-            dgvNV.Columns["MaTrinhDo"].DataPropertyName = "MaTrinhDo";
-            dgvNV.Columns["MaBaoHiem"].DataPropertyName = "MaBaoHiem";
-            dgvNV.Columns["MaHopDong"].DataPropertyName = "MaHopDong";
-            dgvNV.Columns["ConLam"].DataPropertyName = "ConLam";
-            dgvNV.Columns["AnhNhanVien"].DataPropertyName = "AnhNhanVien";
-
+            dgvNV.DataSource = pageData;
             // Đảm bảo rằng các cột đã được thêm vào với đúng tên cột
             if (dgvNV.Columns.Count == 0)
             {
@@ -90,29 +87,49 @@ namespace QuanLyNhanSu
                 dgvNV.Columns.Add("ConLam", "Còn Làm");
                 dgvNV.Columns.Add("AnhNhanVien", "Ảnh Nhân Viên");
             }
+
+            // Đảm bảo cột trong DataGridView tương ứng với cột trong cơ sở dữ liệu
+            dgvNV.Columns["MaNhanVien"].DataPropertyName = "MaNhanVien";
+            dgvNV.Columns["HoTen"].DataPropertyName = "HoTen";
+            dgvNV.Columns["CCCD"].DataPropertyName = "CCCD";
+            dgvNV.Columns["NgayVaoLam"].DataPropertyName = "NgayVaoLam";
+            dgvNV.Columns["NgaySinh"].DataPropertyName = "NgaySinh";
+            dgvNV.Columns["GioiTinh"].DataPropertyName = "GioiTinh";
+            dgvNV.Columns["SoDienThoai"].DataPropertyName = "SoDienThoai";
+            dgvNV.Columns["Email"].DataPropertyName = "Email";
+            dgvNV.Columns["DiaChi"].DataPropertyName = "DiaChi";
+            dgvNV.Columns["MaPhongBan"].DataPropertyName = "MaPhongBan";
+            dgvNV.Columns["MaChucVu"].DataPropertyName = "MaChucVu";
+            dgvNV.Columns["MaTrinhDo"].DataPropertyName = "MaTrinhDo";
+            dgvNV.Columns["MaBaoHiem"].DataPropertyName = "MaBaoHiem";
+            dgvNV.Columns["MaHopDong"].DataPropertyName = "MaHopDong";
+            dgvNV.Columns["ConLam"].DataPropertyName = "ConLam";
+            dgvNV.Columns["AnhNhanVien"].DataPropertyName = "AnhNhanVien";
+
+            lblTrang.Text = $"Số trang: {currentPage} / {totalPages}";
         }
 
 
         private void LoadComboBoxData()
         {
             // Giả sử BUS có phương thức lấy danh sách hợp đồng
-            cbLoaiHopDong.DataSource = bus.GetDanhSachHopDong();
+            cbLoaiHopDong.DataSource = nhanVienBUS.GetDanhSachHopDong();
             cbLoaiHopDong.DisplayMember = "TenHopDong";  // Hiển thị tên
             cbLoaiHopDong.ValueMember = "MaHopDong";  // Lấy mã khi chọn
 
-            cbPhongBan.DataSource = bus.GetDanhSachPhongBan();
+            cbPhongBan.DataSource = nhanVienBUS.GetDanhSachPhongBan();
             cbPhongBan.DisplayMember = "TenPhongBan";
             cbPhongBan.ValueMember = "MaPhongBan";
 
-            cbChucVu.DataSource = bus.GetDanhSachChucVu();
+            cbChucVu.DataSource = nhanVienBUS.GetDanhSachChucVu();
             cbChucVu.DisplayMember = "TenChucVu";
             cbChucVu.ValueMember = "MaChucVu";
 
-            cbTrinhDo.DataSource = bus.GetDanhSachTrinhDo();
+            cbTrinhDo.DataSource = nhanVienBUS.GetDanhSachTrinhDo();
             cbTrinhDo.DisplayMember = "TenTrinhDo";
             cbTrinhDo.ValueMember = "MaTrinhDo";
 
-            cbBaoHiem.DataSource = bus.GetDanhSachBaoHiem();
+            cbBaoHiem.DataSource = nhanVienBUS.GetDanhSachBaoHiem();
             cbBaoHiem.DisplayMember = "TenBaoHiem";
             cbBaoHiem.ValueMember = "MaBaoHiem";
         }
@@ -120,6 +137,11 @@ namespace QuanLyNhanSu
 
         private void btn_Sua_Click(object sender, EventArgs e)
         {
+            if (!ValidateInput(out string error))
+            {
+                MessageBox.Show("Vui lòng kiểm tra lại thông tin:\n" + error, "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             try
             {
                 // Kiểm tra nếu mã nhân viên trống
@@ -147,7 +169,7 @@ namespace QuanLyNhanSu
                 };
 
                 // Gọi phương thức cập nhật nhân viên từ BUS
-                bool success = bus.UpdateNhanVien(nv);
+                bool success = nhanVienBUS.UpdateNhanVien(nv);
 
                 if (success)
                 {
@@ -180,7 +202,7 @@ namespace QuanLyNhanSu
                     if (dialogResult == DialogResult.Yes)
                     {
                         // Gọi phương thức xóa nhân viên từ BUS (hoặc DAO)
-                        bool success = bus.DeleteNhanVien(MaNhanVien);
+                        bool success = nhanVienBUS.DeleteNhanVien(MaNhanVien);
 
                         // Kiểm tra kết quả xóa
                         if (success)
@@ -203,6 +225,11 @@ namespace QuanLyNhanSu
 
         private void btn_Them_Click(object sender, EventArgs e)
         {
+            if (!ValidateInput(out string error))
+            {
+                MessageBox.Show("Vui lòng kiểm tra lại thông tin:\n" + error, "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             // Tạo đối tượng NhanVienDTO với các giá trị nhập từ form
             NhanVienDTO nv = new NhanVienDTO()
             {
@@ -224,7 +251,7 @@ namespace QuanLyNhanSu
            
 
             // Thêm nhân viên vào cơ sở dữ liệu thông qua bus
-            bool success = bus.AddNhanVien(nv);
+            bool success = nhanVienBUS.AddNhanVien(nv);
 
             // Kiểm tra xem việc thêm nhân viên có thành công hay không
             if (success)
@@ -242,12 +269,21 @@ namespace QuanLyNhanSu
 
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
-            string keyword = txtTimKiem.Text.Trim(); // Lấy từ khóa tìm kiếm
+            string keyword = materialtxtTimKiem.Text.Trim(); // Lấy từ khóa tìm kiếm
+            // Kiểm tra ràng buộc chuỗi tìm kiếm
+            string pattern = @"^[a-zA-Z0-9\s]{1,50}$";
+            if (!System.Text.RegularExpressions.Regex.IsMatch(keyword, pattern))
+            {
+                MessageBox.Show("Từ khóa tìm kiếm không hợp lệ (không quá 50 ký tự, không chứa ký tự đặc biệt).",
+                                "Lỗi tìm kiếm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            // Tìm kiếm nhân viên theo từ khóa
 
             if (!string.IsNullOrEmpty(keyword))
             {
                 // Gọi phương thức tìm kiếm trong BUS và nhận dữ liệu tìm được
-                DataTable result = bus.TimKiemNhanVien(keyword);
+                DataTable result = nhanVienBUS.TimKiemNhanVien(keyword);
 
                 // Hiển thị kết quả tìm kiếm trong DataGridView
                 dgvNV.DataSource = result;
@@ -324,6 +360,81 @@ namespace QuanLyNhanSu
             }
         }
 
-    }
+        private bool ValidateInput(out string error)
+        {
+            StringBuilder sb = new StringBuilder();
+            error = "";
+            string pattern = @"^[\p{L}\p{N}\s]{1,50}$"; // Cho phép chữ có dấu + số + khoảng trắng
 
+            if (string.IsNullOrWhiteSpace(txtMaNhanVien.Text) || txtMaNhanVien.Text.Length > 50)
+                sb.AppendLine("- Mã nhân viên không được để trống và tối đa 50 ký tự.");
+
+            if (string.IsNullOrWhiteSpace(txtHoTen.Text) || txtHoTen.Text.Length > 50)
+                sb.AppendLine("- Họ tên không được để trống và tối đa 50 ký tự.");
+
+            if (string.IsNullOrWhiteSpace(txtDiaChi.Text) || txtDiaChi.Text.Length > 100)
+                sb.AppendLine("- Địa chỉ không được để trống và tối đa 100 ký tự.");
+
+            if (string.IsNullOrWhiteSpace(txtEmail.Text) || !System.Text.RegularExpressions.Regex.IsMatch(txtEmail.Text, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+                sb.AppendLine("- Email không hợp lệ.");
+
+            if (string.IsNullOrWhiteSpace(txtSoDienThoai.Text) || !System.Text.RegularExpressions.Regex.IsMatch(txtSoDienThoai.Text, @"^\d{10}$"))
+                sb.AppendLine("- Số điện thoại phải gồm đúng 10 chữ số.");
+
+            if (string.IsNullOrWhiteSpace(txtCCCD.Text) || !System.Text.RegularExpressions.Regex.IsMatch(txtCCCD.Text, @"^\d{12}$"))
+                sb.AppendLine("- CCCD phải gồm đúng 12 chữ số.");
+
+            if (cbPhongBan.SelectedIndex == -1)
+                sb.AppendLine("- Vui lòng chọn Phòng ban.");
+
+            if (cbChucVu.SelectedIndex == -1)
+                sb.AppendLine("- Vui lòng chọn Chức vụ.");
+
+            if (cbTrinhDo.SelectedIndex == -1)
+                sb.AppendLine("- Vui lòng chọn Trình độ.");
+
+            if (cbBaoHiem.SelectedIndex == -1)
+                sb.AppendLine("- Vui lòng chọn Bảo hiểm.");
+
+            if (cbLoaiHopDong.SelectedIndex == -1)
+                sb.AppendLine("- Vui lòng chọn Hợp đồng.");
+
+            if (!chkNam.Checked && !chkNu.Checked)
+                sb.AppendLine("- Vui lòng chọn Giới tính.");
+
+            error = sb.ToString();
+            return string.IsNullOrEmpty(error);
+        }
+
+        private void btnFirst_Click(object sender, EventArgs e)
+        {
+            currentPage = 1;
+            LoadDataNhanVien();
+        }
+
+        private void btnPrev_Click(object sender, EventArgs e)
+        {
+            if (currentPage > 1)
+            {
+                currentPage--;
+                LoadDataNhanVien();
+            }
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            if (currentPage < totalPages)
+            {
+                currentPage++;
+                LoadDataNhanVien();
+            }
+        }
+
+        private void btnLast_Click(object sender, EventArgs e)
+        {
+            currentPage = totalPages;
+            LoadDataNhanVien();
+        }
+
+    }
 }

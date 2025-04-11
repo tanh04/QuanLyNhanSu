@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.dgvXemChamCong = new System.Windows.Forms.DataGridView();
@@ -79,17 +82,42 @@
             // 
             // dgvXemChamCong
             // 
-            this.dgvXemChamCong.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            this.dgvXemChamCong.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvXemChamCong.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvXemChamCong.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvXemChamCong.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            this.dgvXemChamCong.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvXemChamCong.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(25)))), ((int)(((byte)(75)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvXemChamCong.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvXemChamCong.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvXemChamCong.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Ngay,
             this.GioVao,
             this.GioRa,
             this.GhiChu});
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.ForestGreen;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvXemChamCong.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvXemChamCong.Enabled = false;
+            this.dgvXemChamCong.EnableHeadersVisualStyles = false;
             this.dgvXemChamCong.Location = new System.Drawing.Point(22, 164);
             this.dgvXemChamCong.Name = "dgvXemChamCong";
+            this.dgvXemChamCong.ReadOnly = true;
             this.dgvXemChamCong.RowHeadersWidth = 51;
             this.dgvXemChamCong.RowTemplate.Height = 24;
             this.dgvXemChamCong.Size = new System.Drawing.Size(776, 220);
@@ -101,28 +129,28 @@
             this.Ngay.HeaderText = "Ngày";
             this.Ngay.MinimumWidth = 6;
             this.Ngay.Name = "Ngay";
-            this.Ngay.Width = 125;
+            this.Ngay.ReadOnly = true;
             // 
             // GioVao
             // 
             this.GioVao.HeaderText = "Giờ vào";
             this.GioVao.MinimumWidth = 6;
             this.GioVao.Name = "GioVao";
-            this.GioVao.Width = 125;
+            this.GioVao.ReadOnly = true;
             // 
             // GioRa
             // 
             this.GioRa.HeaderText = "Giờ ra";
             this.GioRa.MinimumWidth = 6;
             this.GioRa.Name = "GioRa";
-            this.GioRa.Width = 125;
+            this.GioRa.ReadOnly = true;
             // 
             // GhiChu
             // 
             this.GhiChu.HeaderText = "Ghi chú";
             this.GhiChu.MinimumWidth = 6;
             this.GhiChu.Name = "GhiChu";
-            this.GhiChu.Width = 125;
+            this.GhiChu.ReadOnly = true;
             // 
             // dtThangChamCong
             // 
@@ -148,6 +176,7 @@
             this.txtTenNhanVien.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTenNhanVien.Location = new System.Drawing.Point(256, 49);
             this.txtTenNhanVien.Name = "txtTenNhanVien";
+            this.txtTenNhanVien.ReadOnly = true;
             this.txtTenNhanVien.Size = new System.Drawing.Size(210, 30);
             this.txtTenNhanVien.TabIndex = 3;
             // 
@@ -166,6 +195,7 @@
             this.txtMaNhanVien.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtMaNhanVien.Location = new System.Drawing.Point(18, 49);
             this.txtMaNhanVien.Name = "txtMaNhanVien";
+            this.txtMaNhanVien.ReadOnly = true;
             this.txtMaNhanVien.Size = new System.Drawing.Size(210, 30);
             this.txtMaNhanVien.TabIndex = 1;
             // 

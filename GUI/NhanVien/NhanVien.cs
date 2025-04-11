@@ -63,7 +63,17 @@ namespace QuanLyNhanSu
             thongTinNV = null;
         }
 
-        private void btn_XemChamCong_Click_1(object sender, EventArgs e)
+        private void btn_DangXuat_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Bạn có muốn đăng xuất?", "Notification", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+            {
+                this.Hide();
+                DangNhap dangNhap = new DangNhap();
+                dangNhap.ShowDialog();
+            }
+        }
+
+        private void btn_ChamCong_Click(object sender, EventArgs e)
         {
             if (xemChamCong == null)
             {
@@ -79,20 +89,14 @@ namespace QuanLyNhanSu
                 xemChamCong.Activate();
             }
         }
-
         private void XemChamCong_FormClosed(object sender, FormClosedEventArgs e)
         {
             xemChamCong = null;
         }
 
-        private void btn_DangXuat_Click(object sender, EventArgs e)
+        private void NhanVien_Load(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Bạn có muốn đăng xuất?", "Notification", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
-            {
-                this.Hide();
-                HoSoNhanVien dangNhap = new HoSoNhanVien();
-                dangNhap.ShowDialog();
-            }
+
         }
     }
 

@@ -16,8 +16,9 @@ namespace QuanLyNhanSu
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new XemChamCong());
-            Application.Run(new HoSoNhanVien());
+            //Application.Run(new FormChaoMung());
+            Application.Run(new DangNhap());
+            ////Application.Run(new KeToan());
         }
     }
 }

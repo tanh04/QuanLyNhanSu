@@ -38,6 +38,29 @@ namespace QuanLyNhanSu
             }
             return result;
         }
+        public bool CheckMaChucVuExists(string ma)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = "SELECT COUNT(*) FROM ChucVu WHERE MaChucVu = @ma";
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@ma", ma);
+                        int count = (int)cmd.ExecuteScalar();
+                        return count > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error checking MaChucVu: " + ex.Message);
+                return false;
+            }
+        }
+
 
         public bool AddChucVu(ChucVuDTO cv)
         {
@@ -66,25 +89,27 @@ namespace QuanLyNhanSu
             }
         }
 
-        public bool UpdateChucVu(ChucVuDTO cv)
+        public bool UpdateChucVu(ChucVuDTO cv, string maCu)
         {
             try
             {
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
-                    string query = @"UPDATE ChucVu 
-                                SET TenChucVu = @TenChucVu 
-                                WHERE MaChucVu = @MaChucVu";
+                    string query = @"UPDATE ChucVu  SET 
+                                 MaChucVu = @MaMoi,
+                                 TenChucVu = @Ten
+                                WHERE MaChucVu = @MaCu";
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
-                        cmd.Parameters.AddWithValue("@MaChucVu", cv.MaChucVu);
-                        cmd.Parameters.AddWithValue("@TenChucVu", cv.TenChucVu);
-                        // Thực thi câu lệnh UPDATE
-                        int rowsAffected = cmd.ExecuteNonQuery();
+                        cmd.Parameters.AddWithValue("@MaMoi", cv.MaChucVu);
+                        cmd.Parameters.AddWithValue("@Ten", cv.TenChucVu);
+                        cmd.Parameters.AddWithValue("@MaCu", maCu);
 
-                        // Kiểm tra số dòng bị ảnh hưởng, nếu lớn hơn 0 có nghĩa là đã cập nhật thành công
-                        return rowsAffected > 0;
+
+                        int rows = cmd.ExecuteNonQuery();
+                        return rows > 0;
+
                     }
                 }
             }
