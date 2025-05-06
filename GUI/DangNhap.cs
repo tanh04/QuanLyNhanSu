@@ -61,7 +61,7 @@ namespace QuanLyNhanSu
                     switch (taiKhoan.MaVaiTro)
                     {
                         case "QL":
-                            new QuanLy().Show();
+                            new QuanLy(taiKhoan).Show();
                             break;
                         case "KT":
                             new KeToan().Show();
@@ -91,5 +91,20 @@ namespace QuanLyNhanSu
         {
             materialMatKhau.PasswordChar = materialChb_HienMatKhau.Checked ? '\0' : '*';
         }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Bạn có muốn thoát chương trình không?",
+                                                  "Xác nhận thoát",
+                                                  MessageBoxButtons.YesNo,
+                                                  MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+            // Nếu chọn No thì không làm gì, tiếp tục chạy chương trình
+        }
+
     }
 }

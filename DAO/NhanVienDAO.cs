@@ -9,40 +9,45 @@ namespace QuanLyNhanSu
     {
         private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
 
-        public List<NhanVienDTO> GetAllNhanVien()
+        public DataTable GetAllNhanVien()
         {
-            List<NhanVienDTO> result = new List<NhanVienDTO>();
+            DataTable dt = new DataTable();
+
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                string query = "SELECT * FROM NhanVien";
-                SqlCommand cmd = new SqlCommand(query, conn);
-                SqlDataReader reader = cmd.ExecuteReader();
+                string query = @"
+        SELECT
+            NhanVien.MaNhanVien AS 'MaNhanVien',
+            NhanVien.HoTen AS 'HoTen',
+            NhanVien.CCCD AS 'CCCD',
+            NhanVien.NgayVaoLam AS 'NgayVaoLam',
+            NhanVien.MaHopDong AS 'MaHopDong',
+            NhanVien.AnhNhanVien AS 'AnhNhanVien',
+            NhanVien.NgaySinh AS 'NgaySinh',
+            NhanVien.GioiTinh AS 'GioiTinh',
+            NhanVien.SoDienThoai AS 'SoDienThoai',
+            NhanVien.Email AS 'Email',
+            NhanVien.DiaChi AS 'DiaChi',
+            NhanVien.MaPhongBan AS 'MaPhongBan',
+            PhongBan.TenPhongBan AS 'PhongBan',
+            NhanVien.MaChucVu AS 'MaChucVu',
+            ChucVu.TenChucVu AS 'ChucVu',
+            NhanVien.MaTrinhDo AS 'MaTrinhDo',
+            NhanVien.MaBaoHiem AS 'MaBaoHiem',
+            NhanVien.MaTaiKhoan AS 'MaTaiKhoan'
+        FROM
+            NhanVien
+        LEFT JOIN PhongBan ON NhanVien.MaPhongBan = PhongBan.MaPhongBan
+        LEFT JOIN ChucVu ON NhanVien.MaChucVu = ChucVu.MaChucVu
+        LEFT JOIN TaiKhoan ON NhanVien.MaTaiKhoan = TaiKhoan.MaTaiKhoan
+        ";
 
-                while (reader.Read())
-                {
-                    NhanVienDTO nv = new NhanVienDTO()
-                    {
-                        CCCD = reader["CCCD"].ToString(),
-                        HoTen = reader["HoTen"].ToString(),
-                        NgayVaoLam = reader["NgayVaoLam"] != DBNull.Value ? Convert.ToDateTime(reader["NgayVaoLam"]) : DateTime.MinValue,
-                        MaHopDong = reader["MaHopDong"].ToString(),
-                        ConLam = reader["ConLam"] != DBNull.Value ? Convert.ToBoolean(reader["ConLam"]) : false,
-                        MaNhanVien = reader["MaNhanVien"].ToString(),
-                        NgaySinh = reader["NgaySinh"] != DBNull.Value ? Convert.ToDateTime(reader["NgaySinh"]) : DateTime.MinValue,
-                        GioiTinh = reader["GioiTinh"].ToString(),
-                        SoDienThoai = reader["SoDienThoai"].ToString(),
-                        Email = reader["Email"].ToString(),
-                        DiaChi = reader["DiaChi"].ToString(),
-                        MaPhongBan = reader["MaPhongBan"].ToString(),
-                        MaChucVu = reader["MaChucVu"].ToString(),
-                        MaTrinhDo = reader["MaTrinhDo"].ToString(),
-                        MaBaoHiem = reader["MaBaoHiem"].ToString()
-                    };
-                    result.Add(nv);
-                }
+                SqlDataAdapter da = new SqlDataAdapter(query, conn);
+                da.Fill(dt);
             }
-            return result;
+
+            return dt;
         }
 
         public bool AddNhanVien(NhanVienDTO nv)
@@ -54,10 +59,10 @@ namespace QuanLyNhanSu
                     sqlConnection.Open();
                     string query = @"INSERT INTO NhanVien (MaNhanVien, HoTen, CCCD, NgaySinh, SoDienThoai, Email, DiaChi, 
                                                         NgayVaoLam, MaHopDong, MaPhongBan, 
-                                                        MaChucVu, MaTrinhDo, MaBaoHiem, GioiTinh) 
+                                                        MaChucVu, MaTrinhDo, MaBaoHiem, GioiTinh, AnhNhanVien, MaTaiKhoan) 
                                 VALUES (@MaNhanVien, @HoTen, @CCCD, @NgaySinh, @SoDienThoai, @Email, @DiaChi, 
                                         @NgayVaoLam, @MaHopDong, @MaPhongBan, 
-                                        @MaChucVu, @MaTrinhDo, @MaBaoHiem, @GioiTinh)";
+                                        @MaChucVu, @MaTrinhDo, @MaBaoHiem, @GioiTinh, @AnhNhanVien, @MaTaiKhoan)";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
@@ -75,6 +80,9 @@ namespace QuanLyNhanSu
                         cmd.Parameters.AddWithValue("@MaTrinhDo", nv.MaTrinhDo);
                         cmd.Parameters.AddWithValue("@MaBaoHiem", nv.MaBaoHiem);
                         cmd.Parameters.AddWithValue("@GioiTinh", nv.GioiTinh);
+                        cmd.Parameters.AddWithValue("@AnhNhanVien", nv.AnhNhanVien ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@MaTaiKhoan", nv.MaTaiKhoan);
+
 
                         int rowsAffected = cmd.ExecuteNonQuery();
                         return rowsAffected > 0;
@@ -95,8 +103,8 @@ namespace QuanLyNhanSu
                 {
                     sqlConnection.Open();
                     string query = "UPDATE NhanVien SET HoTen = @HoTen, CCCD = @CCCD, NgaySinh = @NgaySinh, " +
-                                   "GioiTinh = @GioiTinh, SoDienThoai = @SoDienThoai, Email = @Email, DiaChi = @DiaChi, " +
-                                   "MaPhongBan = @MaPhongBan, MaChucVu = @MaChucVu, MaTrinhDo = @MaTrinhDo, " +
+                                   "GioiTinh = @GioiTinh, SoDienThoai = @SoDienThoai, Email = @Email, DiaChi = @DiaChi, AnhNhanVien = @AnhNhanVien, " +
+                                   "MaPhongBan = @MaPhongBan, MaChucVu = @MaChucVu,  MaTaiKhoan = @MaTaiKhoan, MaTrinhDo = @MaTrinhDo, " +
                                    "MaBaoHiem = @MaBaoHiem WHERE MaNhanVien = @MaNhanVien";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
@@ -106,6 +114,7 @@ namespace QuanLyNhanSu
                         cmd.Parameters.AddWithValue("@CCCD", nv.CCCD);
                         cmd.Parameters.AddWithValue("@NgaySinh", nv.NgaySinh);
                         cmd.Parameters.AddWithValue("@GioiTinh", nv.GioiTinh);
+                        cmd.Parameters.AddWithValue("@AnhNhanVien", nv.AnhNhanVien ?? (object)DBNull.Value);
                         cmd.Parameters.AddWithValue("@SoDienThoai", nv.SoDienThoai);
                         cmd.Parameters.AddWithValue("@Email", nv.Email);
                         cmd.Parameters.AddWithValue("@DiaChi", nv.DiaChi);
@@ -113,6 +122,7 @@ namespace QuanLyNhanSu
                         cmd.Parameters.AddWithValue("@MaChucVu", nv.MaChucVu);
                         cmd.Parameters.AddWithValue("@MaTrinhDo", nv.MaTrinhDo);
                         cmd.Parameters.AddWithValue("@MaBaoHiem", nv.MaBaoHiem);
+                        cmd.Parameters.AddWithValue("@MaTaiKhoan", nv.MaTaiKhoan);
 
                         int rowsAffected = cmd.ExecuteNonQuery();
                         return rowsAffected > 0;
@@ -219,7 +229,78 @@ namespace QuanLyNhanSu
             string query = "SELECT MaNhanVien FROM NhanVien";
             return DataProvider.Instance.ExecuteQuery(query);
         }
+        public static string LayChucVuTheoMaNhanVien(string maNhanVien)
+        {
+            string maChucVu = null;
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = "SELECT MaChucVu FROM NhanVien WHERE MaNhanVien = @MaNV";  // Query lấy chức vụ theo mã nhân viên
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@MaNV", maNhanVien);
+                SqlDataReader reader = cmd.ExecuteReader();
 
+                if (reader.Read())
+                {
+                    maChucVu = reader["MaChucVu"].ToString();  // Lấy mã chức vụ
+                }
+            }
+            return maChucVu;
+        }
+        public static List<NhanVienDTO> LayTatCa()
+        {
+            var list = new List<NhanVienDTO>();
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(@"
+                SELECT nv.MaNhanVien, nv.MaChucVu, cv.TenChucVu
+                FROM NhanVien nv
+                JOIN ChucVu cv ON nv.MaChucVu = cv.MaChucVu", conn);
+
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    list.Add(new NhanVienDTO
+                    {
+                        MaNhanVien = reader["MaNhanVien"].ToString(),
+                        MaChucVu = reader["MaChucVu"].ToString(),
+                        TenChucVu = reader["TenChucVu"].ToString()
+                    });
+                }
+            }
+            return list;
+        }
+
+        public static NhanVienDTO LayTheoMa(string maNV)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = @"
+            SELECT nv.MaNhanVien, nv.MaChucVu, cv.TenChucVu
+            FROM NhanVien nv
+            INNER JOIN ChucVu cv ON nv.MaChucVu = cv.MaChucVu
+            WHERE nv.MaNhanVien = @maNV";
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@maNV", maNV);
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return new NhanVienDTO
+                        {
+                            MaNhanVien = reader["MaNhanVien"].ToString(),
+                            MaChucVu = reader["MaChucVu"].ToString(),
+                            TenChucVu = reader["TenChucVu"].ToString()
+                        };
+                    }
+                }
+            }
+            return null;
+        }
     }
 
 }

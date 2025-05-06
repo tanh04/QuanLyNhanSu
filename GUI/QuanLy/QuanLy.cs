@@ -25,17 +25,15 @@ namespace QuanLyNhanSu
         FormBaoHiem baoHiem;
         FormPhanQuyen phanQuyen;
 
-        //private string tenNguoiDung;
-        //private string vaiTro;
+        private TaiKhoanDTO taiKhoan;
 
 
-        public QuanLy()
+        public QuanLy(TaiKhoanDTO taiKhoan)
         {
             InitializeComponent();
-            //this.tenNguoiDung = tenNguoiDung;
-            //this.vaiTro = vaiTro;
+            this.taiKhoan = taiKhoan;
             mdiProp();
-            //this.Load += QuanLy_Load;
+           // LoadQuyenTheoTaiKhoan();
         }
 
 
@@ -55,9 +53,6 @@ namespace QuanLyNhanSu
                 MessageBox.Show("MdiClient không tìm thấy! Có thể form chưa được render xong.");
             }
         }
-
-     
-
         private void btn_NhanVien_Click(object sender, EventArgs e)
         {
             if (nhanVien == null)
@@ -214,7 +209,7 @@ namespace QuanLyNhanSu
         {
             if (phanQuyen == null)
             {
-                phanQuyen = new FormPhanQuyen();
+                phanQuyen = new FormPhanQuyen(taiKhoan);
                 phanQuyen.FormClosed += PhanQuyen_FormClosed;
                 phanQuyen.MdiParent = this;
                 phanQuyen.Dock = DockStyle.Fill;

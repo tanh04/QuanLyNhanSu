@@ -11,8 +11,9 @@ namespace QuanLyNhanSu
         public string CCCD { get; set; }
         public DateTime NgayVaoLam { get; set; }
         public string MaHopDong { get; set; }
-        public bool ConLam { get; set; }
         public byte[] AnhNhanVien { get; set; }
+        public string TenFileAnh { get; set; } // nếu bạn chưa có
+
         public string MaNhanVien { get; set; }
         public string HoTen { get; set; }
         public DateTime NgaySinh { get; set; }
@@ -24,6 +25,8 @@ namespace QuanLyNhanSu
         public string MaChucVu { get; set; }
         public string MaTrinhDo { get; set; }
         public string MaBaoHiem { get; set; }
+        public string MaTaiKhoan { get; set; }
+        public string TenChucVu { get; set; }
     }
 
 }

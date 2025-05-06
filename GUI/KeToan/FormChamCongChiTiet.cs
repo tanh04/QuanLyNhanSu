@@ -8,11 +8,15 @@ namespace QuanLyNhanSu
 {
     public partial class FormChamCongChiTiet : Form
     {
+        private int ThangDuocChon => cboThang.SelectedItem != null ? (int)cboThang.SelectedItem : DateTime.Now.Month;
+        private int NamDuocChon => cboNam.SelectedItem != null ? (int)cboNam.SelectedItem : DateTime.Now.Year;
+        
         private Dictionary<int, string> ngayTrangThai = new Dictionary<int, string>();
         private Dictionary<int, int> gioTangCa = new Dictionary<int, int>();
         private int selectedDay = -1;
         private string selectedMaNV = "";
         private HashSet<int> ngayDaChamCong = new HashSet<int>();
+        public event Action DuLieuThayDoi;  // Khai báo sự kiện
 
         public FormChamCongChiTiet()
         {
@@ -22,8 +26,18 @@ namespace QuanLyNhanSu
 
         private void FormChamCongChiTiet_Load(object sender, EventArgs e)
         {
+
             DataTable dt = NhanVienBUS.LayTatCaNhanVien();
             dgvNhanVien.DataSource = dt;
+            for (int i = 1; i <= 12; i++) cboThang.Items.Add(i);
+            int year = DateTime.Now.Year;
+            for (int i = year - 3; i <= year + 1; i++) cboNam.Items.Add(i);
+
+            cboThang.SelectedItem = DateTime.Now.Month;
+            cboNam.SelectedItem = DateTime.Now.Year;
+            cboThang.SelectedIndexChanged += cboThang_SelectedIndexChanged;
+            cboNam.SelectedIndexChanged += cboNam_SelectedIndexChanged;
+
 
             foreach (DataGridViewRow row in dgvNhanVien.Rows)
             {
@@ -44,36 +58,15 @@ namespace QuanLyNhanSu
                 if (row.Cells["MaNhanVien"].Value != null)
                 {
                     selectedMaNV = row.Cells["MaNhanVien"].Value.ToString();
-                    int thang = DateTime.Now.Month;
-                    int nam = DateTime.Now.Year;
+                    int thang = ThangDuocChon;
+                    int nam = NamDuocChon;
+
 
                     ngayDaChamCong = ChamCongDAO.LayNgayDaChamCong(selectedMaNV, thang, nam);
                     LoadLich(thang, nam);
                 }
             }
         }
-
-
-        //private void dgvNhanVien_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
-        //{
-        //    if (dgvNhanVien.Columns[e.ColumnIndex].Name == "Column3")
-        //    {
-        //        if (e.Value != null)
-        //        {
-        //            string trangThai = e.Value.ToString();
-        //            if (trangThai == "Chưa chấm công")
-        //            {
-        //                e.CellStyle.ForeColor = Color.Red;
-        //                e.CellStyle.Font = new Font(e.CellStyle.Font, FontStyle.Bold);
-        //            }
-        //            else if (trangThai == "Đã chấm công")
-        //            {
-        //                e.CellStyle.ForeColor = Color.Green;
-        //                e.CellStyle.Font = new Font(e.CellStyle.Font, FontStyle.Bold);
-        //            }
-        //        }
-        //    }
-        //}
 
         private void LoadLich(int thang, int nam)
         {
@@ -176,31 +169,36 @@ namespace QuanLyNhanSu
                 return;
             }
 
-            int thang = DateTime.Now.Month;
-            int nam = DateTime.Now.Year;
+            int thang = ThangDuocChon;
+            int nam = NamDuocChon;
+
 
             foreach (var kvp in ngayTrangThai)
             {
                 int ngay = kvp.Key;
+                string trangThai = kvp.Value;
+                float gioLamChinh = trangThai == "Nghi" ? 0f : 8f;              
+                float gioTang = gioTangCa.ContainsKey(ngay) ? gioTangCa[ngay] : 0f;
                 ChamCongDTO cc = new ChamCongDTO
                 {
                     MaChamCong = Guid.NewGuid().ToString().Substring(0, 10),
                     MaNhanVien = selectedMaNV,
                     Ngay = new DateTime(nam, thang, ngay),
                     TrangThai = kvp.Value,
-                    GioTangCa = gioTangCa.ContainsKey(ngay) ? gioTangCa[ngay] : 0,
-                    GioVao = 0,
-                    GioRa = 0,
-                    TongGioLam = 0,
-                    GhiChu = ""
+                    GioTangCa = gioTang,
+                    GioVao = trangThai == "Nghi" ? 0f : 8f,
+                    GioRa = trangThai == "Nghi" ? 0f : 16 + gioTang,
+                    TongGioLam = gioLamChinh + gioTang, 
+                    
+
                 };
 
                 ChamCongDAO.ThemChamCong(cc);
             }
+            DuLieuThayDoi?.Invoke();  // Báo cho form cha biết là đã có thay đổi
 
             MessageBox.Show("Lưu thành công!");
 
-            // Cập nhật lại lịch
             ngayDaChamCong = ChamCongDAO.LayNgayDaChamCong(selectedMaNV, thang, nam);
             LoadLich(thang, nam);
 
@@ -216,7 +214,6 @@ namespace QuanLyNhanSu
             gioTangCa.Clear();
             selectedDay = -1;
         }
-
         private void btnNghi_Click(object sender, EventArgs e)
         {
             if (selectedDay == -1)
@@ -263,9 +260,31 @@ namespace QuanLyNhanSu
                 return;
             }
 
-            ngayTrangThai.Remove(selectedDay);
-            gioTangCa.Remove(selectedDay);
-            UpdateNgayUI(selectedDay);
+            if (string.IsNullOrEmpty(selectedMaNV))
+            {
+                MessageBox.Show("Vui lòng chọn nhân viên.");
+                return;
+            }
+
+            DateTime ngayCanXoa = new DateTime(NamDuocChon, ThangDuocChon, selectedDay);
+            bool ketQua = ChamCongDAO.XoaChamCong(selectedMaNV, ngayCanXoa);
+
+            if (ketQua)
+            {
+                MessageBox.Show($"Đã xóa chấm công ngày {ngayCanXoa:dd/MM/yyyy}.");
+                ngayDaChamCong.Remove(selectedDay);
+                ngayTrangThai.Remove(selectedDay);
+                gioTangCa.Remove(selectedDay);
+                UpdateNgayUI(selectedDay);
+                DuLieuThayDoi?.Invoke(); // Báo về form cha nếu cần cập nhật
+            }
+            else
+            {
+                MessageBox.Show("Không tìm thấy dữ liệu để xóa.");
+            }
+
+            selectedDay = -1;
+
         }
 
         private int GetGioTangCa()
@@ -310,5 +329,44 @@ namespace QuanLyNhanSu
                 }
             }
         }
+        private void cboThang_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(selectedMaNV))
+            {
+                ngayDaChamCong = ChamCongDAO.LayNgayDaChamCong(selectedMaNV, ThangDuocChon, NamDuocChon);
+            }
+            else
+            {
+                ngayDaChamCong.Clear();
+            }
+            LoadLich(ThangDuocChon, NamDuocChon);
+        }
+
+        private void cboNam_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(selectedMaNV))
+            {
+                ngayDaChamCong = ChamCongDAO.LayNgayDaChamCong(selectedMaNV, ThangDuocChon, NamDuocChon);
+            }
+            else
+            {
+                ngayDaChamCong.Clear();
+            }
+            LoadLich(ThangDuocChon, NamDuocChon);
+        }
+
+        private void btnDu_Click(object sender, EventArgs e)
+        {
+            if (selectedDay == -1)
+            {
+                MessageBox.Show("Vui lòng chọn ngày.");
+                return;
+            }
+
+            ngayTrangThai[selectedDay] = "BinhThuong";
+            gioTangCa[selectedDay] = 0;
+            UpdateNgayUI(selectedDay);
+        }
+
     }
 }

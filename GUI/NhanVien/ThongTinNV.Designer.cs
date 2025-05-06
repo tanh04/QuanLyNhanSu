@@ -60,11 +60,13 @@
             this.txtMaNhanVien = new System.Windows.Forms.TextBox();
             this.lblMaNhanVien = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.picAnhNhanVien = new System.Windows.Forms.PictureBox();
+            this.txtMaTaiKhoan = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhNhanVien)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -84,6 +86,8 @@
             this.groupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox1.Controls.Add(this.txtMaTaiKhoan);
+            this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.txtNgayVaoLam);
             this.groupBox1.Controls.Add(this.txtTenHopDong);
             this.groupBox1.Controls.Add(this.lblHopDong);
@@ -404,7 +408,7 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.pictureBox1);
+            this.groupBox2.Controls.Add(this.picAnhNhanVien);
             this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(17, 13);
             this.groupBox2.Name = "groupBox2";
@@ -413,16 +417,35 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Hình ảnh";
             // 
-            // pictureBox1
+            // picAnhNhanVien
             // 
-            this.pictureBox1.Enabled = false;
-            this.pictureBox1.Image = global::QuanLyNhanSu.Properties.Resources.avatar;
-            this.pictureBox1.Location = new System.Drawing.Point(6, 35);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(138, 154);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 0;
-            this.pictureBox1.TabStop = false;
+            this.picAnhNhanVien.Enabled = false;
+            this.picAnhNhanVien.Image = global::QuanLyNhanSu.Properties.Resources.avatar;
+            this.picAnhNhanVien.Location = new System.Drawing.Point(6, 35);
+            this.picAnhNhanVien.Name = "picAnhNhanVien";
+            this.picAnhNhanVien.Size = new System.Drawing.Size(138, 154);
+            this.picAnhNhanVien.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picAnhNhanVien.TabIndex = 0;
+            this.picAnhNhanVien.TabStop = false;
+            // 
+            // txtMaTaiKhoan
+            // 
+            this.txtMaTaiKhoan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtMaTaiKhoan.Location = new System.Drawing.Point(691, 191);
+            this.txtMaTaiKhoan.Name = "txtMaTaiKhoan";
+            this.txtMaTaiKhoan.ReadOnly = true;
+            this.txtMaTaiKhoan.Size = new System.Drawing.Size(210, 30);
+            this.txtMaTaiKhoan.TabIndex = 73;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(687, 168);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(98, 20);
+            this.label1.TabIndex = 72;
+            this.label1.Text = "Mã tài khoản:";
             // 
             // ThongTinNV
             // 
@@ -436,7 +459,7 @@
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhNhanVien)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -446,7 +469,7 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox picAnhNhanVien;
         private System.Windows.Forms.CheckBox chkNam;
         private System.Windows.Forms.TextBox txtDiaChi;
         private System.Windows.Forms.Label lblGioiTinh;
@@ -476,5 +499,7 @@
         private System.Windows.Forms.Label lblPhongBan;
         private System.Windows.Forms.TextBox txtChucVu;
         private System.Windows.Forms.Label lblChucVu;
+        private System.Windows.Forms.TextBox txtMaTaiKhoan;
+        private System.Windows.Forms.Label label1;
     }
 }

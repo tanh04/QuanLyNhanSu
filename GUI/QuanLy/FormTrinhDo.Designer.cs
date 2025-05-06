@@ -32,6 +32,12 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.lblTrang = new System.Windows.Forms.Label();
+            this.btnLast = new System.Windows.Forms.Button();
+            this.btnNext = new System.Windows.Forms.Button();
+            this.btnPrev = new System.Windows.Forms.Button();
+            this.btnFirst = new System.Windows.Forms.Button();
+            this.materialTimKiem = new MaterialSkin.Controls.MaterialSingleLineTextField();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.btn_Reset = new System.Windows.Forms.Button();
             this.btn_Them = new System.Windows.Forms.Button();
@@ -45,12 +51,6 @@
             this.dgvTD = new System.Windows.Forms.DataGridView();
             this.MaTrinhDo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TenTrinhDo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.materialTimKiem = new MaterialSkin.Controls.MaterialSingleLineTextField();
-            this.lblTrang = new System.Windows.Forms.Label();
-            this.btnLast = new System.Windows.Forms.Button();
-            this.btnNext = new System.Windows.Forms.Button();
-            this.btnPrev = new System.Windows.Forms.Button();
-            this.btnFirst = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTD)).BeginInit();
@@ -78,6 +78,74 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(775, 305);
             this.panel1.TabIndex = 4;
+            // 
+            // lblTrang
+            // 
+            this.lblTrang.AutoSize = true;
+            this.lblTrang.Location = new System.Drawing.Point(317, 250);
+            this.lblTrang.Name = "lblTrang";
+            this.lblTrang.Size = new System.Drawing.Size(60, 16);
+            this.lblTrang.TabIndex = 32;
+            this.lblTrang.Text = "Số trang:";
+            // 
+            // btnLast
+            // 
+            this.btnLast.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnLast.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnLast.Location = new System.Drawing.Point(665, 246);
+            this.btnLast.Name = "btnLast";
+            this.btnLast.Size = new System.Drawing.Size(75, 23);
+            this.btnLast.TabIndex = 34;
+            this.btnLast.Text = "Last";
+            this.btnLast.UseVisualStyleBackColor = false;
+            // 
+            // btnNext
+            // 
+            this.btnNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnNext.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnNext.Location = new System.Drawing.Point(584, 246);
+            this.btnNext.Name = "btnNext";
+            this.btnNext.Size = new System.Drawing.Size(75, 23);
+            this.btnNext.TabIndex = 35;
+            this.btnNext.Text = "Next";
+            this.btnNext.UseVisualStyleBackColor = false;
+            // 
+            // btnPrev
+            // 
+            this.btnPrev.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnPrev.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnPrev.Location = new System.Drawing.Point(503, 246);
+            this.btnPrev.Name = "btnPrev";
+            this.btnPrev.Size = new System.Drawing.Size(75, 23);
+            this.btnPrev.TabIndex = 36;
+            this.btnPrev.Text = "Pre";
+            this.btnPrev.UseVisualStyleBackColor = false;
+            // 
+            // btnFirst
+            // 
+            this.btnFirst.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnFirst.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnFirst.Location = new System.Drawing.Point(422, 246);
+            this.btnFirst.Name = "btnFirst";
+            this.btnFirst.Size = new System.Drawing.Size(75, 23);
+            this.btnFirst.TabIndex = 33;
+            this.btnFirst.Text = "First";
+            this.btnFirst.UseVisualStyleBackColor = false;
+            // 
+            // materialTimKiem
+            // 
+            this.materialTimKiem.Depth = 0;
+            this.materialTimKiem.Hint = "Nhập từ khóa tìm kiếm";
+            this.materialTimKiem.Location = new System.Drawing.Point(321, 36);
+            this.materialTimKiem.MouseState = MaterialSkin.MouseState.HOVER;
+            this.materialTimKiem.Name = "materialTimKiem";
+            this.materialTimKiem.PasswordChar = '\0';
+            this.materialTimKiem.SelectedText = "";
+            this.materialTimKiem.SelectionLength = 0;
+            this.materialTimKiem.SelectionStart = 0;
+            this.materialTimKiem.Size = new System.Drawing.Size(265, 28);
+            this.materialTimKiem.TabIndex = 27;
+            this.materialTimKiem.UseSystemPasswordChar = false;
             // 
             // groupBox2
             // 
@@ -262,75 +330,6 @@
             this.TenTrinhDo.MinimumWidth = 6;
             this.TenTrinhDo.Name = "TenTrinhDo";
             this.TenTrinhDo.ReadOnly = true;
-            // 
-            // materialTimKiem
-            // 
-            this.materialTimKiem.Depth = 0;
-            this.materialTimKiem.Hint = "Nhập từ khóa tìm kiếm";
-            this.materialTimKiem.Location = new System.Drawing.Point(321, 36);
-            this.materialTimKiem.MouseState = MaterialSkin.MouseState.HOVER;
-            this.materialTimKiem.Name = "materialTimKiem";
-            this.materialTimKiem.PasswordChar = '\0';
-            this.materialTimKiem.SelectedText = "";
-            this.materialTimKiem.SelectionLength = 0;
-            this.materialTimKiem.SelectionStart = 0;
-            this.materialTimKiem.Size = new System.Drawing.Size(265, 28);
-            this.materialTimKiem.TabIndex = 27;
-            this.materialTimKiem.UseSystemPasswordChar = false;
-            // 
-            // lblTrang
-            // 
-            this.lblTrang.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.lblTrang.AutoSize = true;
-            this.lblTrang.Location = new System.Drawing.Point(317, 250);
-            this.lblTrang.Name = "lblTrang";
-            this.lblTrang.Size = new System.Drawing.Size(60, 16);
-            this.lblTrang.TabIndex = 32;
-            this.lblTrang.Text = "Số trang:";
-            // 
-            // btnLast
-            // 
-            this.btnLast.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLast.BackColor = System.Drawing.SystemColors.ButtonShadow;
-            this.btnLast.Location = new System.Drawing.Point(665, 246);
-            this.btnLast.Name = "btnLast";
-            this.btnLast.Size = new System.Drawing.Size(75, 23);
-            this.btnLast.TabIndex = 34;
-            this.btnLast.Text = "Last";
-            this.btnLast.UseVisualStyleBackColor = false;
-            // 
-            // btnNext
-            // 
-            this.btnNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnNext.BackColor = System.Drawing.SystemColors.ButtonShadow;
-            this.btnNext.Location = new System.Drawing.Point(584, 246);
-            this.btnNext.Name = "btnNext";
-            this.btnNext.Size = new System.Drawing.Size(75, 23);
-            this.btnNext.TabIndex = 35;
-            this.btnNext.Text = "Next";
-            this.btnNext.UseVisualStyleBackColor = false;
-            // 
-            // btnPrev
-            // 
-            this.btnPrev.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnPrev.BackColor = System.Drawing.SystemColors.ButtonShadow;
-            this.btnPrev.Location = new System.Drawing.Point(503, 246);
-            this.btnPrev.Name = "btnPrev";
-            this.btnPrev.Size = new System.Drawing.Size(75, 23);
-            this.btnPrev.TabIndex = 36;
-            this.btnPrev.Text = "Pre";
-            this.btnPrev.UseVisualStyleBackColor = false;
-            // 
-            // btnFirst
-            // 
-            this.btnFirst.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnFirst.BackColor = System.Drawing.SystemColors.ButtonShadow;
-            this.btnFirst.Location = new System.Drawing.Point(422, 246);
-            this.btnFirst.Name = "btnFirst";
-            this.btnFirst.Size = new System.Drawing.Size(75, 23);
-            this.btnFirst.TabIndex = 33;
-            this.btnFirst.Text = "First";
-            this.btnFirst.UseVisualStyleBackColor = false;
             // 
             // FormTrinhDo
             // 

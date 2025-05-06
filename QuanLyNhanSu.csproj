@@ -40,12 +40,51 @@
     <NoWin32Manifest>true</NoWin32Manifest>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>packages\BouncyCastle.Cryptography.2.4.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=8.0.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.8.0.2\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
     <Reference Include="MaterialSkin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>packages\MaterialSkin.0.2.1\lib\MaterialSkin.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Office.Interop.Excel.15.0.4795.1001\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="PresentationCore" />
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Design" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Xml, Version=8.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Security.Cryptography.Xml.8.0.2\lib\net462\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
     <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -75,6 +114,36 @@
     </Compile>
     <Compile Include="GUI\KeToan\FormChamCongChiTiet.Designer.cs">
       <DependentUpon>FormChamCongChiTiet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\KeToan\FormPhat.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\KeToan\FormPhat.Designer.cs">
+      <DependentUpon>FormPhat.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\KeToan\FormThemLuong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\KeToan\FormThemLuong.Designer.cs">
+      <DependentUpon>FormThemLuong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\KeToan\FormThuong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\KeToan\FormThuong.Designer.cs">
+      <DependentUpon>FormThuong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\KeToan\LuongCoBan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\KeToan\LuongCoBan.Designer.cs">
+      <DependentUpon>LuongCoBan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\NhanVien\NhanVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\NhanVien\NhanVien.Designer.cs">
+      <DependentUpon>NhanVien.cs</DependentUpon>
     </Compile>
     <Compile Include="GUI\NhanVien\XemChamCong.cs">
       <SubType>Form</SubType>
@@ -123,12 +192,6 @@
     </Compile>
     <Compile Include="GUI\QuanLy\FormDashboard.Designer.cs">
       <DependentUpon>FormDashboard.cs</DependentUpon>
-    </Compile>
-    <Compile Include="GUI\NhanVien\NhanVien.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="GUI\NhanVien\NhanVien.Designer.cs">
-      <DependentUpon>NhanVien.cs</DependentUpon>
     </Compile>
     <Compile Include="GUI\QuanLy\QuanLy.cs">
       <SubType>Form</SubType>
@@ -184,6 +247,21 @@
     <EmbeddedResource Include="GUI\KeToan\FormChamCongChiTiet.resx">
       <DependentUpon>FormChamCongChiTiet.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="GUI\KeToan\FormPhat.resx">
+      <DependentUpon>FormPhat.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\KeToan\FormThemLuong.resx">
+      <DependentUpon>FormThemLuong.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\KeToan\FormThuong.resx">
+      <DependentUpon>FormThuong.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\KeToan\LuongCoBan.resx">
+      <DependentUpon>LuongCoBan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\NhanVien\NhanVien.resx">
+      <DependentUpon>NhanVien.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="GUI\NhanVien\ThongTinNV.resx">
       <DependentUpon>ThongTinNV.cs</DependentUpon>
     </EmbeddedResource>
@@ -219,9 +297,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\KeToan\KeToan.resx">
       <DependentUpon>KeToan.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="GUI\NhanVien\NhanVien.resx">
-      <DependentUpon>NhanVien.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\QuanLy\QuanLy.resx">
       <DependentUpon>QuanLy.cs</DependentUpon>
@@ -455,6 +530,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\OIP %283%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\R.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

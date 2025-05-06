@@ -33,6 +33,11 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.lblTrang = new System.Windows.Forms.Label();
+            this.btnLast = new System.Windows.Forms.Button();
+            this.btnNext = new System.Windows.Forms.Button();
+            this.btnPrev = new System.Windows.Forms.Button();
+            this.btnFirst = new System.Windows.Forms.Button();
             this.dgvXemChamCong = new System.Windows.Forms.DataGridView();
             this.Ngay = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GioVao = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -65,6 +70,11 @@
             this.groupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox1.Controls.Add(this.lblTrang);
+            this.groupBox1.Controls.Add(this.btnLast);
+            this.groupBox1.Controls.Add(this.btnNext);
+            this.groupBox1.Controls.Add(this.btnPrev);
+            this.groupBox1.Controls.Add(this.btnFirst);
             this.groupBox1.Controls.Add(this.dgvXemChamCong);
             this.groupBox1.Controls.Add(this.dtThangChamCong);
             this.groupBox1.Controls.Add(this.lblThangChamCong);
@@ -80,6 +90,60 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin chấm công";
             // 
+            // lblTrang
+            // 
+            this.lblTrang.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblTrang.AutoSize = true;
+            this.lblTrang.Location = new System.Drawing.Point(18, 370);
+            this.lblTrang.Name = "lblTrang";
+            this.lblTrang.Size = new System.Drawing.Size(79, 23);
+            this.lblTrang.TabIndex = 51;
+            this.lblTrang.Text = "Số trang:";
+            // 
+            // btnLast
+            // 
+            this.btnLast.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnLast.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnLast.Location = new System.Drawing.Point(719, 370);
+            this.btnLast.Name = "btnLast";
+            this.btnLast.Size = new System.Drawing.Size(75, 31);
+            this.btnLast.TabIndex = 53;
+            this.btnLast.Text = "Last";
+            this.btnLast.UseVisualStyleBackColor = false;
+            // 
+            // btnNext
+            // 
+            this.btnNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnNext.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnNext.Location = new System.Drawing.Point(638, 370);
+            this.btnNext.Name = "btnNext";
+            this.btnNext.Size = new System.Drawing.Size(75, 31);
+            this.btnNext.TabIndex = 54;
+            this.btnNext.Text = "Next";
+            this.btnNext.UseVisualStyleBackColor = false;
+            // 
+            // btnPrev
+            // 
+            this.btnPrev.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnPrev.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnPrev.Location = new System.Drawing.Point(557, 370);
+            this.btnPrev.Name = "btnPrev";
+            this.btnPrev.Size = new System.Drawing.Size(75, 31);
+            this.btnPrev.TabIndex = 55;
+            this.btnPrev.Text = "Pre";
+            this.btnPrev.UseVisualStyleBackColor = false;
+            // 
+            // btnFirst
+            // 
+            this.btnFirst.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnFirst.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnFirst.Location = new System.Drawing.Point(476, 370);
+            this.btnFirst.Name = "btnFirst";
+            this.btnFirst.Size = new System.Drawing.Size(75, 31);
+            this.btnFirst.TabIndex = 52;
+            this.btnFirst.Text = "First";
+            this.btnFirst.UseVisualStyleBackColor = false;
+            // 
             // dgvXemChamCong
             // 
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
@@ -90,10 +154,9 @@
             this.dgvXemChamCong.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvXemChamCong.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dgvXemChamCong.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvXemChamCong.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(25)))), ((int)(((byte)(75)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
@@ -115,7 +178,7 @@
             this.dgvXemChamCong.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvXemChamCong.Enabled = false;
             this.dgvXemChamCong.EnableHeadersVisualStyles = false;
-            this.dgvXemChamCong.Location = new System.Drawing.Point(22, 164);
+            this.dgvXemChamCong.Location = new System.Drawing.Point(18, 134);
             this.dgvXemChamCong.Name = "dgvXemChamCong";
             this.dgvXemChamCong.ReadOnly = true;
             this.dgvXemChamCong.RowHeadersWidth = 51;
@@ -240,5 +303,10 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn GioRa;
         private System.Windows.Forms.DataGridViewTextBoxColumn GhiChu;
         private System.Windows.Forms.DateTimePicker dtThangChamCong;
+        private System.Windows.Forms.Label lblTrang;
+        private System.Windows.Forms.Button btnLast;
+        private System.Windows.Forms.Button btnNext;
+        private System.Windows.Forms.Button btnPrev;
+        private System.Windows.Forms.Button btnFirst;
     }
 }

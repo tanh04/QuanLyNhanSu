@@ -8,6 +8,10 @@ namespace QuanLyNhanSu
     public partial class XemChamCong : Form
     {
         private string MaNhanVien;
+        private int currentPage = 1;
+        private int pageSize = 20;
+        private int totalRecords = 0;
+        private int totalPages = 0;
 
         // Constructor
         public XemChamCong(string maNhanVien)
@@ -55,48 +59,36 @@ namespace QuanLyNhanSu
                             // Tạo bảng chấm công cần hiển thị
                             DataTable dtChamCong = dt.DefaultView.ToTable(false, "Ngay", "GioVao", "GioRa", "GhiChu");
 
-                            // Gán dữ liệu lên DataGridView (đã tạo sẵn cột ở Design)
-                            //dgvXemChamCong.AutoGenerateColumns = false;
+                            totalRecords = dtChamCong.Rows.Count;
+                            totalPages = (int)Math.Ceiling((double)totalRecords / pageSize);
 
-                            // Trước khi gán DataSource, đảm bảo rằng các cột được thêm thủ công nếu cần
-                            dgvXemChamCong.Columns.Clear(); // Xóa tất cả các cột hiện tại
+                            int startRow = (currentPage - 1) * pageSize;
+                            DataTable pageData = dtChamCong.Clone();
 
-                            // Thêm các cột thủ công
-                            dgvXemChamCong.Columns.Add(new DataGridViewTextBoxColumn()
+                            for (int i = startRow; i < startRow + pageSize && i < totalRecords; i++)
                             {
-                                Name = "Ngay",
-                                HeaderText = "Ngày",
-                                DataPropertyName = "Ngay"
-                            });
+                                pageData.ImportRow(dtChamCong.Rows[i]);
+                            }
 
-                            dgvXemChamCong.Columns.Add(new DataGridViewTextBoxColumn()
+                            dgvXemChamCong.AutoGenerateColumns = false;
+                            dgvXemChamCong.DataSource = pageData;
+
+                            // Gán lại tên các cột nếu chưa có
+                            if (dgvXemChamCong.Columns.Count == 0)
                             {
-                                Name = "GioVao",
-                                HeaderText = "Giờ Vào",
-                                DataPropertyName = "GioVao"
-                            });
+                                dgvXemChamCong.Columns.Add("Ngay", "Ngày");
+                                dgvXemChamCong.Columns.Add("GioVao", "Giờ vào");
+                                dgvXemChamCong.Columns.Add("GioRa", "Giờ ra");
+                                dgvXemChamCong.Columns.Add("GhiChu", "Ghi chú");
+                            }
 
-                            dgvXemChamCong.Columns.Add(new DataGridViewTextBoxColumn()
-                            {
-                                Name = "GioRa",
-                                HeaderText = "Giờ Ra",
-                                DataPropertyName = "GioRa"
-                            });
+                            // Gán lại property name cho mỗi cột
+                            dgvXemChamCong.Columns["Ngay"].DataPropertyName = "Ngay";
+                            dgvXemChamCong.Columns["GioVao"].DataPropertyName = "GioVao";
+                            dgvXemChamCong.Columns["GioRa"].DataPropertyName = "GioRa";
+                            dgvXemChamCong.Columns["GhiChu"].DataPropertyName = "GhiChu";
 
-                            dgvXemChamCong.Columns.Add(new DataGridViewTextBoxColumn()
-                            {
-                                Name = "GhiChu",
-                                HeaderText = "Ghi Chú",
-                                DataPropertyName = "GhiChu"
-                            });
-
-                            // Gán lại DataSource
-                            dgvXemChamCong.DataSource = dtChamCong;
-                            //Chặn sửa  readOnly = true or enable = false
-                        }
-                        else
-                        {
-                            MessageBox.Show("Không tìm thấy thông tin chấm công cho nhân viên này.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            lblTrang.Text = $"Số trang: {currentPage} / {totalPages}";
                         }
                     }
                 }
@@ -110,6 +102,36 @@ namespace QuanLyNhanSu
         private void dgvXemChamCong_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             // Nếu cần xử lý click vào cell
+        }
+
+        private void btnFirst_Click(object sender, EventArgs e)
+        {
+            currentPage = 1;
+            LoadXemChamCong();
+        }
+
+        private void btnPrev_Click(object sender, EventArgs e)
+        {
+            if (currentPage > 1)
+            {
+                currentPage--;
+                LoadXemChamCong();
+            }
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            if (currentPage < totalPages)
+            {
+                currentPage++;
+                LoadXemChamCong();
+            }
+        }
+
+        private void btnLast_Click(object sender, EventArgs e)
+        {
+            currentPage = totalPages;
+            LoadXemChamCong();
         }
     }
 }

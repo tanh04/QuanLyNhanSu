@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -29,27 +30,29 @@ namespace QuanLyNhanSu
 
             // Truy vấn lấy thông tin nhân viên với các trường mới
             string query = @"SELECT 
-                    nv.MaNhanVien, 
-                    nv.HoTen, 
-                    nv.CCCD, 
-                    nv.NgaySinh, 
-                    nv.GioiTinh, 
-                    nv.SoDienThoai, 
-                    nv.Email, 
-                    nv.DiaChi, 
-                    pb.TenPhongBan, 
-                    td.TenTrinhDo, 
-                    hd.TenHopDong, 
-                    cv.TenChucVu, 
-                    bh.TenBaoHiem, 
-                    nv.NgayVaoLam
-                 FROM NhanVien nv
-                 LEFT JOIN PhongBan pb ON nv.MaPhongBan = pb.MaPhongBan
-                 LEFT JOIN TrinhDo td ON nv.MaTrinhDo = td.MaTrinhDo
-                 LEFT JOIN HopDong hd ON nv.MaHopDong = hd.MaHopDong
-                 LEFT JOIN ChucVu cv ON nv.MaChucVu = cv.MaChucVu
-                 LEFT JOIN BaoHiem bh ON nv.MaBaoHiem = bh.MaBaoHiem
-                 WHERE nv.MaNhanVien = @MaNhanVien;";
+            nv.MaNhanVien, 
+            nv.HoTen, 
+            nv.CCCD, 
+            nv.NgaySinh, 
+            nv.GioiTinh, 
+            nv.SoDienThoai, 
+            nv.Email, 
+            nv.DiaChi, 
+            pb.TenPhongBan, 
+            td.TenTrinhDo, 
+            hd.TenHopDong, 
+            cv.TenChucVu, 
+            bh.TenBaoHiem, 
+            nv.NgayVaoLam,
+            nv.MaTaiKhoan,  -- Thêm MaTaiKhoan
+            nv.AnhNhanVien -- Thêm ảnh nhân viên (dạng byte[])
+         FROM NhanVien nv
+         LEFT JOIN PhongBan pb ON nv.MaPhongBan = pb.MaPhongBan
+         LEFT JOIN TrinhDo td ON nv.MaTrinhDo = td.MaTrinhDo
+         LEFT JOIN HopDong hd ON nv.MaHopDong = hd.MaHopDong
+         LEFT JOIN ChucVu cv ON nv.MaChucVu = cv.MaChucVu
+         LEFT JOIN BaoHiem bh ON nv.MaBaoHiem = bh.MaBaoHiem
+         WHERE nv.MaNhanVien = @MaNhanVien;";
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
@@ -79,6 +82,23 @@ namespace QuanLyNhanSu
                                 txtTenBaoHiem.Text = reader["TenBaoHiem"].ToString();
                                 txtNgayVaoLam.Text = Convert.ToDateTime(reader["NgayVaoLam"]).ToString("dd/MM/yyyy");
 
+                                // Gán Mã Tài Khoản
+                                txtMaTaiKhoan.Text = reader["MaTaiKhoan"].ToString();
+
+                                // Gán ảnh nhân viên
+                                byte[] imageBytes = reader["AnhNhanVien"] as byte[];
+
+                                if (imageBytes != null && imageBytes.Length > 0)
+                                {
+                                    using (MemoryStream ms = new MemoryStream(imageBytes))
+                                    {
+                                        picAnhNhanVien.Image = Image.FromStream(ms); // Gán ảnh vào PictureBox
+                                    }
+                                }
+                                else
+                                {
+                                    picAnhNhanVien.Image = null; // Không có ảnh, đặt ảnh mặc định
+                                }
 
                                 // Xử lý giá trị CheckBox Giới Tính
                                 string gioiTinh = reader["GioiTinh"].ToString().Trim();
@@ -99,8 +119,6 @@ namespace QuanLyNhanSu
                                     chkNu.Checked = false;
                                 }
                             }
-
-                            //Chặn sửa  readOnly = true or enable = false
                             else
                             {
                                 MessageBox.Show("Không tìm thấy thông tin nhân viên!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);

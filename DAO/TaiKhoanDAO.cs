@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data.SqlClient;
 
 namespace QuanLyNhanSu
@@ -62,7 +63,60 @@ namespace QuanLyNhanSu
 
             return matKhau;
         }
+        public List<TaiKhoanDTO> LayDanhSachTaiKhoan()
+        {
+            List<TaiKhoanDTO> danhSach = new List<TaiKhoanDTO>();
+            string query = "SELECT TenTaiKhoan, MatKhau, MaVaiTro, MaNhanVien, MaTaiKhoan FROM TaiKhoan";
 
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            TaiKhoanDTO tk = new TaiKhoanDTO
+                            {
+                                TenTaiKhoan = reader["TenTaiKhoan"].ToString(),
+                                MatKhau = reader["MatKhau"].ToString(),
+                                MaVaiTro = reader["MaVaiTro"].ToString(),
+                                MaNhanVien = reader["MaNhanVien"].ToString(),
+                                MaTaiKhoan = reader["MaTaiKhoan"].ToString()
+                            };
+                            danhSach.Add(tk);
+                        }
+                    }
+                }
+            }
 
+            return danhSach;
+        }
+        // Phương thức lấy danh sách chức năng của tài khoản
+        public List<string> LayDanhSachChucNangTheoTaiKhoan(string maTaiKhoan)
+        {
+            string query = "SELECT CN.TenChucNang FROM ChucNang CN " +
+               "JOIN PhanQuyenChucNang PQ ON CN.MaChucNang = PQ.MaChucNang " +
+               "WHERE PQ.MaTaiKhoan = @MaTaiKhoan";
+
+            List<string> chucNangList = new List<string>();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@MaTaiKhoan", maTaiKhoan);
+
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    chucNangList.Add(reader["TenChucNang"].ToString());
+                }
+            }
+
+            return chucNangList;
+        }
     }
 }

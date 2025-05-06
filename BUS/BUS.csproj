@@ -43,13 +43,18 @@
   <ItemGroup>
     <Compile Include="BaoHiemBUS.cs" />
     <Compile Include="ChamCongBUS.cs" />
+    <Compile Include="ChucNangBUS.cs" />
     <Compile Include="ChucVuBUS.cs" />
     <Compile Include="HopDongBUS.cs" />
     <Compile Include="NhanVienBUS.cs" />
+    <Compile Include="PhanQuyenChucNangBUS.cs" />
+    <Compile Include="PhatBUS.cs" />
     <Compile Include="PhongBanBUS.cs" />
     <Compile Include="RoleBUS.cs" />
     <Compile Include="TaiKhoanBUS.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ThuongBUS.cs" />
+    <Compile Include="TinhLuongBUS.cs" />
     <Compile Include="TrinhDoBUS.cs" />
   </ItemGroup>
   <ItemGroup>

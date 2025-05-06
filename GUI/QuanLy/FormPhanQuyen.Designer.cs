@@ -28,20 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.materialTenTaiKhoan = new MaterialSkin.Controls.MaterialSingleLineTextField();
             this.materialContextMenuStrip1 = new MaterialSkin.Controls.MaterialContextMenuStrip();
-            this.dgvTK = new System.Windows.Forms.DataGridView();
-            this.TenTaiKhoan = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaNhanVien = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaVaiTro = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.materialbtn_CapNhat = new MaterialSkin.Controls.MaterialFlatButton();
-            this.label1 = new System.Windows.Forms.Label();
-            this.cbVaiTro = new System.Windows.Forms.ComboBox();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTK)).BeginInit();
+            this.txtTenTaiKhoan = new System.Windows.Forms.TextBox();
+            this.lblTenTaiKhoan = new System.Windows.Forms.Label();
+            this.btn_CapNhat = new System.Windows.Forms.Button();
+            this.groupQuyen = new System.Windows.Forms.GroupBox();
+            this.lblVaiTro = new System.Windows.Forms.Label();
+            this.txtMaNhanVien = new System.Windows.Forms.TextBox();
+            this.lblMaNhanVien = new System.Windows.Forms.Label();
+            this.txtMaTaiKhoan = new System.Windows.Forms.TextBox();
+            this.lblMaTaiKhoan = new System.Windows.Forms.Label();
+            this.btn_TimKiem = new System.Windows.Forms.Button();
+            this.btn_Reset = new System.Windows.Forms.Button();
+            this.txtVaiTro = new System.Windows.Forms.TextBox();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -69,125 +70,160 @@
             this.materialContextMenuStrip1.Name = "materialContextMenuStrip1";
             this.materialContextMenuStrip1.Size = new System.Drawing.Size(61, 4);
             // 
-            // dgvTK
-            // 
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
-            this.dgvTK.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            this.dgvTK.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvTK.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvTK.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            this.dgvTK.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(25)))), ((int)(((byte)(75)))));
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvTK.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvTK.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvTK.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.TenTaiKhoan,
-            this.MaNhanVien,
-            this.MaVaiTro});
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.ForestGreen;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvTK.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvTK.EnableHeadersVisualStyles = false;
-            this.dgvTK.Location = new System.Drawing.Point(275, 26);
-            this.dgvTK.Name = "dgvTK";
-            this.dgvTK.ReadOnly = true;
-            this.dgvTK.RowHeadersWidth = 51;
-            this.dgvTK.RowTemplate.Height = 24;
-            this.dgvTK.Size = new System.Drawing.Size(664, 163);
-            this.dgvTK.TabIndex = 2;
-            // 
-            // TenTaiKhoan
-            // 
-            this.TenTaiKhoan.HeaderText = "Tên tài khoản";
-            this.TenTaiKhoan.MinimumWidth = 6;
-            this.TenTaiKhoan.Name = "TenTaiKhoan";
-            this.TenTaiKhoan.ReadOnly = true;
-            // 
-            // MaNhanVien
-            // 
-            this.MaNhanVien.HeaderText = "Mã nhân viên";
-            this.MaNhanVien.MinimumWidth = 6;
-            this.MaNhanVien.Name = "MaNhanVien";
-            this.MaNhanVien.ReadOnly = true;
-            // 
-            // MaVaiTro
-            // 
-            this.MaVaiTro.HeaderText = "Mã vai trò";
-            this.MaVaiTro.MinimumWidth = 6;
-            this.MaVaiTro.Name = "MaVaiTro";
-            this.MaVaiTro.ReadOnly = true;
-            // 
             // panel1
             // 
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel1.Controls.Add(this.materialbtn_CapNhat);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Controls.Add(this.cbVaiTro);
-            this.panel1.Controls.Add(this.dgvTK);
+            this.panel1.Controls.Add(this.txtVaiTro);
+            this.panel1.Controls.Add(this.btn_Reset);
+            this.panel1.Controls.Add(this.txtTenTaiKhoan);
+            this.panel1.Controls.Add(this.lblTenTaiKhoan);
+            this.panel1.Controls.Add(this.btn_CapNhat);
+            this.panel1.Controls.Add(this.groupQuyen);
+            this.panel1.Controls.Add(this.lblVaiTro);
+            this.panel1.Controls.Add(this.txtMaNhanVien);
+            this.panel1.Controls.Add(this.lblMaNhanVien);
+            this.panel1.Controls.Add(this.txtMaTaiKhoan);
+            this.panel1.Controls.Add(this.lblMaTaiKhoan);
+            this.panel1.Controls.Add(this.btn_TimKiem);
             this.panel1.Controls.Add(this.materialTenTaiKhoan);
             this.panel1.Location = new System.Drawing.Point(12, 12);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(965, 424);
+            this.panel1.Size = new System.Drawing.Size(824, 402);
             this.panel1.TabIndex = 3;
             // 
-            // materialbtn_CapNhat
+            // txtTenTaiKhoan
             // 
-            this.materialbtn_CapNhat.AutoSize = true;
-            this.materialbtn_CapNhat.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.materialbtn_CapNhat.BackColor = System.Drawing.Color.LimeGreen;
-            this.materialbtn_CapNhat.Depth = 0;
-            this.materialbtn_CapNhat.Location = new System.Drawing.Point(91, 235);
-            this.materialbtn_CapNhat.Margin = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            this.materialbtn_CapNhat.MouseState = MaterialSkin.MouseState.HOVER;
-            this.materialbtn_CapNhat.Name = "materialbtn_CapNhat";
-            this.materialbtn_CapNhat.Primary = false;
-            this.materialbtn_CapNhat.Size = new System.Drawing.Size(97, 36);
-            this.materialbtn_CapNhat.TabIndex = 6;
-            this.materialbtn_CapNhat.Text = "Cập nhật";
-            this.materialbtn_CapNhat.UseVisualStyleBackColor = false;
-            this.materialbtn_CapNhat.Click += new System.EventHandler(this.materialbtn_CapNhat_Click);
+            this.txtTenTaiKhoan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtTenTaiKhoan.Location = new System.Drawing.Point(22, 216);
+            this.txtTenTaiKhoan.Name = "txtTenTaiKhoan";
+            this.txtTenTaiKhoan.Size = new System.Drawing.Size(210, 22);
+            this.txtTenTaiKhoan.TabIndex = 23;
             // 
-            // label1
+            // lblTenTaiKhoan
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(20, 183);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(64, 23);
-            this.label1.TabIndex = 4;
-            this.label1.Text = "Vai trò:";
+            this.lblTenTaiKhoan.AutoSize = true;
+            this.lblTenTaiKhoan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTenTaiKhoan.Location = new System.Drawing.Point(20, 193);
+            this.lblTenTaiKhoan.Name = "lblTenTaiKhoan";
+            this.lblTenTaiKhoan.Size = new System.Drawing.Size(100, 20);
+            this.lblTenTaiKhoan.TabIndex = 22;
+            this.lblTenTaiKhoan.Text = "Tên tài khoản:";
             // 
-            // cbVaiTro
+            // btn_CapNhat
             // 
-            this.cbVaiTro.FormattingEnabled = true;
-            this.cbVaiTro.Location = new System.Drawing.Point(91, 185);
-            this.cbVaiTro.Name = "cbVaiTro";
-            this.cbVaiTro.Size = new System.Drawing.Size(167, 24);
-            this.cbVaiTro.TabIndex = 3;
+            this.btn_CapNhat.BackColor = System.Drawing.Color.ForestGreen;
+            this.btn_CapNhat.FlatAppearance.BorderSize = 0;
+            this.btn_CapNhat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_CapNhat.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_CapNhat.Location = new System.Drawing.Point(22, 332);
+            this.btn_CapNhat.Name = "btn_CapNhat";
+            this.btn_CapNhat.Size = new System.Drawing.Size(144, 37);
+            this.btn_CapNhat.TabIndex = 20;
+            this.btn_CapNhat.Text = "CẬP NHẬT";
+            this.btn_CapNhat.UseVisualStyleBackColor = false;
+            this.btn_CapNhat.Click += new System.EventHandler(this.btn_CapNhat_Click);
+            // 
+            // groupQuyen
+            // 
+            this.groupQuyen.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.groupQuyen.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupQuyen.Location = new System.Drawing.Point(412, 26);
+            this.groupQuyen.Name = "groupQuyen";
+            this.groupQuyen.Size = new System.Drawing.Size(345, 358);
+            this.groupQuyen.TabIndex = 19;
+            this.groupQuyen.TabStop = false;
+            this.groupQuyen.Text = "Danh sách quyền được truy cập";
+            // 
+            // lblVaiTro
+            // 
+            this.lblVaiTro.AutoSize = true;
+            this.lblVaiTro.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVaiTro.Location = new System.Drawing.Point(20, 250);
+            this.lblVaiTro.Name = "lblVaiTro";
+            this.lblVaiTro.Size = new System.Drawing.Size(55, 20);
+            this.lblVaiTro.TabIndex = 17;
+            this.lblVaiTro.Text = "Vai trò:";
+            // 
+            // txtMaNhanVien
+            // 
+            this.txtMaNhanVien.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtMaNhanVien.Location = new System.Drawing.Point(22, 155);
+            this.txtMaNhanVien.Name = "txtMaNhanVien";
+            this.txtMaNhanVien.Size = new System.Drawing.Size(210, 22);
+            this.txtMaNhanVien.TabIndex = 16;
+            // 
+            // lblMaNhanVien
+            // 
+            this.lblMaNhanVien.AutoSize = true;
+            this.lblMaNhanVien.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMaNhanVien.Location = new System.Drawing.Point(20, 132);
+            this.lblMaNhanVien.Name = "lblMaNhanVien";
+            this.lblMaNhanVien.Size = new System.Drawing.Size(100, 20);
+            this.lblMaNhanVien.TabIndex = 15;
+            this.lblMaNhanVien.Text = "Mã nhân viên:";
+            // 
+            // txtMaTaiKhoan
+            // 
+            this.txtMaTaiKhoan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtMaTaiKhoan.Location = new System.Drawing.Point(24, 96);
+            this.txtMaTaiKhoan.Name = "txtMaTaiKhoan";
+            this.txtMaTaiKhoan.Size = new System.Drawing.Size(210, 22);
+            this.txtMaTaiKhoan.TabIndex = 14;
+            // 
+            // lblMaTaiKhoan
+            // 
+            this.lblMaTaiKhoan.AutoSize = true;
+            this.lblMaTaiKhoan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMaTaiKhoan.Location = new System.Drawing.Point(20, 73);
+            this.lblMaTaiKhoan.Name = "lblMaTaiKhoan";
+            this.lblMaTaiKhoan.Size = new System.Drawing.Size(98, 20);
+            this.lblMaTaiKhoan.TabIndex = 13;
+            this.lblMaTaiKhoan.Text = "Mã tài khoản:";
+            // 
+            // btn_TimKiem
+            // 
+            this.btn_TimKiem.Location = new System.Drawing.Point(282, 28);
+            this.btn_TimKiem.Name = "btn_TimKiem";
+            this.btn_TimKiem.Size = new System.Drawing.Size(111, 23);
+            this.btn_TimKiem.TabIndex = 7;
+            this.btn_TimKiem.Text = "Tìm kiếm";
+            this.btn_TimKiem.UseVisualStyleBackColor = true;
+            this.btn_TimKiem.Click += new System.EventHandler(this.btn_TimKiem_Click);
+            // 
+            // btn_Reset
+            // 
+            this.btn_Reset.BackColor = System.Drawing.Color.Orange;
+            this.btn_Reset.FlatAppearance.BorderSize = 0;
+            this.btn_Reset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btn_Reset.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_Reset.Location = new System.Drawing.Point(187, 332);
+            this.btn_Reset.Name = "btn_Reset";
+            this.btn_Reset.Size = new System.Drawing.Size(144, 37);
+            this.btn_Reset.TabIndex = 24;
+            this.btn_Reset.Text = "RESET";
+            this.btn_Reset.UseVisualStyleBackColor = false;
+            this.btn_Reset.Click += new System.EventHandler(this.btn_Reset_Click);
+            // 
+            // txtVaiTro
+            // 
+            this.txtVaiTro.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtVaiTro.Location = new System.Drawing.Point(22, 273);
+            this.txtVaiTro.Name = "txtVaiTro";
+            this.txtVaiTro.Size = new System.Drawing.Size(210, 22);
+            this.txtVaiTro.TabIndex = 25;
             // 
             // FormPhanQuyen
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(989, 448);
+            this.ClientSize = new System.Drawing.Size(848, 426);
             this.Controls.Add(this.panel1);
             this.Name = "FormPhanQuyen";
             this.Text = "FormPhanQuyen";
-            ((System.ComponentModel.ISupportInitialize)(this.dgvTK)).EndInit();
+            this.Load += new System.EventHandler(this.FormPhanQuyen_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);
@@ -198,13 +234,18 @@
 
         private MaterialSkin.Controls.MaterialSingleLineTextField materialTenTaiKhoan;
         private MaterialSkin.Controls.MaterialContextMenuStrip materialContextMenuStrip1;
-        private System.Windows.Forms.DataGridView dgvTK;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TenTaiKhoan;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MaNhanVien;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MaVaiTro;
         private System.Windows.Forms.Panel panel1;
-        private MaterialSkin.Controls.MaterialFlatButton materialbtn_CapNhat;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.ComboBox cbVaiTro;
+        private System.Windows.Forms.Button btn_TimKiem;
+        private System.Windows.Forms.GroupBox groupQuyen;
+        private System.Windows.Forms.Label lblVaiTro;
+        private System.Windows.Forms.TextBox txtMaNhanVien;
+        private System.Windows.Forms.Label lblMaNhanVien;
+        private System.Windows.Forms.TextBox txtMaTaiKhoan;
+        private System.Windows.Forms.Label lblMaTaiKhoan;
+        private System.Windows.Forms.Button btn_CapNhat;
+        private System.Windows.Forms.TextBox txtTenTaiKhoan;
+        private System.Windows.Forms.Label lblTenTaiKhoan;
+        private System.Windows.Forms.Button btn_Reset;
+        private System.Windows.Forms.TextBox txtVaiTro;
     }
 }

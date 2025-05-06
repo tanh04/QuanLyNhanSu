@@ -13,8 +13,13 @@ namespace QuanLyNhanSu
     public partial class KeToan: Form
     {
         FormDashboard dashboard;
-        FormChamCong cong;
+        FormChamCong chamCong;
         FormTinhLuong tinhLuong;
+        //Điều khoản
+        FormHopDong hopDong;
+        FormBaoHiem baoHiem;
+        FormThuong thuong;
+        FormPhat phat;
 
         public KeToan()
         {
@@ -37,24 +42,24 @@ namespace QuanLyNhanSu
                 MessageBox.Show("MdiClient không tìm thấy! Có thể form chưa được render xong.");
             }
         }
-        private void btn_Cong_Click(object sender, EventArgs e)
+        private void btn_ChamCong_Click(object sender, EventArgs e)
         {
-            if (cong == null)
+            if (chamCong == null)
             {
-                cong = new FormChamCong();
-                cong.FormClosed += Cong_FormClosed;
-                cong.MdiParent = this;
-                cong.Dock = DockStyle.Fill;
-                cong.Show();
+                chamCong = new FormChamCong();
+                chamCong.FormClosed += ChamCong_FormClosed;
+                chamCong.MdiParent = this;
+                chamCong.Dock = DockStyle.Fill;
+                chamCong.Show();
             }
             else
             {
-                cong.Activate();
+                chamCong.Activate();
             }
         }
-        private void Cong_FormClosed(object sender, FormClosedEventArgs e)
+        private void ChamCong_FormClosed(object sender, FormClosedEventArgs e)
         {
-            cong = null;
+            chamCong = null;
         }
 
         private void btn_TinhLuong_Click(object sender, EventArgs e)
@@ -77,22 +82,61 @@ namespace QuanLyNhanSu
             tinhLuong = null;
         }
 
+        private void btn_Thuong_Click(object sender, EventArgs e)
+        {
+            if (thuong == null)
+            {
+                thuong = new FormThuong();
+                thuong.FormClosed += Thuong_FormClosed;
+                thuong.MdiParent = this;
+                thuong.Dock = DockStyle.Fill;
+                thuong.Show();
+            }
+            else
+            {
+                thuong.Activate();
+            }
+        }
+        private void Thuong_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            thuong = null;
+        }
+
+        private void btn_Phat_Click(object sender, EventArgs e)
+        {
+            if (phat == null)
+            {
+                phat = new FormPhat();
+                phat.FormClosed += Phat_FormClosed;
+                phat.MdiParent = this;
+                phat.Dock = DockStyle.Fill;
+                phat.Show();
+            }
+            else
+            {
+                phat.Activate();
+            }
+        }
+        private void Phat_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            phat = null;
+        }
+
         private void btn_ThongKe_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void btn_DangXuat_Click(object sender, EventArgs e)
-        {
-            if (MessageBox.Show("Bạn có muốn đăng xuất không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
-            {
-                this.Hide();
-                // HoSoNhanVien dangNhap = new HoSoNhanVien();
-                DangNhap dangNhap = new DangNhap();
-                dangNhap.ShowDialog();
-            }
+        //private void btn_DangXuat_Click(object sender, EventArgs e)
+        //{
+        //    if (MessageBox.Show("Bạn có muốn đăng xuất không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+        //    {
+        //        this.Hide();
+        //        DangNhap dangNhap = new DangNhap();
+        //        dangNhap.ShowDialog();
+        //    }
 
-        }
+        //}
 
         private void btn_dashboard_Click(object sender, EventArgs e)
         {
@@ -112,6 +156,17 @@ namespace QuanLyNhanSu
         private void Dashboard_FormClosed(object sender, FormClosedEventArgs e)
         {
             dashboard = null;
+        }
+
+        private void btn_DangXuat_Click(object sender, EventArgs e)
+        {
+
+            if (MessageBox.Show("Bạn có muốn đăng xuất không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+            {
+                this.Hide();
+                DangNhap dangNhap = new DangNhap();
+                dangNhap.ShowDialog();
+            }
         }
     }
 

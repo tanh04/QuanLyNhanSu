@@ -36,6 +36,9 @@
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnDu = new System.Windows.Forms.Button();
+            this.cboNam = new System.Windows.Forms.ComboBox();
+            this.cboThang = new System.Windows.Forms.ComboBox();
             this.panelGioTangCa = new System.Windows.Forms.Panel();
             this.rdo1h = new System.Windows.Forms.RadioButton();
             this.rdo4h = new System.Windows.Forms.RadioButton();
@@ -67,6 +70,9 @@
             // 
             // splitContainer1.Panel2
             // 
+            this.splitContainer1.Panel2.Controls.Add(this.btnDu);
+            this.splitContainer1.Panel2.Controls.Add(this.cboNam);
+            this.splitContainer1.Panel2.Controls.Add(this.cboThang);
             this.splitContainer1.Panel2.Controls.Add(this.panelGioTangCa);
             this.splitContainer1.Panel2.Controls.Add(this.btnTimKiem);
             this.splitContainer1.Panel2.Controls.Add(this.btnXoa);
@@ -74,8 +80,8 @@
             this.splitContainer1.Panel2.Controls.Add(this.btnTre);
             this.splitContainer1.Panel2.Controls.Add(this.btnNghi);
             this.splitContainer1.Panel2.Controls.Add(this.tableLayoutPanel1);
-            this.splitContainer1.Size = new System.Drawing.Size(1105, 474);
-            this.splitContainer1.SplitterDistance = 586;
+            this.splitContainer1.Size = new System.Drawing.Size(1541, 608);
+            this.splitContainer1.SplitterDistance = 815;
             this.splitContainer1.TabIndex = 0;
             // 
             // dgvNhanVien
@@ -135,12 +141,43 @@
             this.Column3.MinimumWidth = 8;
             this.Column3.Name = "Column3";
             // 
+            // btnDu
+            // 
+            this.btnDu.Location = new System.Drawing.Point(235, 315);
+            this.btnDu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnDu.Name = "btnDu";
+            this.btnDu.Size = new System.Drawing.Size(67, 28);
+            this.btnDu.TabIndex = 13;
+            this.btnDu.Text = "Đủ";
+            this.btnDu.UseVisualStyleBackColor = true;
+            this.btnDu.Click += new System.EventHandler(this.btnDu_Click);
+            // 
+            // cboNam
+            // 
+            this.cboNam.FormattingEnabled = true;
+            this.cboNam.Location = new System.Drawing.Point(344, 280);
+            this.cboNam.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cboNam.Name = "cboNam";
+            this.cboNam.Size = new System.Drawing.Size(108, 24);
+            this.cboNam.TabIndex = 12;
+            this.cboNam.Text = "     Nam";
+            // 
+            // cboThang
+            // 
+            this.cboThang.FormattingEnabled = true;
+            this.cboThang.Location = new System.Drawing.Point(148, 280);
+            this.cboThang.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cboThang.Name = "cboThang";
+            this.cboThang.Size = new System.Drawing.Size(108, 24);
+            this.cboThang.TabIndex = 11;
+            this.cboThang.Text = "     Thang";
+            // 
             // panelGioTangCa
             // 
             this.panelGioTangCa.Controls.Add(this.rdo1h);
             this.panelGioTangCa.Controls.Add(this.rdo4h);
             this.panelGioTangCa.Controls.Add(this.rdo2h);
-            this.panelGioTangCa.Location = new System.Drawing.Point(116, 374);
+            this.panelGioTangCa.Location = new System.Drawing.Point(88, 374);
             this.panelGioTangCa.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panelGioTangCa.Name = "panelGioTangCa";
             this.panelGioTangCa.Size = new System.Drawing.Size(514, 80);
@@ -217,7 +254,7 @@
             // 
             // btnTre
             // 
-            this.btnTre.Location = new System.Drawing.Point(188, 315);
+            this.btnTre.Location = new System.Drawing.Point(148, 315);
             this.btnTre.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnTre.Name = "btnTre";
             this.btnTre.Size = new System.Drawing.Size(67, 28);
@@ -263,14 +300,14 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 16F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 16F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 16F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(515, 259);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(722, 259);
             this.tableLayoutPanel1.TabIndex = 0;
             // 
             // FormChamCongChiTiet
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1105, 474);
+            this.ClientSize = new System.Drawing.Size(1541, 608);
             this.Controls.Add(this.splitContainer1);
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "FormChamCongChiTiet";
@@ -290,9 +327,6 @@
         #endregion
 
         private System.Windows.Forms.SplitContainer splitContainer1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Button btnNghi;
         private System.Windows.Forms.RadioButton rdo4h;
@@ -304,5 +338,11 @@
         private System.Windows.Forms.Button btnTre;
         private System.Windows.Forms.Panel panelGioTangCa;
         private System.Windows.Forms.DataGridView dgvNhanVien;
+        private System.Windows.Forms.ComboBox cboNam;
+        private System.Windows.Forms.ComboBox cboThang;
+        private System.Windows.Forms.Button btnDu;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
     }
 }

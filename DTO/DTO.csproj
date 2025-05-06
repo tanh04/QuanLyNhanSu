@@ -43,14 +43,19 @@
   <ItemGroup>
     <Compile Include="BaoHiemDTO.cs" />
     <Compile Include="ChamCongDTO.cs" />
+    <Compile Include="ChucNangDTO.cs" />
     <Compile Include="ChucVuDTO.cs" />
     <Compile Include="DataProvider.cs" />
     <Compile Include="HopDongDTO.cs" />
     <Compile Include="NhanVienDTO.cs" />
+    <Compile Include="PhanQuyenChucNangDTO.cs" />
+    <Compile Include="PhatDTO.cs" />
     <Compile Include="PhongBanDTO.cs" />
     <Compile Include="RoleDTO.cs" />
     <Compile Include="TaiKhoanDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ThuongDTO.cs" />
+    <Compile Include="TinhLuongDTO.cs" />
     <Compile Include="TrinhDoDTO.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
