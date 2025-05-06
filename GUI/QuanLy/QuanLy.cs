@@ -25,6 +25,8 @@ namespace QuanLyNhanSu
         FormBaoHiem baoHiem;
         FormPhanQuyen phanQuyen;
 
+        //Form kế toán
+
         private TaiKhoanDTO taiKhoan;
 
 
