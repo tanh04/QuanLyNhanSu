@@ -32,10 +32,13 @@ namespace QuanLyNhanSu
         }
         public static List<ChamCongDTO> LayChiTietTheoMaNV(string maNV, int thang, int nam)
         {
-
             return ChamCongDAO.LayChiTietTheoMaNV(maNV, thang, nam);
         }
-
+        //Lấy danh sách Phạt từ bảng chấm công
+        public static DataTable LayDanhSachPhatTuChamCong()
+        {
+            return ChamCongDAO.LayDanhSachPhatTuChamCong();
+        }
 
     }
 }

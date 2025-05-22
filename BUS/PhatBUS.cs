@@ -6,60 +6,65 @@ namespace QuanLyNhanSu
 {
     public class PhatBUS
     {
+        // Thêm mới phạt
+        public static bool ThemPhat(string maNV, string lyDo, decimal soTien, DateTime ngayPhat)
+        {
+            if (soTien <= 0)
+                throw new ArgumentException("Số tiền phạt phải lớn hơn 0.");
+
+            return PhatDAO.ThemPhat(maNV, lyDo, soTien, ngayPhat);
+        }
+
+        // Lấy danh sách phạt theo tháng và năm
+        public static List<PhatDTO> LayPhatTheoThangNam(int thang, int nam)
+        {
+            if (thang < 1 || thang > 12)
+            {
+                throw new ArgumentException("Tháng phải nằm trong khoảng từ 1 đến 12.");
+            }
+
+            if (nam < 1)
+            {
+                throw new ArgumentException("Năm phải lớn hơn 0.");
+            }
+
+            return PhatDAO.LayPhatTheoThangNam(thang, nam);
+        }
+
+        // Lấy mã phạt mới nhất
+        public static string LayMaPhatMoiNhat()
+        {
+            return PhatDAO.LayMaPhatMoiNhat();
+        }
+
+        // Sinh mã phạt mới tự động
+        public static string TaoMaPhatMoi()
+        {
+            return PhatDAO.TaoMaPhatMoi();
+        }
+
         public static List<PhatDTO> TinhDanhSachPhat(int thang, int nam)
         {
-            var danhSachPhat = new List<PhatDTO>();
-            var chamCongs = ChamCongDAO.LayDanhSachChamCong();
-
-            var chamTheoThangNam = chamCongs
-                .Where(c => c.Ngay.Month == thang && c.Ngay.Year == nam)
-                .GroupBy(c => c.MaNhanVien);
-
-            // Lấy mã phạt mới nhất từ DB để bắt đầu tăng
-            string maPhatCuoi = PhatDAO.LayMaPhatMoiNhat();
-            int maTangDan = 1;
-            if (!string.IsNullOrEmpty(maPhatCuoi) && maPhatCuoi.StartsWith("PHAT"))
+            // Call the PhatDAO to get the data
+            return PhatDAO.LayPhatTheoThangNam(thang, nam);
+        }
+        public static void ThemPhatTuChamCong()
+        {
+            try
             {
-                int so = int.Parse(maPhatCuoi.Substring(4));
-                maTangDan = so + 1;
+                PhatDAO.ThemPhatTuChamCong();
             }
-
-            foreach (var group in chamTheoThangNam)
+            catch (Exception ex)
             {
-                string maNV = group.Key;
-
-                // Xử lý đi trễ: mỗi lần là 1 dòng phạt
-                foreach (var cham in group.Where(c => c.GhiChu == "Tre"))
-                {
-                    danhSachPhat.Add(new PhatDTO
-                    {
-                        MaPhat = $"PHAT{maTangDan++:0000}",
-                        MaNhanVien = maNV,
-                        LyDo = "Đi trễ",
-                        SoTien = 10000,
-                        NgayPhat = cham.Ngay
-                    });
-                }
-
-                // Xử lý nghỉ vượt quá 3 buổi: mỗi buổi vượt là 1 dòng
-                var nghis = group.Where(c => c.GhiChu == "Nghi").ToList();
-                if (nghis.Count > 3)
-                {
-                    foreach (var cham in nghis.Skip(3))
-                    {
-                        danhSachPhat.Add(new PhatDTO
-                        {
-                            MaPhat = $"PHAT{maTangDan++:0000}",
-                            MaNhanVien = maNV,
-                            LyDo = "Nghỉ vượt giới hạn",
-                            SoTien = 20000,
-                            NgayPhat = cham.Ngay
-                        });
-                    }
-                }
+                throw new Exception("Không thể thêm phạt từ chấm công: " + ex.Message);
             }
+        }
+        public static decimal LayTienPhatTheoMa(string maPhat)
+        {
+            if (string.IsNullOrEmpty(maPhat))
+                return 0;
 
-            return danhSachPhat;
+            return PhatDAO.LayTienPhatTheoMa(maPhat);
         }
     }
 }

@@ -1,49 +1,50 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace QuanLyNhanSu
 {
-    public static class ThuongBUS
+    public class ThuongBUS
     {
-        public static List<ThuongDTO> TinhDanhSachThuong(int thang, int nam)
+        public List<ThuongDTO> TinhDanhSachThuong(int thang, int nam)
         {
-            var danhSach = new List<ThuongDTO>();
+            if (thang < 1 || thang > 12)
+                throw new ArgumentException("Tháng phải trong khoảng từ 1 đến 12.");
+            if (nam < 1900 || nam > DateTime.Now.Year)
+                throw new ArgumentException("Năm không hợp lệ.");
 
-            DataTable dt = ChamCongBUS.LayBangTongHopTheoNhanVien(thang, nam);
-
-            // Tạo mã thưởng tăng dần
-            string maCuoi = ThuongDAO.LayMaThuongMoiNhat();
-            int maTangDan = 1;
-            if (!string.IsNullOrEmpty(maCuoi) && maCuoi.StartsWith("THUONG"))
-            {
-                int so = int.Parse(maCuoi.Substring(6));
-                maTangDan = so + 1;
-            }
-
-            foreach (DataRow row in dt.Rows)
-            {
-                string maNV = row["MaNhanVien"].ToString();
-                int gioTangCa = Convert.ToInt32(row["GioTangCa"]);
-
-                if (gioTangCa > 0)
-                {
-                    danhSach.Add(new ThuongDTO
-                    {
-                        MaThuong = $"THUONG{maTangDan++:0000}",
-                        MaNhanVien = maNV,
-                        LyDo = $"Tăng ca: {gioTangCa} giờ",
-                        SoTien = gioTangCa * 5000,
-                        NgayThuong = new DateTime(nam, thang, 1) // hoặc để trùng ngày với ngày đầu tháng
-                    });
-                }
-            }
-
-            return danhSach;
+            return ThuongDAO.TinhDanhSachThuong(thang, nam);
         }
+
+        public bool ThemThuong(ThuongDTO thuong)
+        {
+            if (thuong == null)
+                throw new ArgumentNullException(nameof(thuong));
+
+            if (thuong.SoTien <= 0)
+                throw new ArgumentException("Số tiền thưởng phải lớn hơn 0.");
+
+            if (string.IsNullOrEmpty(thuong.MaNhanVien) || string.IsNullOrEmpty(thuong.LyDo))
+                throw new ArgumentException("Mã nhân viên và lý do không được để trống.");
+
+            return ThuongDAO.ThemThuong(thuong); // ✅ Trả về kết quả
+        }
+
+        public bool DeleteThuong(string maThuong)
+        {
+            return ThuongDAO.XoaThuong(maThuong);
+        }
+        public bool CapNhatThuong(ThuongDTO thuong)
+        {
+            return ThuongDAO.CapNhatThuong(thuong);
+        }
+        public static decimal LayTienThuongTheoMa(string maThuong)
+        {
+            // Nếu mã thưởng null hoặc rỗng thì trả về 0 luôn
+            if (string.IsNullOrEmpty(maThuong))
+                return 0;
+
+            return ThuongDAO.LayTienThuongTheoMa(maThuong);
+        }
+
     }
 }

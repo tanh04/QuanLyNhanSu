@@ -59,10 +59,10 @@ namespace QuanLyNhanSu
                     sqlConnection.Open();
                     string query = @"INSERT INTO NhanVien (MaNhanVien, HoTen, CCCD, NgaySinh, SoDienThoai, Email, DiaChi, 
                                                         NgayVaoLam, MaHopDong, MaPhongBan, 
-                                                        MaChucVu, MaTrinhDo, MaBaoHiem, GioiTinh, AnhNhanVien, MaTaiKhoan) 
+                                                        MaChucVu, MaTrinhDo, MaBaoHiem, GioiTinh) 
                                 VALUES (@MaNhanVien, @HoTen, @CCCD, @NgaySinh, @SoDienThoai, @Email, @DiaChi, 
                                         @NgayVaoLam, @MaHopDong, @MaPhongBan, 
-                                        @MaChucVu, @MaTrinhDo, @MaBaoHiem, @GioiTinh, @AnhNhanVien, @MaTaiKhoan)";
+                                        @MaChucVu, @MaTrinhDo, @MaBaoHiem, @GioiTinh)";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
@@ -80,9 +80,6 @@ namespace QuanLyNhanSu
                         cmd.Parameters.AddWithValue("@MaTrinhDo", nv.MaTrinhDo);
                         cmd.Parameters.AddWithValue("@MaBaoHiem", nv.MaBaoHiem);
                         cmd.Parameters.AddWithValue("@GioiTinh", nv.GioiTinh);
-                        cmd.Parameters.AddWithValue("@AnhNhanVien", nv.AnhNhanVien ?? (object)DBNull.Value);
-                        cmd.Parameters.AddWithValue("@MaTaiKhoan", nv.MaTaiKhoan);
-
 
                         int rowsAffected = cmd.ExecuteNonQuery();
                         return rowsAffected > 0;
@@ -189,8 +186,11 @@ namespace QuanLyNhanSu
                 }
                 catch (Exception ex)
                 {
-                    // Ném ngoại lệ ra ngoài để Form xử lý
-                    throw new Exception("Lỗi khi tìm kiếm nhân viên: " + ex.Message);
+                    Console.WriteLine("Error while adding employee: " + ex.Message);
+                    dt.Columns.Add("Success");
+                    DataRow row = dt.NewRow();
+                    row["Success"] = false;
+                    dt.Rows.Add(row);
                 }
             }
 
@@ -226,7 +226,7 @@ namespace QuanLyNhanSu
         ///KẾ TOÁN
         public static DataTable LayTatCaNhanVien()
         {
-            string query = "SELECT MaNhanVien FROM NhanVien";
+            string query = "SELECT MaNhanVien, HoTen FROM NhanVien";
             return DataProvider.Instance.ExecuteQuery(query);
         }
         public static string LayChucVuTheoMaNhanVien(string maNhanVien)
@@ -300,6 +300,20 @@ namespace QuanLyNhanSu
                 }
             }
             return null;
+        }
+
+        public static bool KiemTraTonTaiMaNhanVien(string maNV)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = "SELECT COUNT(*) FROM NhanVien WHERE MaNhanVien = @MaNV";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+
+                int count = (int)cmd.ExecuteScalar();
+                return count > 0;
+            }
         }
     }
 

@@ -1,70 +1,87 @@
 ﻿using QuanLyNhanSu;
 using System;
 using System.Collections.Generic;
-using System.Data;
 
-public class TinhLuongBUS
+namespace QuanLyNhanSu
 {
-
-    public static void ThemLuongCoBan(TinhLuongDTO dto)
+    public class TinhLuongBUS
     {
-        TinhLuongDAO.Them(dto);
-    }
-
-    public static bool KiemTraTonTai(string maNV, int thang, int nam)
-    {
-        return TinhLuongDAO.TonTai(maNV, thang, nam);
-    }
-    public static List<TinhLuongDTO> LayTatCaLuongCoBan()
-    {
-        return TinhLuongDAO.LayTatCaLuongCoBan();
-    }
-    public static List<TinhLuongDTO> GetAll()
-    {
-        return TinhLuongDAO.GetAll();
-    }
-
-    public static void Insert(TinhLuongDTO dto)
-    {
-        TinhLuongDAO.Insert(dto);
-    }
-
-    public static void Delete(int maTinhLuong)
-    {
-        TinhLuongDAO.Delete(maTinhLuong);
-    }
-    public static List<TinhLuongDTO> LayDanhSachChuaTinh(int thang, int nam)
-    {
-        return TinhLuongDAO.LayDanhSachCanCapNhat(thang, nam);
-    }
-
-    public static List<TinhLuongDTO> LayDanhSachDaTinh(int thang, int nam)
-    {
-        return TinhLuongDAO.GetByThangNam(thang, nam);
-    }
-
-    public static void TinhVaLuuLuong(List<TinhLuongDTO> danhSach)
-    {
-        foreach (var dto in danhSach)
+        private static bool LaNgayCuoiThang(int thang, int nam)
         {
-            dto.TongLuong = dto.LuongCoBan + dto.Thuong - dto.Phat;
-            dto.NgayTinhLuong = DateTime.Now;
-            TinhLuongDAO.Insert(dto);
+            return DateTime.Now.Day == DateTime.DaysInMonth(nam, thang);
+        }
+
+        public static List<TinhLuongDTO> LayTatCaTinhLuong()
+        {
+            return TinhLuongDAO.LayTatCaTinhLuong();
+        }
+
+        public static bool XoaTinhLuong(string maTinhLuong)
+        {
+            return TinhLuongDAO.XoaTinhLuong(maTinhLuong);
+        }
+
+        public static decimal TinhTongLuong(decimal luongCoBan, decimal phuCap, decimal tienPhat, decimal tienThuong, decimal tienBH)
+        {
+            return luongCoBan + phuCap + tienThuong - tienPhat - tienBH;
+        }
+
+        public static void TinhLuongChoThangNam(int thang, int nam)
+        {
+            // ✅ Chỉ cho phép tính lương vào NGÀY CUỐI THÁNG
+            //if (thang == DateTime.Now.Month && nam == DateTime.Now.Year)
+            //{
+            //    if (DateTime.Now.Day != DateTime.DaysInMonth(nam, thang))
+            //        return;
+            //}
+
+            // ✅ Chuyển tăng ca sang thưởng và tự động thêm phạt từ chấm công nếu cần
+            ThuongDAO.ChuyenTangCaSangThuong(thang, nam);
+            PhatDAO.ThemPhatTuChamCong();
+
+            var danhSachNV = NhanVienDAO.LayTatCa();
+            foreach (var nv in danhSachNV)
+            {
+                if (TinhLuongDAO.KiemTraDaTinhLuong(nv.MaNhanVien, thang, nam))
+                    continue;
+
+                var hopDong = HopDongDAO.LayHopDongTheoNhanVien(nv.MaNhanVien);
+                if (hopDong == null)
+                    continue;
+
+                decimal luongCoBan = hopDong.LuongCoBan;
+                decimal phuCap = hopDong.PhuCap;
+                string maHopDong = hopDong.MaHopDong;
+                string maChucVu = nv.MaChucVu;
+                //string maBaoHiem = BaoHiemDAO.LayMaBaoHiemTheoNhanVien(nv.MaNhanVien);
+
+                // ✅ Lấy TỔNG tiền thưởng và phạt trong tháng
+                decimal tongTienThuong = ThuongDAO.LayTongTienThuongTheoNhanVien(nv.MaNhanVien, thang, nam);
+                decimal tongTienPhat = PhatDAO.LayTongTienPhatTheoNhanVien(nv.MaNhanVien, thang, nam);
+
+                decimal tienBH = BaoHiemBus.TinhTienBaoHiemNhanVien(nv.MaNhanVien);
+
+
+                decimal tongLuong = TinhTongLuong(luongCoBan, phuCap, tongTienPhat, tongTienThuong, tienBH);
+
+                var tinhLuong = new TinhLuongDTO
+                {
+                    MaNhanVien = nv.MaNhanVien,
+                    MaChucVu = maChucVu,
+                    LuongCoBan = luongCoBan,
+                    TongLuong = tongLuong,
+                    PhuCap = phuCap,
+                    MaHopDong = maHopDong,
+                   // MaBaoHiem = maBaoHiem,
+                    MaThuong = null,
+                    MaPhat = null,
+                    Thang = thang,
+                    Nam = nam,
+                    NgayTinhLuong = DateTime.Now
+                };
+
+                TinhLuongDAO.ThemTinhLuong(tinhLuong);
+            }
         }
     }
-
-    public static void XoaLuong(int maTinhLuong)
-    {
-        TinhLuongDAO.Delete(maTinhLuong);
-    }
-
-    public static bool KiemTraDaTinh(string maNhanVien, int thang, int nam)
-    {
-        return TinhLuongDAO.TonTai(maNhanVien, thang, nam);
-    }
 }
-
-
-
-
-

@@ -11,9 +11,11 @@ namespace QuanLyNhanSu
         public string MaThuong { get; set; }
         public string MaNhanVien { get; set; }
         public string LyDo { get; set; }
-        public int SoTien { get; set; }
+        public decimal SoTien { get; set; }
         public DateTime NgayThuong { get; set; }
         public int SoGioTangCa { get; set; }
+        //public string GhiChu { get; set; }
+        public string MaChamCong { get; set; }
 
     }
 

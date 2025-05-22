@@ -22,7 +22,6 @@ namespace QuanLyNhanSu
             this.btn_Sua.Click += new System.EventHandler(this.btn_Sua_Click);
             this.btn_Xoa.Click += new System.EventHandler(this.btn_Xoa_Click);
             this.btn_TimKiem.Click += new System.EventHandler(this.btn_TimKiem_Click);
-            this.btn_Reset.Click += new System.EventHandler(this.btn_Reset_Click);
             this.dgvBH.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvBH_CellContentClick);
 
             // Tải dữ liệu cho ComboBox và DataGridView khi người dùng nhấn nút Load
@@ -80,6 +79,12 @@ namespace QuanLyNhanSu
         //Không cho phép sửa mã
         private void btn_Sua_Click(object sender, EventArgs e)
         {
+            if (dgvBH.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Vui lòng chọn dòng cần cập nhật trong bảng!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (string.IsNullOrEmpty(txtMaBaoHiem.Text))
             {
                 MessageBox.Show("Vui lòng chọn bảo hiểm cần cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -92,18 +97,23 @@ namespace QuanLyNhanSu
                 return;
             }
 
-            // Lấy mã gốc từ dòng đang chọn
-            string maCu = dgvBH.SelectedRows[0].Cells["MaBaoHiem"].Value.ToString();
+            DataGridViewRow selectedRow = dgvBH.SelectedRows[0];
+
+            if (selectedRow.Cells["MaBaoHiem"].Value == null)
+            {
+                MessageBox.Show("Không thể lấy mã bảo hiểm từ dòng đã chọn!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            string maCu = selectedRow.Cells["MaBaoHiem"].Value.ToString();
             string maMoi = txtMaBaoHiem.Text.Trim();
 
-            // Nếu người dùng đổi mã, kiểm tra xem mã mới có bị trùng không
             if (maCu != maMoi && baoHiemBUS.IsMaBaoHiemExists(maMoi))
             {
                 MessageBox.Show("Mã bảo hiểm mới đã tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            // Tạo đối tượng mới
             BaoHiemDTO bh = new BaoHiemDTO()
             {
                 MaBaoHiem = maMoi,
@@ -111,10 +121,10 @@ namespace QuanLyNhanSu
                 MucDongBaoHiem = Convert.ToDecimal(txtMucDongBaoHiem.Text),
                 NgayBatDau = dtNgayBatDau.Value,
                 NgayKetThuc = dtNgayKetThuc.Value,
-                //TrangThai = radioConHan.Checked ? "ConHan" : "HetHan",
+                // TrangThai được tính tự động trong DTO, không cần set
             };
 
-            bool success = baoHiemBUS.UpdateBaoHiem(bh, maCu); // Truyền cả mã cũ để cập nhật
+            bool success = baoHiemBUS.UpdateBaoHiem(bh, maCu);
 
             if (success)
             {
@@ -126,6 +136,7 @@ namespace QuanLyNhanSu
                 MessageBox.Show("Cập nhật bảo hiểm thất bại.");
             }
         }
+
 
         private void btn_Them_Click(object sender, EventArgs e)
         {
@@ -220,17 +231,6 @@ namespace QuanLyNhanSu
 
             }
         }
-
-        private void btn_Reset_Click(object sender, EventArgs e)
-        {
-            txtMaBaoHiem.Clear();
-            txtTenBaoHiem.Clear();
-            txtMucDongBaoHiem.Clear();
-           // radioConHan.Checked = true;
-            dtNgayBatDau.Value = DateTime.Now;
-            dtNgayKetThuc.Value = DateTime.Now;
-        }
-
         private void btn_TimKiem_Click(object sender, EventArgs e)
         {
             string keyword = materialTimKiem.Text.Trim();
@@ -295,6 +295,16 @@ namespace QuanLyNhanSu
         {
             currentPage = totalPages;
             LoadDataBaoHiem();
+        }
+
+        private void btn_Reset_Click_1(object sender, EventArgs e)
+        {
+            txtMaBaoHiem.Clear();
+            txtTenBaoHiem.Clear();
+            txtMucDongBaoHiem.Clear();
+            // radioConHan.Checked = true;
+            dtNgayBatDau.Value = DateTime.Now;
+            dtNgayKetThuc.Value = DateTime.Now;
         }
     }
 }

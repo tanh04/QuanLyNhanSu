@@ -6,35 +6,17 @@ using System.Threading.Tasks;
 
 namespace QuanLyNhanSu
 {
-    //public class PhanQuyenChucNangBUS
-    //{
-    //    private PhanQuyenChucNangDAO dao = new PhanQuyenChucNangDAO();
+    public class PhanQuyenChucNangBUS
+    {
+        private static PhanQuyenChucNangDAO dao = new PhanQuyenChucNangDAO();
 
-    //    private PhanQuyenChucNangDAO phanQuyenDAO = new PhanQuyenChucNangDAO();
-    //    private ChucNangDAO chucNangDAO = new ChucNangDAO();
-
-    //    public List<ChucNangDTO> LayDanhSachTatCaChucNang()
-    //    {
-    //        return chucNangDAO.LayTatCaChucNang();
-    //    }
-
-    //    public List<int> LayDanhSachQuyenTheoTaiKhoan(int maTaiKhoan)
-    //    {
-    //        return phanQuyenDAO.LayDanhSachQuyenTheoTaiKhoan(maTaiKhoan);
-    //    }
-
-    //    public bool CapNhatQuyenChoTaiKhoan(int maTaiKhoan, List<int> danhSachQuyenMoi)
-    //    {
-    //        bool xoa = phanQuyenDAO.XoaTatCaQuyenTheoTaiKhoan(maTaiKhoan);
-    //        if (!xoa) return false;
-
-    //        foreach (int maChucNang in danhSachQuyenMoi)
-    //        {
-    //            if (!phanQuyenDAO.ThemQuyenChoTaiKhoan(maTaiKhoan, maChucNang))
-    //                return false;
-    //        }
-
-    //        return true;
-    //    }
-    //}
+        //public static List<string> LayDanhSachMaChucNangTheoTaiKhoan(string maTaiKhoan)
+        //{
+        //    return dao.LayDanhSachQuyenTheoTaiKhoan(maTaiKhoan);
+        //}
+        public static List<string> LayDanhSachMaChucNangTheoVaiTro(string maVaiTro)
+        {
+            return dao.LayDanhSachQuyenTheoVaiTro(maVaiTro);
+        }
+    }
 }

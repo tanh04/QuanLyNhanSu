@@ -51,6 +51,7 @@
     <Compile Include="PhanQuyenChucNangDTO.cs" />
     <Compile Include="PhatDTO.cs" />
     <Compile Include="PhongBanDTO.cs" />
+    <Compile Include="QuyenHelper.cs" />
     <Compile Include="RoleDTO.cs" />
     <Compile Include="TaiKhoanDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

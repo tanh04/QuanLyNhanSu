@@ -8,6 +8,10 @@ namespace QuanLyNhanSu
 {
     public partial class FormChamCong : Form
     {
+        private int currentPage = 1;
+        private int pageSize = 20;
+        private int totalRecords = 0;
+        private int totalPages = 0;
         public FormChamCong()
         {
             InitializeComponent();
@@ -15,15 +19,18 @@ namespace QuanLyNhanSu
 
             // Gán sự kiện khi click vào bảng chấm công
             dgvTheo.CellClick += dgvTheo_CellClick;
+            if (dgvTheo.Columns.Contains("Mã Bảng Chấm Công"))
+                dgvTheo.Columns["Mã Bảng Chấm Công"].Visible = false;
+
         }
 
         private void FormChamCong_Load(object sender, EventArgs e)
         {
+
             LoadComboBoxThangNam();
             LoadBangTongHop();
             cboThang.SelectedIndexChanged += cboThang_SelectedIndexChanged;
             cboNam.SelectedIndexChanged += cboNam_SelectedIndexChanged;
-
 
             pnlChitiet.Visible = false; // Ẩn panel chi tiết ban đầu
 
@@ -31,9 +38,9 @@ namespace QuanLyNhanSu
             lvChiTietChamCong.View = View.Details;
             lvChiTietChamCong.Columns.Add("Ngày", 150);
             lvChiTietChamCong.Columns.Add("Ghi chú", 200);
+            if (dgvTheo.Columns.Contains("dataGridViewTextBoxColumn11"))
+                dgvTheo.Columns["dataGridViewTextBoxColumn11"].Visible = false;
         }
-
-        
         private void LoadBangTongHop()
         {
             if (cboThang.SelectedItem == null || cboNam.SelectedItem == null) return;
@@ -41,12 +48,21 @@ namespace QuanLyNhanSu
             int thang = (int)cboThang.SelectedItem;
             int nam = (int)cboNam.SelectedItem;
 
-            dgvTheo.Rows.Clear();
             DataTable dt = ChamCongBUS.LayBangTongHopTheoNhanVien(thang, nam);
 
-            int stt = 1;
-            foreach (DataRow row in dt.Rows)
+            totalRecords = dt.Rows.Count;
+            totalPages = (int)Math.Ceiling((double)totalRecords / pageSize);
+
+            dgvTheo.Rows.Clear();
+
+            int startIndex = (currentPage - 1) * pageSize;
+            int endIndex = Math.Min(startIndex + pageSize, totalRecords);
+
+            int stt = startIndex + 1;
+
+            for (int i = startIndex; i < endIndex; i++)
             {
+                DataRow row = dt.Rows[i];
                 dgvTheo.Rows.Add(
                     stt++,
                     "",
@@ -58,9 +74,18 @@ namespace QuanLyNhanSu
                     row["GioTangCa"]
                 );
             }
+
+            //string[] cotCanAn = { "Mã Bảng Chấm Công", "Tổng giờ làm" };
+            //foreach (string tenCot in cotCanAn)
+            //{
+            //    if (dgvTheo.Columns.Contains(tenCot))
+            //        dgvTheo.Columns[tenCot].Visible = false;
+            //}
+
+            // Cập nhật label hiển thị trang (nếu bạn có)
+            lblTrang.Text = $"Trang {currentPage} / {totalPages}";
         }
 
-        
         private void dgvTheo_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
@@ -77,8 +102,10 @@ namespace QuanLyNhanSu
 
                 int thang = int.Parse(thangNam.Split('/')[0]);
                 int nam = int.Parse(thangNam.Split('/')[1]);
-
                 List<ChamCongDTO> chiTiet = ChamCongBUS.LayChiTietTheoMaNV(maNV, thang, nam);
+
+                // Sắp xếp giảm dần theo ngày
+                chiTiet = chiTiet.OrderByDescending(c => c.Ngay).ToList();
 
                 lvChiTietChamCong.Items.Clear();
                 foreach (var item in chiTiet)
@@ -87,10 +114,9 @@ namespace QuanLyNhanSu
                     lvi.SubItems.Add(item.GhiChu);
                     lvChiTietChamCong.Items.Add(lvi);
                 }
+
             }
         }
-
-        
         private void txtTimKiem_TextChanged(object sender, EventArgs e)
         {
             string tuKhoa = txtTimKiem.Text.ToLower();
@@ -99,11 +125,8 @@ namespace QuanLyNhanSu
                 c.TrangThai.ToLower().Contains(tuKhoa) ||
                 c.Ngay.ToString("MM/yyyy").Contains(tuKhoa)
             ).ToList();
-
-            
         }
 
-        
         private void btnOpenFormChiTiet_Click(object sender, EventArgs e)
         {
             FormChamCongChiTiet formChiTiet = new FormChamCongChiTiet();
@@ -139,6 +162,34 @@ namespace QuanLyNhanSu
             LoadBangTongHop();
         }
 
+        private void btnFirst_Click(object sender, EventArgs e)
+        {
+            currentPage = 1;
+            LoadBangTongHop();
+        }
 
+        private void btnPrev_Click(object sender, EventArgs e)
+        {
+            if (currentPage > 1)
+            {
+                currentPage--;
+                LoadBangTongHop();
+            }
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            if (currentPage < totalPages)
+            {
+                currentPage++;
+                LoadBangTongHop();
+            }
+        }
+
+        private void btnLast_Click(object sender, EventArgs e)
+        {
+            currentPage = totalPages;
+            LoadBangTongHop();
+        }
     }
 }

@@ -29,6 +29,7 @@ namespace QuanLyNhanSu
             InitializeComponent();
             this.ControlBox = true;
             this.FormBorderStyle = FormBorderStyle.Sizable;
+            this.btn_Them.Click += new System.EventHandler(this.btn_Them_Click);
             this.btn_Sua.Click += new System.EventHandler(this.btn_Sua_Click);
             this.btn_Xoa.Click += new System.EventHandler(this.btn_Xoa_Click);
             this.btn_TimKiem.Click += new System.EventHandler(this.btn_TimKiem_Click);
@@ -170,10 +171,31 @@ namespace QuanLyNhanSu
 
             if (picAnhNhanVien.Image != null && !string.IsNullOrEmpty(txtMaNhanVien.Text))
             {
-                string filePath = Path.Combine(Application.StartupPath, "Images", txtMaNhanVien.Text + ".jpg");
-                picAnhNhanVien.Image.Save(filePath);
-                nv.AnhNhanVien = ChuyenAnhThanhMangByte(filePath);
+                try
+                {
+                    string filePath = Path.Combine(Application.StartupPath, "Images", txtMaNhanVien.Text + ".jpg");
+
+                    // Kiểm tra và tạo thư mục nếu chưa tồn tại
+                    string directoryPath = Path.Combine(Application.StartupPath, "Images");
+                    if (!Directory.Exists(directoryPath))
+                    {
+                        Directory.CreateDirectory(directoryPath);
+                    }
+
+                    // Lưu ảnh vào tệp
+                    picAnhNhanVien.Image.Save(filePath);
+                    nv.AnhNhanVien = ChuyenAnhThanhMangByte(filePath);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error saving image: " + ex.Message);
+                }
             }
+            else
+            {
+                MessageBox.Show("Image is null or MaNhanVien is empty.");
+            }
+
 
             bool success = nhanVienBUS.AddNhanVien(nv);
 
@@ -220,10 +242,29 @@ namespace QuanLyNhanSu
 
             if (picAnhNhanVien.Image != null && !string.IsNullOrEmpty(txtMaNhanVien.Text))
             {
-                string filePath = Path.Combine(Application.StartupPath, "Images", txtMaNhanVien.Text + ".jpg");
-                picAnhNhanVien.Image.Save(filePath);
-                nv.AnhNhanVien = ChuyenAnhThanhMangByte(filePath);
+                try
+                {
+                    string filePath = Path.Combine(Application.StartupPath, "Images", txtMaNhanVien.Text + ".jpg");
+
+                    // Đảm bảo thư mục Images tồn tại
+                    if (!Directory.Exists(Path.Combine(Application.StartupPath, "Images")))
+                    {
+                        Directory.CreateDirectory(Path.Combine(Application.StartupPath, "Images"));
+                    }
+
+                    picAnhNhanVien.Image.Save(filePath);
+                    nv.AnhNhanVien = ChuyenAnhThanhMangByte(filePath);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error saving image: " + ex.Message);
+                }
             }
+            else
+            {
+                Console.WriteLine("Image or MaNhanVien is null.");
+            }
+
 
             bool success = nhanVienBUS.UpdateNhanVien(nv);
 
@@ -350,12 +391,14 @@ namespace QuanLyNhanSu
         private void btn_Reset_Click(object sender, EventArgs e)
         {
             // Làm trống các TextBox
+            //picAnhNhanVien();
             txtMaNhanVien.Clear();
             txtHoTen.Clear();
             txtCCCD.Clear();
             txtSoDienThoai.Clear();
             txtEmail.Clear();
             txtDiaChi.Clear();
+            txtMaTaiKhoan.Clear();
 
             // Đặt lại các ComboBox về giá trị mặc định (trống hoặc giá trị đầu tiên)
             cbPhongBan.SelectedIndex = -1;

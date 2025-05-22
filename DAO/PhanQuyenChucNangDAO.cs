@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
     public class PhanQuyenChucNangDAO
     {
         private string connStr = @"Data Source=localhost;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        //Phân quyền chức năng
         public List<string> LayDanhSachQuyenTheoTaiKhoan(string maTaiKhoan)
         {
             List<string> ds = new List<string>();
@@ -15,6 +15,21 @@ namespace QuanLyNhanSu
             using (SqlCommand cmd = new SqlCommand("SELECT MaChucNang FROM PhanQuyenChucNang WHERE MaTaiKhoan = @ma", conn))
             {
                 cmd.Parameters.AddWithValue("@ma", maTaiKhoan);
+                conn.Open();
+                var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                    ds.Add(reader.GetString(0));
+            }
+            return ds;
+        }
+        //Vô hiệu hóa quyền
+        public List<string> LayDanhSachQuyenTheoVaiTro(string maVaiTro)
+        {
+            List<string> ds = new List<string>();
+            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlCommand cmd = new SqlCommand("SELECT MaChucNang FROM PhanQuyenChucNang WHERE MaVaiTro = @ma", conn))
+            {
+                cmd.Parameters.AddWithValue("@ma", maVaiTro);
                 conn.Open();
                 var reader = cmd.ExecuteReader();
                 while (reader.Read())

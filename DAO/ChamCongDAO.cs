@@ -8,13 +8,30 @@ namespace QuanLyNhanSu
     public class ChamCongDAO
     {
         private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
+
+        public static bool DaChamCong(string maNhanVien, DateTime ngay)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "SELECT COUNT(*) FROM ChamCong WHERE MaNhanVien = @maNhanVien AND Ngay = @ngay";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@maNhanVien", maNhanVien);
+                cmd.Parameters.AddWithValue("@ngay", ngay);
+                conn.Open();
+
+                int count = (int)cmd.ExecuteScalar();
+                return count > 0;
+            }
+        }
+
         public static List<ChamCongDTO> LayDanhSachChamCong()
         {
             List<ChamCongDTO> danhSach = new List<ChamCongDTO>();
 
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                string query = "SELECT * FROM ChamCong";
+                string query = @"DELETE FROM ChamCong WHERE MaNhanVien = @maNhanVien AND Ngay = @ngay";
+
                 SqlCommand cmd = new SqlCommand(query, conn);
                 conn.Open();
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -53,20 +70,20 @@ namespace QuanLyNhanSu
                 return cmd.ExecuteNonQuery() > 0;
             }
         }
-
         public static DataTable LayDanhSachNhanVienNeuChuaCham(string maNhanVien)
         {
             string query = @"
-                SELECT MaNhanVien 
-                FROM NhanVien 
-                WHERE MaNhanVien NOT IN (
-                    SELECT MaNhanVien FROM ChamCong WHERE MaNhanVien = @maNhanVien
-                )";
-            SqlParameter[] parameters = {
-                new SqlParameter("@maNhanVien", maNhanVien)
-            };
-            return DataProvider.Instance.ExecuteQuery(query);
+            SELECT MaNhanVien 
+            FROM NhanVien 
+            WHERE MaNhanVien NOT IN (
+                SELECT MaNhanVien FROM ChamCong WHERE MaNhanVien = @maNhanVien
+            )";
+                SqlParameter[] parameters = {
+            new SqlParameter("@maNhanVien", maNhanVien)
+        };
+            return DataProvider.Instance.ExecuteQuery(query, parameters); // ✅ Đã truyền tham số
         }
+
         public static HashSet<int> LayNgayDaChamCong(string maNhanVien, int thang, int nam)
         {
             HashSet<int> danhSachNgay = new HashSet<int>();
@@ -116,17 +133,17 @@ namespace QuanLyNhanSu
                 string sql = @"INSERT INTO ChamCong
 (MaChamCong, MaNhanVien, Ngay, GhiChu, GioVao, GioRa, TongGioLam, GioTangCa, TrangThai)
 VALUES 
-(@MaChamCong, @MaNhanVien, @Ngay, @TrangThai, @GioVao, @GioRa, @TongGioLam, @GioTangCa, @GhiChu)";
+(@MaChamCong, @MaNhanVien, @Ngay, @GhiChu, @GioVao, @GioRa, @TongGioLam, @GioTangCa, @TrangThai)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@MaChamCong", cc.MaChamCong);
                 cmd.Parameters.AddWithValue("@MaNhanVien", cc.MaNhanVien);
                 cmd.Parameters.AddWithValue("@Ngay", cc.Ngay);
-                cmd.Parameters.AddWithValue("@TrangThai", cc.TrangThai);
+                cmd.Parameters.AddWithValue("@GhiChu", cc.GhiChu ?? "");
                 cmd.Parameters.AddWithValue("@GioVao", cc.GioVao);
                 cmd.Parameters.AddWithValue("@GioRa", cc.GioRa);
                 cmd.Parameters.AddWithValue("@TongGioLam", cc.TongGioLam);
                 cmd.Parameters.AddWithValue("@GioTangCa", cc.GioTangCa);
-                cmd.Parameters.AddWithValue("@GhiChu", cc.GhiChu ?? "");
+                cmd.Parameters.AddWithValue("@TrangThai", cc.TrangThai);
 
 
                 conn.Open();
@@ -165,7 +182,6 @@ VALUES
         public static DataTable LayBangTongHopTheoNhanVien(int thang, int nam)
         {
             DataTable dt = new DataTable();
-            string connectionString = @"Data Source=DESKTOP-TJAADSE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
 
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
@@ -173,8 +189,8 @@ VALUES
             SELECT 
                 MaNhanVien,
                 SUM(TongGioLam) AS TongGioLam,
-                SUM(CASE WHEN GhiChu = 'Nghi' THEN 1 ELSE 0 END) AS SoBuoiNghi,
-                SUM(CASE WHEN GhiChu = 'Tre' THEN 1 ELSE 0 END) AS SoBuoiTre,
+                SUM(CASE WHEN GhiChu = N'Nghỉ' THEN 1 ELSE 0 END) AS SoBuoiNghi,
+                SUM(CASE WHEN GhiChu = N'Trễ' THEN 1 ELSE 0 END) AS SoBuoiTre,
                 SUM(GioTangCa) AS GioTangCa
             FROM ChamCong
             WHERE MONTH(Ngay) = @Thang AND YEAR(Ngay) = @Nam
@@ -237,7 +253,35 @@ VALUES
             return ds;
         }
 
+        //Lấy dữ liệu Phạt từ bảng chấm công
+        public static DataTable LayDanhSachPhatTuChamCong()
+        {
+            DataTable dt = new DataTable();
 
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = @"
+            SELECT 
+                NEWID() AS MaPhat,               -- Mã phạt ngẫu nhiên (GUID)
+                MaNhanVien,
+                GhiChu AS LyDoPhat,
+                CASE 
+                    WHEN GhiChu = N'Nghỉ' THEN 300000
+                    WHEN GhiChu = N'Trễ' THEN 100000
+                    ELSE 0
+                END AS SoTienPhat,
+                Ngay AS NgayPhat
+            FROM ChamCong
+            WHERE GhiChu = N'Nghỉ' OR GhiChu = N'Trễ'
+            ORDER BY Ngay DESC
+        ";
 
+                SqlCommand cmd = new SqlCommand(query, conn);
+                SqlDataAdapter adapter = new SqlDataAdapter(cmd);
+                adapter.Fill(dt);
+            }
+
+            return dt;
+        }
     }
 }

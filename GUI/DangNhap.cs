@@ -64,7 +64,7 @@ namespace QuanLyNhanSu
                             new QuanLy(taiKhoan).Show();
                             break;
                         case "KT":
-                            new KeToan().Show();
+                            new KeToan(taiKhoan).Show();
                             break;
                         case "NV":
                             new NhanVien(taiKhoan.MaNhanVien).Show();

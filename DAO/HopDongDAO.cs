@@ -40,6 +40,7 @@ namespace QuanLyNhanSu
             }
             return result;
         }
+
         public bool CheckMaHopDongExists(string ma)
         {
             try
@@ -63,7 +64,6 @@ namespace QuanLyNhanSu
             }
         }
 
-
         public bool AddHopDong(HopDongDTO hd)
         {
             try
@@ -72,7 +72,7 @@ namespace QuanLyNhanSu
                 {
                     sqlConnection.Open();
                     string query = @"INSERT INTO HopDong (MaHopDong, TenHopDong, LuongCoBan, PhuCap) 
-                                VALUES (@MaHopDong, @TenHopDong, @LuongCoBan, @PhuCap)";
+                                     VALUES (@MaHopDong, @TenHopDong, @LuongCoBan, @PhuCap)";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
@@ -100,12 +100,12 @@ namespace QuanLyNhanSu
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
-                    string query = @"UPDATE HopDong  SET 
-                                MaBaoHiem = @MaMoi,
-                                TenHopDong = @TenHopDong, 
-                                LuongCoBan = @LuongCoBan, 
-                                PhuCap = @PhuCap
-                                WHERE MaHopDong = @MaHopDong";
+                    string query = @"UPDATE HopDong  
+                                     SET MaHopDong = @MaMoi,
+                                         TenHopDong = @TenHopDong, 
+                                         LuongCoBan = @LuongCoBan, 
+                                         PhuCap = @PhuCap
+                                     WHERE MaHopDong = @MaCu";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
@@ -159,9 +159,9 @@ namespace QuanLyNhanSu
                 {
                     conn.Open();
                     string query = @"
-                SELECT * FROM HopDong 
-                WHERE MaHopDong LIKE @keyword 
-                OR TenHopDong LIKE @keyword";
+                        SELECT * FROM HopDong 
+                        WHERE MaHopDong LIKE @keyword 
+                        OR TenHopDong LIKE @keyword";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
@@ -177,5 +177,39 @@ namespace QuanLyNhanSu
             }
             return dt;
         }
+
+        // Tính lương: lấy hợp đồng mới nhất theo nhân viên
+        public static HopDongDTO LayHopDongTheoNhanVien(string maNhanVien)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = @"
+        SELECT TOP 1 * FROM HopDong
+        WHERE MaNhanVien = @MaNhanVien
+        ORDER BY NgayBatDau DESC";
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
+
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    return new HopDongDTO
+                    {
+                        MaHopDong = reader["MaHopDong"].ToString(),
+                        MaNhanVien = reader["MaNhanVien"].ToString(),
+                        LuongCoBan = Convert.ToDecimal(reader["LuongCoBan"]),
+                        PhuCap = reader["PhuCap"] != DBNull.Value ? Convert.ToDecimal(reader["PhuCap"]) : 0,
+                        NgayBatDau = Convert.ToDateTime(reader["NgayBatDau"]),
+                        NgayKetThuc = Convert.ToDateTime(reader["NgayKetThuc"])
+                    };
+                }
+            }
+
+            return null;
+        }
+
     }
 }

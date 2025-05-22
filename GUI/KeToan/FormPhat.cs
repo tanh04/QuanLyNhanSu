@@ -7,31 +7,68 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using QuanLyNhanSu;
-
-
 
 
 namespace QuanLyNhanSu
 {
     public partial class FormPhat : Form
     {
+        private int currentPage = 1;
+        private int pageSize = 20;
+        private int totalRecords = 0;
+        private int totalPages = 0;
         public FormPhat()
         {
             InitializeComponent();
             this.Load += FormPhat_Load;
-
         }
-
+        // Tạo mã phạt kiểu MP001, MP002,...
+        private string GenerateMaPhat(int index)
+        {
+            return $"MP{index.ToString("D3")}";
+        }
         private void FormPhat_Load(object sender, EventArgs e)
         {
-            dgvPhat.Columns.Add("MaPhat", "Mã Phạt");
-            dgvPhat.Columns.Add("MaNhanVien", "Mã Nhân Viên");
-            dgvPhat.Columns.Add("LyDo", "Lý Do");
-            dgvPhat.Columns.Add("SoTien", "Số Tiền");
-            dgvPhat.Columns.Add("NgayPhat", "Ngày Phạt");
-
             LoadComboBoxThangNam();
+
+            // Đảm bảo đã chọn tháng/năm mặc định
+            cboThang.SelectedItem = DateTime.Now.Month;
+            cboNam.SelectedItem = DateTime.Now.Year;
+            cboThang.SelectedIndexChanged += (s, evt) => LoadDanhSachPhat();
+            cboNam.SelectedIndexChanged += (s, evt) => LoadDanhSachPhat();
+            LoadDanhSachPhat(); // Gọi sau khi có SelectedItem
+        }
+        private void LoadDanhSachPhat()
+        {
+            // BƯỚC 1: Tự động lưu dữ liệu phạt từ bảng ChamCong vào bảng Phat
+            PhatDAO.ThemPhatTuChamCong();
+
+            // BƯỚC 2: Lấy giá trị tháng/năm từ ComboBox
+            int thang = Convert.ToInt32(cboThang.SelectedItem);
+            int nam = Convert.ToInt32(cboNam.SelectedItem);
+
+            // BƯỚC 3: Lấy dữ liệu phạt theo tháng năm đã chọn
+            var danhSachPhat = PhatDAO.LayPhatTheoThangNam(thang, nam);
+
+            // Cập nhật tổng số bản ghi và tính tổng trang
+            totalRecords = danhSachPhat.Count;
+            totalPages = (int)Math.Ceiling((double)totalRecords / pageSize);
+
+            // Lấy danh sách phân trang theo trang hiện tại
+            var danhSachPhatPhanTrang = danhSachPhat
+                .Skip((currentPage - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // Hiển thị lên DataGridView
+            dgvPhat.Rows.Clear();
+            foreach (var p in danhSachPhatPhanTrang)
+            {
+                dgvPhat.Rows.Add(p.MaPhat, p.MaNhanVien, p.LyDoPhat, p.SoTienPhat, p.NgayPhat.ToString("dd/MM/yyyy"));
+            }
+
+            // Cập nhật label trang
+            lblTrang.Text = $"Trang {currentPage} / {totalPages}";
         }
 
         private void LoadComboBoxThangNam()
@@ -48,69 +85,9 @@ namespace QuanLyNhanSu
             cboThang.SelectedItem = DateTime.Now.Month;
             cboNam.SelectedItem = DateTime.Now.Year;
         }
-        private void btnCapNhat_Click(object sender, EventArgs e)
-        {
-            int thang = Convert.ToInt32(cboThang.SelectedItem);
-            int nam = Convert.ToInt32(cboNam.SelectedItem);
-
-            var danhSachPhat = PhatBUS.TinhDanhSachPhat(thang, nam);
-
-            dgvPhat.Rows.Clear();
-            foreach (var p in danhSachPhat)
-            {
-                dgvPhat.Rows.Add(p.MaPhat, p.MaNhanVien, p.LyDo, p.SoTien, p.NgayPhat.ToShortDateString());
-            }
-        }
-        private void btnLuu_Click(object sender, EventArgs e)
-        {
-            int thang = Convert.ToInt32(cboThang.SelectedItem);
-            int nam = Convert.ToInt32(cboNam.SelectedItem);
-
-            // Lấy danh sách đã có trong CSDL để kiểm tra trùng
-            var danhSachDaCo = PhatDAO.LayPhatTheoThangNam(thang, nam);
-
-            foreach (DataGridViewRow row in dgvPhat.Rows)
-            {
-                if (row.IsNewRow) continue;
-
-                PhatDTO phat = new PhatDTO
-                {
-                    MaPhat = row.Cells["MaPhat"].Value.ToString(),
-                    MaNhanVien = row.Cells["MaNhanVien"].Value.ToString(),
-                    LyDo = row.Cells["LyDo"].Value.ToString(),
-                    SoTien = Convert.ToInt32(row.Cells["SoTien"].Value),
-                    NgayPhat = Convert.ToDateTime(row.Cells["NgayPhat"].Value)
-                };
-
-                // Tránh thêm trùng: kiểm tra đã tồn tại trong DB chưa
-                bool daTonTai = danhSachDaCo.Any(p =>
-                    p.MaNhanVien == phat.MaNhanVien &&
-                    p.LyDo == phat.LyDo &&
-                    p.NgayPhat.Date == phat.NgayPhat.Date);
-
-                if (!daTonTai)
-                    PhatDAO.ThemPhat(phat);
-            }
-
-            MessageBox.Show("Đã lưu vào cơ sở dữ liệu (bỏ qua bản ghi trùng).");
-        }
-        private void btnDanhSach_Click(object sender, EventArgs e)
-        {
-            int thang = Convert.ToInt32(cboThang.SelectedItem);
-            int nam = Convert.ToInt32(cboNam.SelectedItem);
-
-            var danhSach = PhatDAO.LayPhatTheoThangNam(thang, nam);
-
-            dgvPhat.Rows.Clear();
-            foreach (var p in danhSach)
-            {
-                dgvPhat.Rows.Add(p.MaPhat, p.MaNhanVien, p.LyDo, p.SoTien, p.NgayPhat.ToShortDateString());
-            }
-        }
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
             string tuKhoa = txtTimKiem.Text.Trim().ToLower();
-
             int thang = Convert.ToInt32(cboThang.SelectedItem);
             int nam = Convert.ToInt32(cboNam.SelectedItem);
 
@@ -118,19 +95,66 @@ namespace QuanLyNhanSu
 
             var ketQua = danhSach.Where(p =>
                 p.MaNhanVien.ToLower().Contains(tuKhoa) ||
-                p.MaPhat.ToLower().Contains(tuKhoa)
-            ).ToList();
+                p.MaPhat.ToLower().Contains(tuKhoa)).ToList();
 
             dgvPhat.Rows.Clear();
             foreach (var p in ketQua)
             {
-                dgvPhat.Rows.Add(p.MaPhat, p.MaNhanVien, p.LyDo, p.SoTien, p.NgayPhat.ToShortDateString());
+                dgvPhat.Rows.Add(p.MaPhat, p.MaNhanVien, p.LyDoPhat, p.SoTienPhat, p.NgayPhat.ToShortDateString());
             }
 
             if (ketQua.Count == 0)
                 MessageBox.Show("Không tìm thấy kết quả phù hợp.");
         }
+        private void btnFirst_Click(object sender, EventArgs e)
+        {
+            currentPage = 1;
+            LoadDanhSachPhat();
+        }
 
+        private void btnPrev_Click(object sender, EventArgs e)
+        {
+            if (currentPage > 1)
+            {
+                currentPage--;
+                LoadDanhSachPhat();
+            }
+        }
 
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            if (currentPage < totalPages)
+            {
+                currentPage++;
+                LoadDanhSachPhat();
+            }
+        }
+
+        private void btnLast_Click(object sender, EventArgs e)
+        {
+            currentPage = totalPages;
+            LoadDanhSachPhat();
+        }
+        private void btn_Reset_Click(object sender, EventArgs e)
+        {
+            // Đặt lại combobox về tháng/năm hiện tại
+            cboThang.SelectedItem = DateTime.Now.Month;
+            cboNam.SelectedItem = DateTime.Now.Year;
+
+            // Xóa ô tìm kiếm
+            txtTimKiem.Clear();
+
+            // Tải lại dữ liệu danh sách phạt theo tháng/năm đã chọn
+            int thang = DateTime.Now.Month;
+            int nam = DateTime.Now.Year;
+
+            var danhSach = PhatDAO.LayPhatTheoThangNam(thang, nam);
+
+            dgvPhat.Rows.Clear();
+            foreach (var p in danhSach)
+            {
+                dgvPhat.Rows.Add(p.MaPhat, p.MaNhanVien, p.LyDoPhat, p.SoTienPhat, p.NgayPhat.ToString("dd/MM/yyyy"));
+            }
+        }
     }
 }

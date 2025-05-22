@@ -7,7 +7,9 @@ namespace QuanLyNhanSu
 {
     public class BaoHiemBus
     {
-        private BaoHiemDAO dao = new BaoHiemDAO();
+        private static BaoHiemDAO dao = new BaoHiemDAO();
+
+
         private static string connectionString = "Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
 
         public DataTable GetAllBaoHiem()
@@ -51,5 +53,11 @@ namespace QuanLyNhanSu
         {
             return dao.SearchBaoHiem(keyword);
         }
+        //Tính lương
+        public static decimal TinhTienBaoHiemNhanVien(string maNhanVien)
+        {
+            return BaoHiemDAO.TinhTienBaoHiemNhanVien(maNhanVien); // GỌI ĐÚNG CÁCH
+        }
+
     }
 }

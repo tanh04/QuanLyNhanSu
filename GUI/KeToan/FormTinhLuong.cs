@@ -8,25 +8,45 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-
 namespace QuanLyNhanSu
 {
     public partial class FormTinhLuong : Form
     {
+        private List<TinhLuongDTO> danhSachLuong = new List<TinhLuongDTO>();
+
         public FormTinhLuong()
         {
-
             InitializeComponent();
-            this.Load += new System.EventHandler(this.FormTinhLuong_Load);
 
+            this.Load += FormTinhLuong_Load;
+            btn_DanhSach.Click += Btn_DanhSach_Click;
+            btn_TimKiem.Click += Btn_TimKiem_Click;
+            btn_CapNhat.Click += Btn_CapNhat_Click;
+            btn_Xoa.Click += Btn_Xoa_Click;
+            btn_Luu.Click += Btn_Luu_Click;
+
+            cbThang.SelectedIndexChanged += CbThang_SelectedIndexChanged;
+            cbNam.SelectedIndexChanged += CbNam_SelectedIndexChanged;
+
+            LoadComboBoxThangNam();
         }
-        private List<TinhLuongDTO> danhSachHienTai = new List<TinhLuongDTO>();
+        private void CbThang_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadDanhSachLuong();
+        }
 
+        private void CbNam_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadDanhSachLuong();
+        }
         private void FormTinhLuong_Load(object sender, EventArgs e)
         {
-            dgvLuong.AutoGenerateColumns = false;
-            LoadComboBoxThangNam();
-
+            int thang = cbThang.SelectedItem != null ? (int)cbThang.SelectedItem : DateTime.Now.Month;
+            int nam = cbNam.SelectedItem != null ? (int)cbNam.SelectedItem : DateTime.Now.Year;
+          
+            TinhLuongBUS.TinhLuongChoThangNam(thang, nam);
+            
+            LoadDanhSachLuong();
         }
 
         private void LoadComboBoxThangNam()
@@ -37,138 +57,131 @@ namespace QuanLyNhanSu
 
             int year = DateTime.Now.Year;
             cbNam.Items.Clear();
-            for (int i = year - 3; i <= year + 1; i++)
+            for (int i = year - 5; i <= year + 1; i++)
                 cbNam.Items.Add(i);
 
             cbThang.SelectedItem = DateTime.Now.Month;
             cbNam.SelectedItem = DateTime.Now.Year;
         }
-        private void cbThang_SelectedIndexChanged(object sender, EventArgs e)
+
+        private void LoadDanhSachLuong()
         {
-            LoadLuongTheoThangNam();
-        }
+            dgvLuong.Rows.Clear();
 
-        private void cbNam_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            LoadLuongTheoThangNam();
-        }
+            danhSachLuong = TinhLuongBUS.LayTatCaTinhLuong();
 
-        private void LoadLuongTheoThangNam()
-        {
-            if (cbThang.SelectedItem == null || cbNam.SelectedItem == null)
-                return;
+            int thang = cbThang.SelectedItem != null ? (int)cbThang.SelectedItem : 0;
+            int nam = cbNam.SelectedItem != null ? (int)cbNam.SelectedItem : 0;
 
-            int thang = (int)cbThang.SelectedItem;
-            int nam = (int)cbNam.SelectedItem;
+            var dsLoc = danhSachLuong;
 
-            var danhSach = TinhLuongDAO.GetAll()
-                .Where(x => x.Thang == thang && x.Nam == nam)
-                .ToList();
+            // Lọc theo tháng, năm nếu chọn
+            if (thang > 0)
+                dsLoc = dsLoc.Where(x => x.Thang == thang).ToList();
+            if (nam > 0)
+                dsLoc = dsLoc.Where(x => x.Nam == nam).ToList();
 
-            dgvLuong.DataSource = danhSach;
-        }
-        private void btn_CapNhat_Click(object sender, EventArgs e)
-        {
-
-            if (!GetThangNam(out int thang, out int nam)) return;
-
-            danhSachHienTai = TinhLuongDAO.LayDanhSachCanCapNhat(thang, nam);
-            dgvLuong.DataSource = danhSachHienTai;
-        }
-
-        private void btn_Luu_Click(object sender, EventArgs e)
-        {
-            if (danhSachHienTai == null || danhSachHienTai.Count == 0)
+            foreach (var item in dsLoc)
             {
-                MessageBox.Show("Không có dữ liệu để lưu.");
-                return;
-            }
-
-            foreach (var dto in danhSachHienTai)
-            {
-                TinhLuongDAO.Insert(dto);
-            }
-
-            MessageBox.Show("Lưu thành công!");
-            btn_DanhSach_Click(null, null); // Cập nhật lại danh sách
-        }
-
-        private void btn_Xoa_Click(object sender, EventArgs e)
-        {
-            if (dgvLuong.CurrentRow == null)
-            {
-                MessageBox.Show("Vui lòng chọn dòng cần xóa.");
-                return;
-            }
-
-            var dto = dgvLuong.CurrentRow.DataBoundItem as TinhLuongDTO;
-            if (dto == null || dto.MaTinhLuong == 0)
-            {
-                MessageBox.Show("Không thể xác định bản ghi để xóa.");
-                return;
-            }
-
-            var confirm = MessageBox.Show("Bạn có chắc muốn xóa bản ghi này?", "Xác nhận", MessageBoxButtons.YesNo);
-            if (confirm == DialogResult.Yes)
-            {
-                TinhLuongDAO.Delete(dto.MaTinhLuong);
-                MessageBox.Show("Xóa thành công!");
-                btn_DanhSach_Click(null, null); // Làm mới danh sách
+                dgvLuong.Rows.Add(
+                    item.MaTinhLuong,
+                    item.MaNhanVien,
+                    item.TenNhanVien,
+                    item.MaChucVu,
+                    item.LuongCoBan.ToString("N0"),
+                     item.PhuCap.ToString("N0"),
+                    CalculateTienDongBH(item.MaNhanVien).ToString("N0"),
+                    GetTongTienThuong(item.MaNhanVien, item.Thang, item.Nam).ToString("N0"),
+                    GetTongTienPhat(item.MaNhanVien, item.Thang, item.Nam).ToString("N0"),
+                    item.TongLuong.ToString("N0"),
+                    item.NgayTinhLuong.ToString("dd/MM/yyyy")
+                );
             }
         }
-
-        private void btn_DanhSach_Click(object sender, EventArgs e)
+        private decimal CalculateTienDongBH(string maNhanVien)
         {
-            if (!GetThangNam(out int thang, out int nam)) return;
-
-            danhSachHienTai = TinhLuongDAO.GetAll()
-                .Where(x => x.Thang == thang && x.Nam == nam)
-                .ToList();
-
-            dgvLuong.DataSource = danhSachHienTai;
+            return BaoHiemBus.TinhTienBaoHiemNhanVien(maNhanVien);
         }
 
-        private bool GetThangNam(out int thang, out int nam)
+        private decimal GetTongTienThuong(string maNhanVien, int thang, int nam)
         {
-            thang = 0;
-            nam = 0;
-            if (cbThang.SelectedItem == null || cbNam.SelectedItem == null)
-            {
-                MessageBox.Show("Vui lòng chọn tháng và năm.");
-                return false;
-            }
-            thang = (int)cbThang.SelectedItem;
-            nam = (int)cbNam.SelectedItem;
-            return true;
+            return ThuongDAO.LayTongTienThuongTheoNhanVien(maNhanVien, thang, nam);
         }
-        private void btnTimKiem_Click(object sender, EventArgs e)
+
+        private decimal GetTongTienPhat(string maNhanVien, int thang, int nam)
         {
-            string tuKhoa = txtTimKiem.Text.ToLower().Trim();
+            return PhatDAO.LayTongTienPhatTheoNhanVien(maNhanVien, thang, nam);
+        }
 
-            // Nếu danhSachHienTai rỗng thì lấy từ DB (theo tháng năm hiện tại)
-            if (danhSachHienTai == null || danhSachHienTai.Count == 0)
-            {
-                if (!GetThangNam(out int thang, out int nam)) return;
 
-                danhSachHienTai = TinhLuongDAO.GetAll()
-                    .Where(x => x.Thang == thang && x.Nam == nam)
-                    .ToList();
-            }
+        private void Btn_DanhSach_Click(object sender, EventArgs e)
+        {
+            LoadDanhSachLuong();
+        }
 
-            var ketQua = danhSachHienTai.Where(dto =>
-                dto.MaNhanVien.ToLower().Contains(tuKhoa) ||
-                dto.MaTinhLuong.ToString().ToLower().Contains(tuKhoa)
+        private void Btn_TimKiem_Click(object sender, EventArgs e)
+        {
+            string keyword = txtTimKiem.Text.Trim().ToLower();
+            var ketQua = danhSachLuong.Where(x =>
+                x.MaNhanVien.ToLower().Contains(keyword) ||
+                x.TenNhanVien.ToLower().Contains(keyword)
             ).ToList();
 
-            dgvLuong.DataSource = ketQua;
+            dgvLuong.Rows.Clear();
+
+            foreach (var item in ketQua)
+            {
+                dgvLuong.Rows.Add(
+                    item.MaTinhLuong,
+                    item.MaNhanVien,
+                    item.TenNhanVien,
+                    item.MaChucVu,
+                    item.LuongCoBan.ToString("N0"),
+                    item.PhuCap.ToString("N0"), 
+                    CalculateTienDongBH(item.MaNhanVien).ToString("N0"),
+                    GetTongTienThuong(item.MaNhanVien, item.Thang, item.Nam),
+                    GetTongTienPhat(item.MaNhanVien, item.Thang, item.Nam),
+
+                    item.TongLuong.ToString("N0"),
+                    item.NgayTinhLuong.ToString("dd/MM/yyyy")
+                );
+            }
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void Btn_CapNhat_Click(object sender, EventArgs e)
         {
-            LuongCoBan formLuongCoBan = new LuongCoBan();
-            formLuongCoBan.Show();
+            MessageBox.Show("Chức năng cập nhật chưa được triển khai.");
+        }
+
+        private void Btn_Xoa_Click(object sender, EventArgs e)
+        {
+            if (dgvLuong.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Vui lòng chọn một bản ghi để xóa.");
+                return;
+            }
+
+            var confirm = MessageBox.Show("Bạn có chắc muốn xóa bản ghi đã chọn?", "Xác nhận", MessageBoxButtons.YesNo);
+            if (confirm == DialogResult.Yes)
+            {
+                string maTinhLuong = dgvLuong.SelectedRows[0].Cells["MaTinhLuong"].Value.ToString();
+                bool kq = TinhLuongBUS.XoaTinhLuong(maTinhLuong);
+
+                if (kq)
+                {
+                    MessageBox.Show("Xóa thành công.");
+                    LoadDanhSachLuong();
+                }
+                else
+                {
+                    MessageBox.Show("Xóa thất bại.");
+                }
+            }
+        }
+
+        private void Btn_Luu_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Chức năng lưu chưa được triển khai.");
         }
     }
-
 }
-

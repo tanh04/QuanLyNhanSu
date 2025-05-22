@@ -30,8 +30,15 @@ namespace QuanLyNhanSu
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.TheoThang = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.lblTrang = new System.Windows.Forms.Label();
+            this.btnLast = new System.Windows.Forms.Button();
+            this.btnNext = new System.Windows.Forms.Button();
+            this.btnPrev = new System.Windows.Forms.Button();
+            this.btnFirst = new System.Windows.Forms.Button();
             this.pnlChitiet = new System.Windows.Forms.Panel();
             this.lvChiTietChamCong = new System.Windows.Forms.ListView();
             this.cboThang = new System.Windows.Forms.ComboBox();
@@ -49,7 +56,7 @@ namespace QuanLyNhanSu
             this.dataGridViewTextBoxColumn13 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn14 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn17 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn15 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TongGioLam = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TheoThang.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.pnlChitiet.SuspendLayout();
@@ -65,11 +72,16 @@ namespace QuanLyNhanSu
             this.TheoThang.Location = new System.Drawing.Point(12, 12);
             this.TheoThang.Name = "TheoThang";
             this.TheoThang.SelectedIndex = 0;
-            this.TheoThang.Size = new System.Drawing.Size(1009, 552);
+            this.TheoThang.Size = new System.Drawing.Size(1009, 714);
             this.TheoThang.TabIndex = 1;
             // 
             // tabPage3
             // 
+            this.tabPage3.Controls.Add(this.lblTrang);
+            this.tabPage3.Controls.Add(this.btnLast);
+            this.tabPage3.Controls.Add(this.btnNext);
+            this.tabPage3.Controls.Add(this.btnPrev);
+            this.tabPage3.Controls.Add(this.btnFirst);
             this.tabPage3.Controls.Add(this.pnlChitiet);
             this.tabPage3.Controls.Add(this.cboThang);
             this.tabPage3.Controls.Add(this.cboNam);
@@ -80,11 +92,60 @@ namespace QuanLyNhanSu
             this.tabPage3.Controls.Add(this.dgvTheo);
             this.tabPage3.Location = new System.Drawing.Point(4, 25);
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
-            this.tabPage3.Size = new System.Drawing.Size(1001, 523);
+            this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage3.Size = new System.Drawing.Size(1001, 685);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Theo tháng";
             this.tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // lblTrang
+            // 
+            this.lblTrang.AutoSize = true;
+            this.lblTrang.Location = new System.Drawing.Point(18, 316);
+            this.lblTrang.Name = "lblTrang";
+            this.lblTrang.Size = new System.Drawing.Size(60, 16);
+            this.lblTrang.TabIndex = 42;
+            this.lblTrang.Text = "Số trang:";
+            // 
+            // btnLast
+            // 
+            this.btnLast.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnLast.Location = new System.Drawing.Point(900, 316);
+            this.btnLast.Name = "btnLast";
+            this.btnLast.Size = new System.Drawing.Size(75, 23);
+            this.btnLast.TabIndex = 44;
+            this.btnLast.Text = "Last";
+            this.btnLast.UseVisualStyleBackColor = false;
+            // 
+            // btnNext
+            // 
+            this.btnNext.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnNext.Location = new System.Drawing.Point(819, 316);
+            this.btnNext.Name = "btnNext";
+            this.btnNext.Size = new System.Drawing.Size(75, 23);
+            this.btnNext.TabIndex = 45;
+            this.btnNext.Text = "Next";
+            this.btnNext.UseVisualStyleBackColor = false;
+            // 
+            // btnPrev
+            // 
+            this.btnPrev.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnPrev.Location = new System.Drawing.Point(738, 316);
+            this.btnPrev.Name = "btnPrev";
+            this.btnPrev.Size = new System.Drawing.Size(75, 23);
+            this.btnPrev.TabIndex = 46;
+            this.btnPrev.Text = "Pre";
+            this.btnPrev.UseVisualStyleBackColor = false;
+            // 
+            // btnFirst
+            // 
+            this.btnFirst.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.btnFirst.Location = new System.Drawing.Point(657, 316);
+            this.btnFirst.Name = "btnFirst";
+            this.btnFirst.Size = new System.Drawing.Size(75, 23);
+            this.btnFirst.TabIndex = 43;
+            this.btnFirst.Text = "First";
+            this.btnFirst.UseVisualStyleBackColor = false;
             // 
             // pnlChitiet
             // 
@@ -92,19 +153,19 @@ namespace QuanLyNhanSu
             this.pnlChitiet.Location = new System.Drawing.Point(21, 370);
             this.pnlChitiet.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pnlChitiet.Name = "pnlChitiet";
-            this.pnlChitiet.Size = new System.Drawing.Size(958, 120);
+            this.pnlChitiet.Size = new System.Drawing.Size(958, 500);
             this.pnlChitiet.TabIndex = 13;
             // 
             // lvChiTietChamCong
             // 
-            this.lvChiTietChamCong.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lvChiTietChamCong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lvChiTietChamCong.FullRowSelect = true;
             this.lvChiTietChamCong.GridLines = true;
             this.lvChiTietChamCong.HideSelection = false;
             this.lvChiTietChamCong.Location = new System.Drawing.Point(0, 0);
             this.lvChiTietChamCong.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.lvChiTietChamCong.Name = "lvChiTietChamCong";
-            this.lvChiTietChamCong.Size = new System.Drawing.Size(958, 120);
+            this.lvChiTietChamCong.Size = new System.Drawing.Size(958, 500);
             this.lvChiTietChamCong.TabIndex = 0;
             this.lvChiTietChamCong.UseCompatibleStateImageBehavior = false;
             this.lvChiTietChamCong.View = System.Windows.Forms.View.Details;
@@ -178,6 +239,16 @@ namespace QuanLyNhanSu
             this.dgvTheo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvTheo.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvTheo.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            this.dgvTheo.BackgroundColor = System.Drawing.SystemColors.ControlLightLight;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(25)))), ((int)(((byte)(75)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvTheo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvTheo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvTheo.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.STT,
@@ -188,12 +259,21 @@ namespace QuanLyNhanSu
             this.dataGridViewTextBoxColumn13,
             this.dataGridViewTextBoxColumn14,
             this.dataGridViewTextBoxColumn17,
-            this.dataGridViewTextBoxColumn15});
+            this.TongGioLam});
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.ForestGreen;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvTheo.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvTheo.EnableHeadersVisualStyles = false;
             this.dgvTheo.Location = new System.Drawing.Point(21, 82);
             this.dgvTheo.Name = "dgvTheo";
             this.dgvTheo.RowHeadersWidth = 51;
             this.dgvTheo.RowTemplate.Height = 24;
-            this.dgvTheo.Size = new System.Drawing.Size(958, 283);
+            this.dgvTheo.Size = new System.Drawing.Size(958, 213);
             this.dgvTheo.TabIndex = 1;
             this.dgvTheo.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTheo_CellClick);
             // 
@@ -245,17 +325,17 @@ namespace QuanLyNhanSu
             this.dataGridViewTextBoxColumn17.MinimumWidth = 6;
             this.dataGridViewTextBoxColumn17.Name = "dataGridViewTextBoxColumn17";
             // 
-            // dataGridViewTextBoxColumn15
+            // TongGioLam
             // 
-            this.dataGridViewTextBoxColumn15.HeaderText = "Tổng giờ làm";
-            this.dataGridViewTextBoxColumn15.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn15.Name = "dataGridViewTextBoxColumn15";
+            this.TongGioLam.HeaderText = "Tổng giờ làm";
+            this.TongGioLam.MinimumWidth = 6;
+            this.TongGioLam.Name = "TongGioLam";
             // 
             // FormChamCong
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1033, 576);
+            this.ClientSize = new System.Drawing.Size(1033, 738);
             this.ControlBox = false;
             this.Controls.Add(this.TheoThang);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -282,6 +362,11 @@ namespace QuanLyNhanSu
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Panel pnlChitiet;
         private System.Windows.Forms.ListView lvChiTietChamCong;
+        private Label lblTrang;
+        private Button btnLast;
+        private Button btnNext;
+        private Button btnPrev;
+        private Button btnFirst;
         private DataGridViewTextBoxColumn STT;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn11;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn10;
@@ -290,6 +375,6 @@ namespace QuanLyNhanSu
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn13;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn14;
         private DataGridViewTextBoxColumn dataGridViewTextBoxColumn17;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn15;
+        private DataGridViewTextBoxColumn TongGioLam;
     }
 }

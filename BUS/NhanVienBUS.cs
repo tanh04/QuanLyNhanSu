@@ -73,6 +73,9 @@ namespace QuanLyNhanSu
         {
             return NhanVienDAO.LayTheoMa(maNV);
         }
-
+        public static bool KiemTraTonTaiMaNhanVien(string maNV)
+        {
+            return NhanVienDAO.KiemTraTonTaiMaNhanVien(maNV);
+        }
     }
 }

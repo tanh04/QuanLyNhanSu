@@ -21,6 +21,7 @@ namespace QuanLyNhanSu
         public FormPhongBan()
         {
             InitializeComponent();
+            this.btn_Them.Click += new System.EventHandler(this.btn_Them_Click_1);
             this.btn_Sua.Click += new System.EventHandler(this.btn_Sua_Click);
             this.btn_Xoa.Click += new System.EventHandler(this.btn_Xoa_Click);
             this.btn_TimKiem.Click += new System.EventHandler(this.btn_TimKiem_Click);
