@@ -30,6 +30,7 @@ namespace QuanLyNhanSu
                             MucDongBaoHiem = Convert.ToDecimal(reader["MucDongBaoHiem"]),
                             NgayBatDau = Convert.ToDateTime(reader["NgayBatDau"]),
                             NgayKetThuc = Convert.ToDateTime(reader["NgayKetThuc"]),
+                            MaNhanVien = reader["MaNhanVien"].ToString(),
                             // Không đọc TrangThai từ DB nữa
                         };
                         result.Add(bh);
@@ -74,8 +75,8 @@ namespace QuanLyNhanSu
                 {
                     sqlConnection.Open();
                     string query = @"INSERT INTO BaoHiem 
-                        (MaBaoHiem, TenBaoHiem, MucDongBaoHiem, NgayBatDau, NgayKetThuc) 
-                        VALUES (@MaBaoHiem, @TenBaoHiem, @MucDongBaoHiem, @NgayBatDau, @NgayKetThuc)";
+                        (MaBaoHiem, TenBaoHiem, MucDongBaoHiem, NgayBatDau, NgayKetThuc, TrangThai, MaNhanVien) 
+                        VALUES (@MaBaoHiem, @TenBaoHiem, @MucDongBaoHiem, @NgayBatDau, @NgayKetThuc, @TrangThai, @MaNhanVien)";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
@@ -84,6 +85,8 @@ namespace QuanLyNhanSu
                         cmd.Parameters.AddWithValue("@MucDongBaoHiem", bh.MucDongBaoHiem);
                         cmd.Parameters.AddWithValue("@NgayBatDau", bh.NgayBatDau);
                         cmd.Parameters.AddWithValue("@NgayKetThuc", bh.NgayKetThuc);
+                        cmd.Parameters.AddWithValue("@TrangThai", bh.TrangThai);
+                        cmd.Parameters.AddWithValue("@MaNhanVien", bh.MaNhanVien);
                         int rowsAffected = cmd.ExecuteNonQuery();
                         return rowsAffected > 0;
                     }
@@ -106,7 +109,9 @@ namespace QuanLyNhanSu
                             TenBaoHiem = @Ten,
                             MucDongBaoHiem = @Muc,
                             NgayBatDau = @BatDau,
-                            NgayKetThuc = @KetThuc
+                            NgayKetThuc = @KetThuc,
+                            TrangThai = @TrangThai,
+                            MaNhanVien = @MaNhanVien
                          WHERE MaBaoHiem = @MaCu";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -116,6 +121,8 @@ namespace QuanLyNhanSu
                     cmd.Parameters.AddWithValue("@Muc", bh.MucDongBaoHiem);
                     cmd.Parameters.AddWithValue("@BatDau", bh.NgayBatDau);
                     cmd.Parameters.AddWithValue("@KetThuc", bh.NgayKetThuc);
+                    cmd.Parameters.AddWithValue("@TrangThai", bh.TrangThai);
+                    cmd.Parameters.AddWithValue("@MaNhanVien", bh.MaNhanVien);
                     cmd.Parameters.AddWithValue("@MaCu", maCu);
 
                     int rows = cmd.ExecuteNonQuery();
@@ -146,7 +153,7 @@ namespace QuanLyNhanSu
                 return false;
             }
         }
-
+       
         public DataTable SearchBaoHiem(string keyword)
         {
             DataTable dt = new DataTable();
@@ -215,6 +222,10 @@ namespace QuanLyNhanSu
                                 MucDongBaoHiem = reader["MucDongBaoHiem"] != DBNull.Value ? Convert.ToDecimal(reader["MucDongBaoHiem"]) : 0,
                                 NgayBatDau = reader["NgayBatDau"] != DBNull.Value ? Convert.ToDateTime(reader["NgayBatDau"]) : DateTime.MinValue,
                                 NgayKetThuc = reader["NgayKetThuc"] != DBNull.Value ? Convert.ToDateTime(reader["NgayKetThuc"]) : DateTime.MinValue,
+                                // Không đọc TrangThai từ DB nữa
+                                // TrangThai = reader["TrangThai"].ToString()
+                                MaNhanVien = reader["MaNhanVien"].ToString(),
+                                
                             };
                             ds.Add(bh);
                         }
@@ -224,7 +235,7 @@ namespace QuanLyNhanSu
 
             return ds;
         }
-
+        //Tính lương
         public static List<string> LayLoaiBaoHiemTheoNhanVien(string maNhanVien)
         {
             var danhSachLoai = new List<string>();

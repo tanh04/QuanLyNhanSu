@@ -7,6 +7,10 @@ namespace QuanLyNhanSu
     public class NhanVienBUS
     {
         private NhanVienDAO dao = new NhanVienDAO();
+        public bool IsMaNhanVienExists(string maNV)
+        {
+            return dao.IsMaNhanVienExists(maNV);
+        }
 
         public DataTable GetAllNhanVien()
         {

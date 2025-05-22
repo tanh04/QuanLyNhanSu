@@ -196,7 +196,20 @@ namespace QuanLyNhanSu
 
             return dt;
         }
+        public bool IsMaNhanVienExists(string maNV)
+        {
+            string query = "SELECT COUNT(*) FROM NhanVien WHERE MaNhanVien = @maNV";
 
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@maNV", maNV);
+
+                connection.Open();
+                int count = (int)command.ExecuteScalar();
+                return count > 0;
+            }
+        }
         public DataTable GetDanhSachTrinhDo()
         {
             string query = "SELECT MaTrinhDo, TenTrinhDo FROM TrinhDo";

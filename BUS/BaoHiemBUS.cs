@@ -11,7 +11,7 @@ namespace QuanLyNhanSu
 
 
         private static string connectionString = "Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+       
         public DataTable GetAllBaoHiem()
         {
             DataTable dt = new DataTable();
@@ -19,7 +19,7 @@ namespace QuanLyNhanSu
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                string query = @"SELECT MaBaoHiem, TenBaoHiem, MucDongBaoHiem, NgayBatDau, NgayKetThuc, TrangThai FROM BaoHiem";
+                string query = @"SELECT MaBaoHiem, TenBaoHiem, MucDongBaoHiem, NgayBatDau, NgayKetThuc, TrangThai, MaNhanVien  FROM BaoHiem";
 
                 SqlDataAdapter da = new SqlDataAdapter(query, conn);
                 da.Fill(dt);

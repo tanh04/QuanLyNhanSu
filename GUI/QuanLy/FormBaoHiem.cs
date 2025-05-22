@@ -14,6 +14,7 @@ namespace QuanLyNhanSu
         private int totalPages = 0;
 
         BaoHiemBus baoHiemBUS = new BaoHiemBus();
+        NhanVienBUS nhanVienBUS = new NhanVienBUS();
 
         public FormBaoHiem()
         {
@@ -54,7 +55,9 @@ namespace QuanLyNhanSu
                 dgvBH.Columns.Add("NgayBatDau", "Ngày Bắt Đầu");
                 dgvBH.Columns.Add("NgayKetThuc", "Ngày Kết Thúc");
                 dgvBH.Columns.Add("TrangThai", "Trạng Thái");
+                dgvBH.Columns.Add("MaNhanVien", "Mã nhân viên");
             }
+
 
             // Gán lại property name cho mỗi cột
             dgvBH.Columns["MaBaoHiem"].DataPropertyName = "MaBaoHiem";
@@ -63,6 +66,7 @@ namespace QuanLyNhanSu
             dgvBH.Columns["NgayBatDau"].DataPropertyName = "NgayBatDau";
             dgvBH.Columns["NgayKetThuc"].DataPropertyName = "NgayKetThuc";
             dgvBH.Columns["TrangThai"].DataPropertyName = "TrangThai";
+            dgvBH.Columns["MaNhanVien"].DataPropertyName = "MaNhanVien";
 
             lblTrang.Text = $"Số trang: {currentPage} / {totalPages}";
         }
@@ -88,6 +92,11 @@ namespace QuanLyNhanSu
             if (string.IsNullOrEmpty(txtMaBaoHiem.Text))
             {
                 MessageBox.Show("Vui lòng chọn bảo hiểm cần cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (!nhanVienBUS.IsMaNhanVienExists(txtMaNhanVien.Text.Trim()))
+            {
+                MessageBox.Show("Mã nhân viên không tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -121,6 +130,7 @@ namespace QuanLyNhanSu
                 MucDongBaoHiem = Convert.ToDecimal(txtMucDongBaoHiem.Text),
                 NgayBatDau = dtNgayBatDau.Value,
                 NgayKetThuc = dtNgayKetThuc.Value,
+                MaNhanVien = txtMaNhanVien.Text.Trim(),
                 // TrangThai được tính tự động trong DTO, không cần set
             };
 
@@ -151,10 +161,16 @@ namespace QuanLyNhanSu
                 MessageBox.Show("Mã bảo hiểm đã tồn tại!");
                 return;
             }
+            if (!nhanVienBUS.IsMaNhanVienExists(txtMaNhanVien.Text.Trim()))
+            {
+                MessageBox.Show("Mã nhân viên không tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
 
             // Tự động xác định trạng thái
             string trangThai = dtNgayKetThuc.Value >= DateTime.Now ? "ConHan" : "HetHan";
+
             BaoHiemDTO bh = new BaoHiemDTO()
             {
                 MaBaoHiem = txtMaBaoHiem.Text.Trim(),
@@ -162,9 +178,9 @@ namespace QuanLyNhanSu
                 MucDongBaoHiem = Convert.ToDecimal(txtMucDongBaoHiem.Text),
                 NgayBatDau = dtNgayBatDau.Value,
                 NgayKetThuc = dtNgayKetThuc.Value,
-               // TrangThai = radioConHan.Checked ? "ConHan" : "HetHan",
+                //TrangThai = trangThai,
+                MaNhanVien = txtMaNhanVien.Text.Trim(), // ✅ Gán mã nhân viên được chọn
             };
-
             bool isAdded = baoHiemBUS.AddBaoHiem(bh);
             //if (baoHiemBUS.IsMaBaoHiemExists(bh.MaBaoHiem))
             //{
@@ -228,15 +244,13 @@ namespace QuanLyNhanSu
                 string trangThai = dgvBH.Rows[e.RowIndex].Cells["TrangThai"].Value?.ToString() ?? "";
                 //radioConHan.Checked = trangThai == "ConHan";
                 //radioHetHan.Checked = trangThai == "HetHan";
-
+                txtMaNhanVien.Text = dgvBH.Rows[e.RowIndex].Cells["MaNhanVien"].Value?.ToString() ?? "";
             }
         }
         private void btn_TimKiem_Click(object sender, EventArgs e)
         {
             string keyword = materialTimKiem.Text.Trim();
             dgvBH.DataSource = baoHiemBUS.SearchBaoHiem(keyword);
-
-
         }
 
         private bool ValidateInput(out string errorMessage, bool isAddMode = true)
