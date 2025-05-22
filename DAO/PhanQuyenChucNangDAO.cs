@@ -6,12 +6,12 @@ namespace QuanLyNhanSu
 {
     public class PhanQuyenChucNangDAO
     {
-        private string connStr = @"Data Source=localhost;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
+        private static string connectionString = Connection.connectionString;
         //Phân quyền chức năng
         public List<string> LayDanhSachQuyenTheoTaiKhoan(string maTaiKhoan)
         {
             List<string> ds = new List<string>();
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             using (SqlCommand cmd = new SqlCommand("SELECT MaChucNang FROM PhanQuyenChucNang WHERE MaTaiKhoan = @ma", conn))
             {
                 cmd.Parameters.AddWithValue("@ma", maTaiKhoan);
@@ -26,7 +26,7 @@ namespace QuanLyNhanSu
         public List<string> LayDanhSachQuyenTheoVaiTro(string maVaiTro)
         {
             List<string> ds = new List<string>();
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             using (SqlCommand cmd = new SqlCommand("SELECT MaChucNang FROM PhanQuyenChucNang WHERE MaVaiTro = @ma", conn))
             {
                 cmd.Parameters.AddWithValue("@ma", maVaiTro);
@@ -40,7 +40,7 @@ namespace QuanLyNhanSu
 
         public void ThemQuyen(string maTaiKhoan, string maChucNang, string maVaiTro)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             using (SqlCommand cmd = new SqlCommand("INSERT INTO PhanQuyenChucNang (MaTaiKhoan, MaChucNang, MaVaiTro) VALUES (@maTK, @maCN, @maVT)", conn))
             {
                 cmd.Parameters.AddWithValue("@maTK", maTaiKhoan);
@@ -53,7 +53,7 @@ namespace QuanLyNhanSu
 
         public void XoaQuyen(string maTaiKhoan, string maChucNang, string maVaiTro)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             using (SqlCommand cmd = new SqlCommand("DELETE FROM PhanQuyenChucNang WHERE MaTaiKhoan = @maTK AND MaChucNang = @maCN AND MaVaiTro = @maVT", conn))
             {
                 cmd.Parameters.AddWithValue("@maTK", maTaiKhoan);

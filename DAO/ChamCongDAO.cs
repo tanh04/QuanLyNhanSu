@@ -7,8 +7,7 @@ namespace QuanLyNhanSu
 {
     public class ChamCongDAO
     {
-        private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public static bool DaChamCong(string maNhanVien, DateTime ngay)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))

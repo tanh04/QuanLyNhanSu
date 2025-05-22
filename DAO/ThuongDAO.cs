@@ -7,12 +7,11 @@ namespace QuanLyNhanSu
 {
     public static class ThuongDAO
     {
-        private static string connStr = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         // Lấy mã thưởng mới nhất trong DB (theo thứ tự giảm dần)
         public static string LayMaThuongMoiNhat()
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = "SELECT TOP 1 MaThuong FROM Thuong ORDER BY MaThuong DESC";
                 SqlCommand cmd = new SqlCommand(query, conn);
@@ -39,7 +38,7 @@ namespace QuanLyNhanSu
         // Kiểm tra thưởng đã tồn tại (theo MaNhanVien, LyDo, Thang, Nam)
         public static bool ThuongDaTonTai(string maNV, string lyDo, DateTime ngayThuong)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"
                     SELECT COUNT(*) FROM Thuong
@@ -60,7 +59,7 @@ namespace QuanLyNhanSu
         //Tính thưởng truy xuất từ bảng chấm công
         public static string LayMaChamCong(string maNhanVien, DateTime ngay)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = "SELECT TOP 1 MaChamCong FROM ChamCong WHERE MaNhanVien = @maNV AND Ngay = @ngay";
                 SqlCommand cmd = new SqlCommand(query, conn);
@@ -137,7 +136,7 @@ namespace QuanLyNhanSu
 
         public static bool MaThuongDaTonTai(string maThuong)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = "SELECT COUNT(*) FROM Thuong WHERE MaThuong = @maThuong";
                 SqlCommand cmd = new SqlCommand(query, conn);
@@ -151,7 +150,7 @@ namespace QuanLyNhanSu
         // Thêm thưởng mới
         public static bool ThemThuong(ThuongDTO thuong)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"INSERT INTO Thuong (MaThuong, MaNhanVien, LyDo, SoTien, NgayThuong, MaChamCong)
                  VALUES (@MaThuong, @MaNhanVien, @LyDo, @SoTien, @NgayThuong, @MaChamCong)";
@@ -186,7 +185,7 @@ namespace QuanLyNhanSu
         {
             var danhSach = new List<ThuongDTO>();
 
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"
             SELECT MaThuong, MaNhanVien, LyDo, SoTien, NgayThuong
@@ -216,7 +215,7 @@ namespace QuanLyNhanSu
         }
         public static bool XoaThuong(string maThuong)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
                 SqlTransaction transaction = conn.BeginTransaction();
@@ -254,7 +253,7 @@ namespace QuanLyNhanSu
         // Cập nhật thưởng
         public static bool CapNhatThuong(ThuongDTO thuong)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"UPDATE Thuong
                                  SET MaNhanVien = @MaNhanVien,
@@ -278,7 +277,7 @@ namespace QuanLyNhanSu
         // Lấy tiền thưởng theo mã
         public static decimal LayTienThuongTheoMa(string maThuong)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = "SELECT SoTien FROM Thuong WHERE MaThuong = @MaThuong";
                 SqlCommand cmd = new SqlCommand(query, conn);
@@ -294,7 +293,7 @@ namespace QuanLyNhanSu
         {
             var ds = new List<ChamCongDTO>();
 
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"
                     SELECT MaNhanVien, Ngay, GhiChu, GioTangCa
@@ -327,7 +326,7 @@ namespace QuanLyNhanSu
         // Lấy mã thưởng theo nhân viên và tháng năm
         public static string LayMaThuongTheoNhanVien(string maNhanVien, int thang, int nam)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"SELECT TOP 1 MaThuong FROM Thuong
                                  WHERE MaNhanVien = @MaNhanVien AND
@@ -347,7 +346,7 @@ namespace QuanLyNhanSu
         // Lấy tổng tiền thưởng trong tháng cho một nhân viên
         public static decimal LayTongTienThuongTheoNhanVien(string maNhanVien, int thang, int nam)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"
         SELECT SUM(SoTien) FROM Thuong

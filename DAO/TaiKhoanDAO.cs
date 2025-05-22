@@ -6,8 +6,7 @@ namespace QuanLyNhanSu
 {
     public class TaiKhoanDAO
     {
-        private string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         // Kiểm tra đăng nhập
         public TaiKhoanDTO KiemTraDangNhap(string tenTaiKhoan, string matKhau)
         {

@@ -8,7 +8,7 @@ namespace QuanLyNhanSu
 {
     public static class TinhLuongDAO
     {
-        private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
+        private static string connectionString = Connection.connectionString;
         public static decimal LayPhuCapTuHopDong(string maHopDong)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))

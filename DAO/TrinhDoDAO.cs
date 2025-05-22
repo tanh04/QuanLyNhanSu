@@ -7,8 +7,7 @@ namespace QuanLyNhanSu
 {
     public class TrinhDoDAO
     {
-        private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public List<TrinhDoDTO> GetAllTrinhDo()
         {
             List<TrinhDoDTO> result = new List<TrinhDoDTO>();

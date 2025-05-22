@@ -15,7 +15,7 @@ namespace QuanLyNhanSu
         private int totalRecords = 0;
         private int totalPages = 0;
         private HopDongBus hopDongBUS = new HopDongBus();
-
+        NhanVienBUS nhanVienBUS = new NhanVienBUS();
 
         public FormHopDong()
         {
@@ -44,13 +44,25 @@ namespace QuanLyNhanSu
                 MessageBox.Show("Mã bảo hiểm đã tồn tại!");
                 return;
             }
+            if (hopDongBUS.IsNhanVienDaCoHopDong(txtMaNhanVien.Text.Trim()))
+            {
+                MessageBox.Show("Nhân viên này đã có hợp đồng!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (!nhanVienBUS.IsMaNhanVienExists(txtMaNhanVien.Text.Trim()))
+            {
+                MessageBox.Show("Mã nhân viên không tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             HopDongDTO hd = new HopDongDTO()
             {
                 MaHopDong = txtMaHopDong.Text.Trim(),
                 TenHopDong = txtTenHopDong.Text.Trim(),
                 LuongCoBan = Convert.ToDecimal(txtLuongCoBan.Text),
-                PhuCap = Convert.ToDecimal(txtPhuCap.Text)
+                PhuCap = Convert.ToDecimal(txtPhuCap.Text),
+                MaNhanVien = txtMaNhanVien.Text.Trim()
             };
             bool isAdded = hopDongBUS.AddHopDong(hd);
             if (isAdded)
@@ -90,12 +102,14 @@ namespace QuanLyNhanSu
                 dgvHD.Columns.Add("TenHopDong", "Tên Hợp Đồng");
                 dgvHD.Columns.Add("LuongCoBan", "Lương Cơ Bản");
                 dgvHD.Columns.Add("PhuCap", "Phụ Cấp");
+                dgvHD.Columns.Add("MaNhanVien", "Mã nhân viên");
             }
             // Đảm bảo cột trong DataGridView tương ứng với cột trong cơ sở dữ liệu
             dgvHD.Columns["MaHopDong"].DataPropertyName = "MaHopDong";
             dgvHD.Columns["TenHopDong"].DataPropertyName = "TenHopDong";
             dgvHD.Columns["LuongCoBan"].DataPropertyName = "LuongCoBan";
             dgvHD.Columns["PhuCap"].DataPropertyName = "PhuCap";
+            dgvHD.Columns["MaNhanVien"].DataPropertyName = "MaNhanVien";
 
             lblTrang.Text = $"Số trang: {currentPage} / {totalPages}";
 
@@ -124,6 +138,20 @@ namespace QuanLyNhanSu
                 MessageBox.Show("Dữ liệu không hợp lệ:\n" + error, "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            if (!nhanVienBUS.IsMaNhanVienExists(txtMaNhanVien.Text.Trim()))
+            {
+                MessageBox.Show("Mã nhân viên không tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            string maMoiNV = txtMaNhanVien.Text.Trim();
+            string maCuNV = dgvHD.SelectedRows[0].Cells["MaNhanVien"].Value.ToString();
+
+            if (maCuNV != maMoiNV && hopDongBUS.IsNhanVienDaCoHopDong(maMoiNV))
+            {
+                MessageBox.Show("Nhân viên này đã có hợp đồng khác!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
 
             if (dgvHD.SelectedRows.Count == 0)
             {
@@ -147,7 +175,8 @@ namespace QuanLyNhanSu
                 MaHopDong = txtMaHopDong.Text.Trim(),
                 TenHopDong = txtTenHopDong.Text.Trim(),
                 LuongCoBan = Convert.ToDecimal(txtLuongCoBan.Text),
-                PhuCap = Convert.ToDecimal(txtPhuCap.Text)
+                PhuCap = Convert.ToDecimal(txtPhuCap.Text),
+                MaNhanVien = txtMaNhanVien.Text.Trim()
             };
 
             bool success = hopDongBUS.UpdateHopDong(hd, maCu); // Truyền cả mã cũ để cập nhật
@@ -213,6 +242,7 @@ namespace QuanLyNhanSu
                 txtTenHopDong.Text = row.Cells["TenHopDong"].Value?.ToString() ?? "";
                 txtLuongCoBan.Text = row.Cells["LuongCoBan"].Value?.ToString() ?? "";
                 txtPhuCap.Text = row.Cells["PhuCap"].Value?.ToString() ?? "";
+                txtMaNhanVien.Text = row.Cells["MaNhanVien"].Value?.ToString() ?? "";
             }
         }
 
@@ -224,6 +254,7 @@ namespace QuanLyNhanSu
             txtTenHopDong.Clear();
             txtLuongCoBan.Clear();
             txtPhuCap.Clear();
+            txtMaNhanVien.Clear();
         }
 
         private bool ValidateInput(out string errorMessage, bool isAddMode = true)

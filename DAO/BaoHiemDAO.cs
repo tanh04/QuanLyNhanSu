@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
 {
     public class BaoHiemDAO
     {
-        private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
+        private static string connectionString = Connection.connectionString;
 
         public List<BaoHiemDTO> GetAllBaoHiem()
         {

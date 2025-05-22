@@ -8,8 +8,7 @@ namespace QuanLyNhanSu
     public class TrinhDoBus
     {
         private TrinhDoDAO dao = new TrinhDoDAO();
-        private static string connectionString = "Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public DataTable GetAllTrinhDo()
         {
             DataTable dt = new DataTable();

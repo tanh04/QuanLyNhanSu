@@ -7,8 +7,7 @@ namespace QuanLyNhanSu
 {
     public class NhanVienDAO
     {
-        private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public DataTable GetAllNhanVien()
         {
             DataTable dt = new DataTable();

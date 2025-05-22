@@ -8,8 +8,7 @@ namespace QuanLyNhanSu
     public class PhongBanBus
     {
         private PhongBanDAO dao = new PhongBanDAO();
-        private static string connectionString = "Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public DataTable GetAllPhongBan()
         {
             DataTable dt = new DataTable();

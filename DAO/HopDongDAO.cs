@@ -7,8 +7,7 @@ namespace QuanLyNhanSu
 {
     public class HopDongDAO
     {
-        private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public List<HopDongDTO> GetAllHopDong()
         {
             List<HopDongDTO> result = new List<HopDongDTO>();
@@ -28,7 +27,8 @@ namespace QuanLyNhanSu
                             MaHopDong = reader["MaHopDong"].ToString(),
                             TenHopDong = reader["TenHopDong"].ToString(),
                             LuongCoBan = Convert.ToDecimal(reader["LuongCoBan"]),
-                            PhuCap = Convert.ToDecimal(reader["PhuCap"])
+                            PhuCap = Convert.ToDecimal(reader["PhuCap"]),
+                            MaNhanVien = reader["MaNhanVien"].ToString()
                         };
                         result.Add(hd);
                     }
@@ -71,8 +71,8 @@ namespace QuanLyNhanSu
                 using (SqlConnection sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
-                    string query = @"INSERT INTO HopDong (MaHopDong, TenHopDong, LuongCoBan, PhuCap) 
-                                     VALUES (@MaHopDong, @TenHopDong, @LuongCoBan, @PhuCap)";
+                    string query = @"INSERT INTO HopDong (MaHopDong, TenHopDong, LuongCoBan, PhuCap, MaNhanVien) 
+                                     VALUES (@MaHopDong, @TenHopDong, @LuongCoBan, @PhuCap, @MaNhanVien)";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
@@ -80,7 +80,7 @@ namespace QuanLyNhanSu
                         cmd.Parameters.AddWithValue("@TenHopDong", hd.TenHopDong);
                         cmd.Parameters.AddWithValue("@LuongCoBan", hd.LuongCoBan);
                         cmd.Parameters.AddWithValue("@PhuCap", hd.PhuCap);
-
+                        cmd.Parameters.AddWithValue("@MaNhanVien", hd.MaNhanVien);
                         int rowsAffected = cmd.ExecuteNonQuery();
                         return rowsAffected > 0;
                     }
@@ -89,6 +89,28 @@ namespace QuanLyNhanSu
             catch (Exception ex)
             {
                 Console.WriteLine("Error adding HopDong: " + ex.Message);
+                return false;
+            }
+        }
+        public bool IsNhanVienDaCoHopDong(string maNhanVien)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = "SELECT COUNT(*) FROM HopDong WHERE MaNhanVien = @MaNhanVien";
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@MaNhanVien", maNhanVien);
+                        int count = (int)cmd.ExecuteScalar();
+                        return count > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error checking MaNhanVien in HopDong: " + ex.Message);
                 return false;
             }
         }
@@ -104,7 +126,8 @@ namespace QuanLyNhanSu
                                      SET MaHopDong = @MaMoi,
                                          TenHopDong = @TenHopDong, 
                                          LuongCoBan = @LuongCoBan, 
-                                         PhuCap = @PhuCap
+                                         PhuCap = @PhuCap,
+                                        MaNhanVien = @MaNhanVien
                                      WHERE MaHopDong = @MaCu";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
@@ -113,6 +136,7 @@ namespace QuanLyNhanSu
                         cmd.Parameters.AddWithValue("@TenHopDong", hd.TenHopDong);
                         cmd.Parameters.AddWithValue("@LuongCoBan", hd.LuongCoBan);
                         cmd.Parameters.AddWithValue("@PhuCap", hd.PhuCap);
+                        cmd.Parameters.AddWithValue("@MaNhanVien", hd.MaNhanVien);
                         cmd.Parameters.AddWithValue("@MaCu", maCu);
 
                         int rows = cmd.ExecuteNonQuery();

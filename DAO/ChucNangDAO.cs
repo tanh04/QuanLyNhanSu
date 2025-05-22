@@ -6,8 +6,7 @@ namespace QuanLyNhanSu
 {
     public class ChucNangDAO
     {
-        private string connectionString = @"Data Source=localhost;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public List<ChucNangDTO> LayDanhSachChucNang()
         {
             List<ChucNangDTO> danhSachChucNang = new List<ChucNangDTO>();

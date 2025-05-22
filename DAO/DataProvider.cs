@@ -1,10 +1,11 @@
 ﻿using System.Data.SqlClient;
 using System.Data;
 using System;
+using QuanLyNhanSu;
 
 public class DataProvider
 {
-    private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
+    private static string connectionString = Connection.connectionString;
     private static DataProvider _instance;
     // Phương thức thực thi truy vấn trả về DataTable
     public static DataTable ExecuteQuery(string query, SqlParameter[] parameters = null)

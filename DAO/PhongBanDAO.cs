@@ -7,8 +7,7 @@ namespace QuanLyNhanSu
 {
     public class PhongBanDAO
     {
-        private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public List<PhongBanDTO> GetAllPhongBan()
         {
             List<PhongBanDTO> result = new List<PhongBanDTO>();

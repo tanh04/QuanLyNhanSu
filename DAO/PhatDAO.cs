@@ -6,13 +6,12 @@ namespace QuanLyNhanSu
 {
     public static class PhatDAO
     {
-        private static string connStr = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public static string TaoMaPhatMoi()
         {
             string maPhat = "MP001";
 
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
                 string query = "SELECT TOP 1 MaPhat FROM Phat ORDER BY MaPhat DESC";
@@ -32,7 +31,7 @@ namespace QuanLyNhanSu
 
         public static bool ThemPhat(string maNhanVien, string ghiChu, decimal soTienPhat, DateTime ngayPhat)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
 
@@ -66,7 +65,7 @@ namespace QuanLyNhanSu
         {
             var ds = new List<PhatDTO>();
 
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"
             SELECT * FROM Phat 
@@ -98,7 +97,7 @@ namespace QuanLyNhanSu
 
         public static string LayMaPhatMoiNhat()
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = "SELECT TOP 1 MaPhat FROM Phat ORDER BY MaPhat DESC";
                 SqlCommand cmd = new SqlCommand(query, conn);
@@ -110,7 +109,7 @@ namespace QuanLyNhanSu
 
         public static void ThemPhatTuChamCong()
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
 
@@ -154,7 +153,7 @@ namespace QuanLyNhanSu
                 return 0; // Không có mã phạt thì mặc định không bị phạt
 
             decimal tienPhat = 0;
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = "SELECT SoTienPhat FROM Phat WHERE MaPhat = @MaPhat";
                 SqlCommand cmd = new SqlCommand(query, conn);
@@ -173,7 +172,7 @@ namespace QuanLyNhanSu
 
         public static string LayMaPhatTheoNhanVien(string maNhanVien, int thang, int nam)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"SELECT TOP 1 MaPhat FROM Phat
                          WHERE MaNhanVien = @MaNhanVien AND
@@ -194,7 +193,7 @@ namespace QuanLyNhanSu
         // ✅ Lấy tổng tiền phạt trong tháng cho một nhân viên
         public static decimal LayTongTienPhatTheoNhanVien(string maNhanVien, int thang, int nam)
         {
-            using (SqlConnection conn = new SqlConnection(connStr))
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"
         SELECT SUM(SoTienPhat) FROM Phat

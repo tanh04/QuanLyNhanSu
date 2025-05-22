@@ -7,8 +7,7 @@ namespace QuanLyNhanSu
 {
     public class ChucVuDAO
     {
-        private static string connectionString = @"Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-
+        private static string connectionString = Connection.connectionString;
         public List<ChucVuDTO> GetAllChucVu()
         {
             List<ChucVuDTO> result = new List<ChucVuDTO>();

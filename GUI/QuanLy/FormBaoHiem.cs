@@ -166,8 +166,6 @@ namespace QuanLyNhanSu
                 MessageBox.Show("Mã nhân viên không tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
-
             // Tự động xác định trạng thái
             string trangThai = dtNgayKetThuc.Value >= DateTime.Now ? "ConHan" : "HetHan";
 
@@ -319,6 +317,7 @@ namespace QuanLyNhanSu
             // radioConHan.Checked = true;
             dtNgayBatDau.Value = DateTime.Now;
             dtNgayKetThuc.Value = DateTime.Now;
+            txtMaNhanVien.Clear();
         }
     }
 }

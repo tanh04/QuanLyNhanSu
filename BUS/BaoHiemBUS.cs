@@ -8,10 +8,8 @@ namespace QuanLyNhanSu
     public class BaoHiemBus
     {
         private static BaoHiemDAO dao = new BaoHiemDAO();
+        private static string connectionString = Connection.connectionString;
 
-
-        private static string connectionString = "Data Source=LAPTOP-EI5CLIKE;Initial Catalog=QuanLyNhanSu;Integrated Security=True";
-       
         public DataTable GetAllBaoHiem()
         {
             DataTable dt = new DataTable();
