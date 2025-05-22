@@ -121,11 +121,8 @@ namespace QuanLyNhanSu
         {
             nhanVien = null;
         }
-
-
         private void btn_dashboard_Click(object sender, EventArgs e)
         {
-            if (!CoQuyen(btn_dashboard)) return; // Kiểm tra quyền truy cập chức năng
             if (dashboard == null)
             {
                 dashboard = new FormDashboard();
