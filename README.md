@@ -201,13 +201,6 @@ Sử dụng Data Annotations trong DTO:
 public string TenField { get; set; }
 ```
 
-## Liên hệ và Hỗ trợ
-
-- **Developer**: Team Development
-- **Email**: support@company.com
-- **Version**: 1.0.0
-- **Last Updated**: 2024
-
 ## License
 
 © 2024 Company Name. All rights reserved.
