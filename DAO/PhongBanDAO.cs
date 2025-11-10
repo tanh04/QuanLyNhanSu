@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
 {
     public class PhongBanDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public List<PhongBanDTO> GetAllPhongBan()
         {
             List<PhongBanDTO> result = new List<PhongBanDTO>();

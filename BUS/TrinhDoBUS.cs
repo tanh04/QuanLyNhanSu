@@ -8,7 +8,7 @@ namespace QuanLyNhanSu
     public class TrinhDoBus
     {
         private TrinhDoDAO dao = new TrinhDoDAO();
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public DataTable GetAllTrinhDo()
         {
             DataTable dt = new DataTable();

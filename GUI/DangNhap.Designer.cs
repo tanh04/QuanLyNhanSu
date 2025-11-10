@@ -85,7 +85,7 @@ namespace QuanLyNhanSu
             this.btnClose.Size = new System.Drawing.Size(75, 40);
             this.btnClose.TabIndex = 1;
             this.btnClose.UseVisualStyleBackColor = false;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            
             // 
             // label1
             // 
@@ -197,7 +197,7 @@ namespace QuanLyNhanSu
             this.materialDanhNhap.Size = new System.Drawing.Size(340, 42);
             this.materialDanhNhap.TabIndex = 6;
             this.materialDanhNhap.Text = "ĐĂNG NHẬP";
-            this.materialDanhNhap.Click += new System.EventHandler(this.materialDanhNhap_Click);
+            
             // 
             // materialChb_HienMatKhau
             // 

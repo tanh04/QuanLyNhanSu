@@ -8,7 +8,7 @@ namespace QuanLyNhanSu
     public class ChucVuBus
     {
         private ChucVuDAO dao = new ChucVuDAO();
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public DataTable GetAllChucVu()
         {
             DataTable dt = new DataTable();

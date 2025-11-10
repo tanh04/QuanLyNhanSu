@@ -71,7 +71,6 @@
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.picAnhNhanVien = new System.Windows.Forms.PictureBox();
-            this.btn_Import = new System.Windows.Forms.Button();
             this.lblTrang = new System.Windows.Forms.Label();
             this.btnLast = new System.Windows.Forms.Button();
             this.btnNext = new System.Windows.Forms.Button();
@@ -90,11 +89,11 @@
             this.DiaChi = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GioiTinh = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NgayVaoLam = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaPhongBan = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaChucVu = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaTrinhDo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaBaoHiem = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaHopDong = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TenPhongBan = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TenChucVu = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TenTrinhDo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TenBaoHiem = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TenHopDong = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.AnhNhanVien = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MaTaiKhoan = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox1.SuspendLayout();
@@ -541,7 +540,6 @@
             // splitContainer1.Panel2
             // 
             this.splitContainer1.Panel2.AutoScroll = true;
-            this.splitContainer1.Panel2.Controls.Add(this.btn_Import);
             this.splitContainer1.Panel2.Controls.Add(this.lblTrang);
             this.splitContainer1.Panel2.Controls.Add(this.btnLast);
             this.splitContainer1.Panel2.Controls.Add(this.btnNext);
@@ -578,23 +576,6 @@
             this.picAnhNhanVien.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picAnhNhanVien.TabIndex = 0;
             this.picAnhNhanVien.TabStop = false;
-            // 
-            // btn_Import
-            // 
-            this.btn_Import.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btn_Import.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(185)))), ((int)(((byte)(221)))));
-            this.btn_Import.FlatAppearance.BorderSize = 0;
-            this.btn_Import.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Import.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btn_Import.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btn_Import.Location = new System.Drawing.Point(1050, 9);
-            this.btn_Import.Name = "btn_Import";
-            this.btn_Import.Size = new System.Drawing.Size(131, 35);
-            this.btn_Import.TabIndex = 37;
-            this.btn_Import.Text = "Import excel";
-            this.btn_Import.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btn_Import.UseVisualStyleBackColor = false;
-            this.btn_Import.Click += new System.EventHandler(this.btn_Import_Click);
             // 
             // lblTrang
             // 
@@ -728,11 +709,11 @@
             this.DiaChi,
             this.GioiTinh,
             this.NgayVaoLam,
-            this.MaPhongBan,
-            this.MaChucVu,
-            this.MaTrinhDo,
-            this.MaBaoHiem,
-            this.MaHopDong,
+            this.TenPhongBan,
+            this.TenChucVu,
+            this.TenTrinhDo,
+            this.TenBaoHiem,
+            this.TenHopDong,
             this.AnhNhanVien,
             this.MaTaiKhoan});
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -824,45 +805,45 @@
             this.NgayVaoLam.ReadOnly = true;
             this.NgayVaoLam.Width = 99;
             // 
-            // MaPhongBan
+            // TenPhongBan
             // 
-            this.MaPhongBan.HeaderText = "Phòng ban";
-            this.MaPhongBan.MinimumWidth = 6;
-            this.MaPhongBan.Name = "MaPhongBan";
-            this.MaPhongBan.ReadOnly = true;
-            this.MaPhongBan.Width = 101;
+            this.TenPhongBan.HeaderText = "Phòng ban";
+            this.TenPhongBan.MinimumWidth = 6;
+            this.TenPhongBan.Name = "TenPhongBan";
+            this.TenPhongBan.ReadOnly = true;
+            this.TenPhongBan.Width = 101;
             // 
-            // MaChucVu
+            // TenChucVu
             // 
-            this.MaChucVu.HeaderText = "Chức vụ";
-            this.MaChucVu.MinimumWidth = 6;
-            this.MaChucVu.Name = "MaChucVu";
-            this.MaChucVu.ReadOnly = true;
-            this.MaChucVu.Width = 83;
+            this.TenChucVu.HeaderText = "Chức vụ";
+            this.TenChucVu.MinimumWidth = 6;
+            this.TenChucVu.Name = "TenChucVu";
+            this.TenChucVu.ReadOnly = true;
+            this.TenChucVu.Width = 83;
             // 
-            // MaTrinhDo
+            // TenTrinhDo
             // 
-            this.MaTrinhDo.HeaderText = "Trình độ";
-            this.MaTrinhDo.MinimumWidth = 6;
-            this.MaTrinhDo.Name = "MaTrinhDo";
-            this.MaTrinhDo.ReadOnly = true;
-            this.MaTrinhDo.Width = 86;
+            this.TenTrinhDo.HeaderText = "Trình độ";
+            this.TenTrinhDo.MinimumWidth = 6;
+            this.TenTrinhDo.Name = "TenTrinhDo";
+            this.TenTrinhDo.ReadOnly = true;
+            this.TenTrinhDo.Width = 86;
             // 
-            // MaBaoHiem
+            // TenBaoHiem
             // 
-            this.MaBaoHiem.HeaderText = "Bảo hiểm";
-            this.MaBaoHiem.MinimumWidth = 6;
-            this.MaBaoHiem.Name = "MaBaoHiem";
-            this.MaBaoHiem.ReadOnly = true;
-            this.MaBaoHiem.Width = 93;
+            this.TenBaoHiem.HeaderText = "Bảo hiểm";
+            this.TenBaoHiem.MinimumWidth = 6;
+            this.TenBaoHiem.Name = "TenBaoHiem";
+            this.TenBaoHiem.ReadOnly = true;
+            this.TenBaoHiem.Width = 93;
             // 
-            // MaHopDong
+            // TenHopDong
             // 
-            this.MaHopDong.HeaderText = "Loại hợp đồng";
-            this.MaHopDong.MinimumWidth = 6;
-            this.MaHopDong.Name = "MaHopDong";
-            this.MaHopDong.ReadOnly = true;
-            this.MaHopDong.Width = 124;
+            this.TenHopDong.HeaderText = "Loại hợp đồng";
+            this.TenHopDong.MinimumWidth = 6;
+            this.TenHopDong.Name = "TenHopDong";
+            this.TenHopDong.ReadOnly = true;
+            this.TenHopDong.Width = 124;
             // 
             // AnhNhanVien
             // 
@@ -965,14 +946,13 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn DiaChi;
         private System.Windows.Forms.DataGridViewTextBoxColumn GioiTinh;
         private System.Windows.Forms.DataGridViewTextBoxColumn NgayVaoLam;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MaPhongBan;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MaChucVu;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MaTrinhDo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MaBaoHiem;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MaHopDong;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TenPhongBan;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TenChucVu;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TenTrinhDo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TenBaoHiem;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TenHopDong;
         private System.Windows.Forms.DataGridViewTextBoxColumn AnhNhanVien;
         private System.Windows.Forms.DataGridViewTextBoxColumn MaTaiKhoan;
-        private System.Windows.Forms.Button btn_Import;
     }
 }
 

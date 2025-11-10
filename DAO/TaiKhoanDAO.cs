@@ -6,7 +6,7 @@ namespace QuanLyNhanSu
 {
     public class TaiKhoanDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         // Kiểm tra đăng nhập
         public TaiKhoanDTO KiemTraDangNhap(string tenTaiKhoan, string matKhau)
         {

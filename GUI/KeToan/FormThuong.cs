@@ -12,6 +12,7 @@ namespace QuanLyNhanSu
         private int totalRecords = 0;
         private int totalPages = 0;
         private ThuongBUS thuongBUS = new ThuongBUS();
+        private NhanVienBUS nhanVienBUS = new NhanVienBUS();
 
         public FormThuong()
         {
@@ -143,9 +144,9 @@ namespace QuanLyNhanSu
 
 
                 // ✅ Kiểm tra mã nhân viên có tồn tại hay không
-                if (!NhanVienBUS.KiemTraTonTaiMaNhanVien(maNhanVien))
+                if (!nhanVienBUS.IsMaNhanVienExists(txtMaNhanVien.Text.Trim()))
                 {
-                    MessageBox.Show("Mã nhân viên không tồn tại trong hệ thống!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Mã nhân viên không tồn tại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 

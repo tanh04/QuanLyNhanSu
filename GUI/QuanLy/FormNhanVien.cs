@@ -10,7 +10,7 @@ using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 using MaterialSkin.Controls;
 using System.IO;
-using OfficeOpenXml;
+//using OfficeOpenXml;
 using Excel = Microsoft.Office.Interop.Excel;
 namespace QuanLyNhanSu
 {
@@ -55,7 +55,7 @@ namespace QuanLyNhanSu
 
         private void LoadDataNhanVien()
         {
-
+            //Lấy toàn bộ dữ liệu từ database
             DataTable allData = nhanVienBUS.GetAllNhanVien(); // chỉ gọi 1 lần
             totalRecords = allData.Rows.Count;
             totalPages = (int)Math.Ceiling((double)totalRecords / pageSize);
@@ -83,11 +83,11 @@ namespace QuanLyNhanSu
                 dgvNV.Columns.Add("SoDienThoai", "Số Điện Thoại");
                 dgvNV.Columns.Add("Email", "Email");
                 dgvNV.Columns.Add("DiaChi", "Địa Chỉ");
-                dgvNV.Columns.Add("MaPhongBan", "Mã Phòng Ban");
-                dgvNV.Columns.Add("MaChucVu", "Mã Chức Vụ");
-                dgvNV.Columns.Add("MaTrinhDo", "Mã Trình Độ");
-                dgvNV.Columns.Add("MaBaoHiem", "Mã Bảo Hiểm");
-                dgvNV.Columns.Add("MaHopDong", "Mã Hợp Đồng");
+                dgvNV.Columns.Add("TenPhongBan", "Phòng Ban");             // TenPhongBan
+                dgvNV.Columns.Add("TenChucVu", "Chức Vụ");                 // TenChucVu
+                dgvNV.Columns.Add("TenTrinhDo", "Trình Độ");            // TenTrinhDo
+                dgvNV.Columns.Add("TenBaoHiem", "Bảo Hiểm");            // TenBaoHiem
+                dgvNV.Columns.Add("TenHopDong", "Hợp Đồng");            // TenHopDong
                 dgvNV.Columns.Add("AnhNhanVien", "Ảnh Nhân Viên");
                 dgvNV.Columns.Add("MaTaiKhoan", "Mã Tài Khoản");
             }
@@ -102,11 +102,11 @@ namespace QuanLyNhanSu
             dgvNV.Columns["SoDienThoai"].DataPropertyName = "SoDienThoai";
             dgvNV.Columns["Email"].DataPropertyName = "Email";
             dgvNV.Columns["DiaChi"].DataPropertyName = "DiaChi";
-            dgvNV.Columns["MaPhongBan"].DataPropertyName = "MaPhongBan";
-            dgvNV.Columns["MaChucVu"].DataPropertyName = "MaChucVu";
-            dgvNV.Columns["MaTrinhDo"].DataPropertyName = "MaTrinhDo";
-            dgvNV.Columns["MaBaoHiem"].DataPropertyName = "MaBaoHiem";
-            dgvNV.Columns["MaHopDong"].DataPropertyName = "MaHopDong";
+            dgvNV.Columns["TenPhongBan"].DataPropertyName = "TenPhongBan";
+            dgvNV.Columns["TenChucVu"].DataPropertyName = "TenChucVu";
+            dgvNV.Columns["TenTrinhDo"].DataPropertyName = "TenTrinhDo";
+            dgvNV.Columns["TenBaoHiem"].DataPropertyName = "TenBaoHiem";
+            dgvNV.Columns["TenHopDong"].DataPropertyName = "TenHopDong";
             dgvNV.Columns["AnhNhanVien"].DataPropertyName = "AnhNhanVien";
             dgvNV.Columns["MaTaiKhoan"].DataPropertyName = "MaTaiKhoan";
 
@@ -144,11 +144,19 @@ namespace QuanLyNhanSu
 
         private void btn_Them_Click(object sender, EventArgs e)
         {
+            //btn_Them.Enabled = false;
             if (!ValidateInput(out string error))
             {
                 MessageBox.Show("Vui lòng kiểm tra lại thông tin:\n" + error, "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            // Kiểm tra mã nhân viên có trùng trong CSDL không
+            if (NhanVienBUS.KiemTraTonTaiMaNhanVien(txtMaNhanVien.Text.Trim()))
+            {
+                MessageBox.Show("Mã nhân viên đã tồn tại! Vui lòng nhập mã khác.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
 
             NhanVienDTO nv = new NhanVienDTO()
             {
@@ -160,57 +168,60 @@ namespace QuanLyNhanSu
                 Email = txtEmail.Text,
                 DiaChi = txtDiaChi.Text,
                 NgayVaoLam = dtNgayVaoLam.Value,
-                MaHopDong = cbLoaiHopDong.SelectedValue.ToString(),
-                MaPhongBan = cbPhongBan.SelectedValue.ToString(),
-                MaChucVu = cbChucVu.SelectedValue.ToString(),
-                MaTrinhDo = cbTrinhDo.SelectedValue.ToString(),
-                MaBaoHiem = cbBaoHiem.SelectedValue.ToString(),
-                GioiTinh = (chkNam.Checked) ? "Nam" : "Nữ",
+                MaHopDong = cbLoaiHopDong.SelectedValue?.ToString(),
+                MaPhongBan = cbPhongBan.SelectedValue?.ToString(),
+                MaChucVu = cbChucVu.SelectedValue?.ToString(),
+                MaTrinhDo = cbTrinhDo.SelectedValue?.ToString(),
+                MaBaoHiem = cbBaoHiem.SelectedValue?.ToString(),
+                GioiTinh = chkNam.Checked ? "Nam" : "Nữ",
                 MaTaiKhoan = txtMaTaiKhoan.Text
             };
 
-            if (picAnhNhanVien.Image != null && !string.IsNullOrEmpty(txtMaNhanVien.Text))
+            // Xử lý ảnh
+            try
             {
-                try
+                if (picAnhNhanVien.Image != null && !string.IsNullOrEmpty(txtMaNhanVien.Text))
                 {
-                    string filePath = Path.Combine(Application.StartupPath, "Images", txtMaNhanVien.Text + ".jpg");
+                    string folderPath = Path.Combine(Application.StartupPath, "Images");
+                    if (!Directory.Exists(folderPath))
+                        Directory.CreateDirectory(folderPath);
 
-                    // Kiểm tra và tạo thư mục nếu chưa tồn tại
-                    string directoryPath = Path.Combine(Application.StartupPath, "Images");
-                    if (!Directory.Exists(directoryPath))
-                    {
-                        Directory.CreateDirectory(directoryPath);
-                    }
-
-                    // Lưu ảnh vào tệp
+                    string filePath = Path.Combine(folderPath, txtMaNhanVien.Text + ".jpg");
                     picAnhNhanVien.Image.Save(filePath);
                     nv.AnhNhanVien = ChuyenAnhThanhMangByte(filePath);
                 }
-                catch (Exception ex)
+                else
                 {
-                    MessageBox.Show("Error saving image: " + ex.Message);
+                    nv.AnhNhanVien = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Image is null or MaNhanVien is empty.");
+                MessageBox.Show("Lỗi xử lý ảnh: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                nv.AnhNhanVien = null;
             }
 
-
-            bool success = nhanVienBUS.AddNhanVien(nv);
-
-            if (success)
+            try
             {
-                LoadData();
-                MessageBox.Show("Thêm nhân viên thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                bool success = nhanVienBUS.AddNhanVien(nv);
+                if (success)
+                {
+                    LoadData();
+                    MessageBox.Show("Thêm nhân viên thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Thêm nhân viên thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Thêm nhân viên thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi khi thêm nhân viên:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void btn_Sua_Click(object sender, EventArgs e)
         {
+           // btn_Sua.Enabled = false;
             if (!ValidateInput(out string error))
             {
                 MessageBox.Show("Vui lòng kiểm tra lại thông tin:\n" + error, "Lỗi nhập liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -222,6 +233,12 @@ namespace QuanLyNhanSu
                 MessageBox.Show("Vui lòng chọn nhân viên cần cập nhật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            // Kiểm tra mã nhân viên có trùng trong CSDL không
+            if (NhanVienBUS.KiemTraTonTaiMaNhanVien(txtMaNhanVien.Text.Trim()))
+            {
+                MessageBox.Show("Mã nhân viên đã tồn tại! Vui lòng nhập mã khác.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             NhanVienDTO nv = new NhanVienDTO()
             {
@@ -229,10 +246,11 @@ namespace QuanLyNhanSu
                 HoTen = txtHoTen.Text,
                 CCCD = txtCCCD.Text,
                 NgaySinh = dtNgaySinh.Value,
-                GioiTinh = (chkNam.Checked) ? "Nam" : "Nữ",
+                GioiTinh = chkNam.Checked ? "Nam" : "Nữ",
                 SoDienThoai = txtSoDienThoai.Text,
                 Email = txtEmail.Text,
                 DiaChi = txtDiaChi.Text,
+                NgayVaoLam = dtNgayVaoLam.Value, // ✅ THÊM VÀO
                 MaPhongBan = cbPhongBan.SelectedValue?.ToString(),
                 MaChucVu = cbChucVu.SelectedValue?.ToString(),
                 MaTrinhDo = cbTrinhDo.SelectedValue?.ToString(),
@@ -240,44 +258,49 @@ namespace QuanLyNhanSu
                 MaTaiKhoan = txtMaTaiKhoan.Text
             };
 
-            if (picAnhNhanVien.Image != null && !string.IsNullOrEmpty(txtMaNhanVien.Text))
+            // Xử lý ảnh
+            try
             {
-                try
+                if (picAnhNhanVien.Image != null && !string.IsNullOrEmpty(txtMaNhanVien.Text))
                 {
-                    string filePath = Path.Combine(Application.StartupPath, "Images", txtMaNhanVien.Text + ".jpg");
+                    string folderPath = Path.Combine(Application.StartupPath, "Images");
+                    if (!Directory.Exists(folderPath))
+                        Directory.CreateDirectory(folderPath);
 
-                    // Đảm bảo thư mục Images tồn tại
-                    if (!Directory.Exists(Path.Combine(Application.StartupPath, "Images")))
-                    {
-                        Directory.CreateDirectory(Path.Combine(Application.StartupPath, "Images"));
-                    }
-
+                    string filePath = Path.Combine(folderPath, txtMaNhanVien.Text + ".jpg");
                     picAnhNhanVien.Image.Save(filePath);
                     nv.AnhNhanVien = ChuyenAnhThanhMangByte(filePath);
                 }
-                catch (Exception ex)
+                else
                 {
-                    Console.WriteLine("Error saving image: " + ex.Message);
+                    nv.AnhNhanVien = null;
                 }
             }
-            else
+            catch (Exception ex)
             {
-                Console.WriteLine("Image or MaNhanVien is null.");
+                MessageBox.Show("Lỗi xử lý ảnh: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                nv.AnhNhanVien = null;
             }
 
-
-            bool success = nhanVienBUS.UpdateNhanVien(nv);
-
-            if (success)
+            try
             {
-                MessageBox.Show("Cập nhật nhân viên thành công!");
-                LoadData();
+                bool success = nhanVienBUS.UpdateNhanVien(nv);
+                if (success)
+                {
+                    MessageBox.Show("Cập nhật nhân viên thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadData();
+                }
+                else
+                {
+                    MessageBox.Show("Không thể cập nhật nhân viên. Kiểm tra lại dữ liệu.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Không thể cập nhật nhân viên. Kiểm tra lại dữ liệu.");
+                MessageBox.Show("Lỗi khi cập nhật nhân viên:\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void dgvNV_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
@@ -291,10 +314,10 @@ namespace QuanLyNhanSu
                 txtSoDienThoai.Text = selectedRow.Cells["SoDienThoai"].Value.ToString();
                 txtEmail.Text = selectedRow.Cells["Email"].Value.ToString();
                 txtDiaChi.Text = selectedRow.Cells["DiaChi"].Value.ToString();
-                cbPhongBan.SelectedValue = selectedRow.Cells["MaPhongBan"].Value.ToString();
-                cbChucVu.SelectedValue = selectedRow.Cells["MaChucVu"].Value.ToString();
-                cbTrinhDo.SelectedValue = selectedRow.Cells["MaTrinhDo"].Value.ToString();
-                cbBaoHiem.SelectedValue = selectedRow.Cells["MaBaoHiem"].Value.ToString();
+                cbPhongBan.SelectedValue = selectedRow.Cells["TenPhongBan"].Value.ToString();
+                cbChucVu.SelectedValue = selectedRow.Cells["TenChucVu"].Value.ToString();
+                cbTrinhDo.SelectedValue = selectedRow.Cells["TenTrinhDo"].Value.ToString();
+                cbBaoHiem.SelectedValue = selectedRow.Cells["TenBaoHiem"].Value.ToString();
 
                 string gioiTinh = selectedRow.Cells["GioiTinh"].Value.ToString();
                 chkNam.Checked = gioiTinh == "Nam";
@@ -328,38 +351,44 @@ namespace QuanLyNhanSu
         {
             try
             {
-                // Kiểm tra xem có dòng nào được chọn trong DataGridView không
                 if (dgvNV.SelectedRows.Count > 0)
                 {
-                    // Lấy mã nhân viên từ dòng đã chọn
-                    string MaNhanVien = dgvNV.SelectedRows[0].Cells["MaNhanVien"].Value.ToString();
+                    string MaNhanVien = dgvNV.SelectedRows[0].Cells["MaNhanVien"].Value?.ToString();
 
-                    // Xác nhận với người dùng trước khi xóa
+                    if (string.IsNullOrEmpty(MaNhanVien))
+                    {
+                        MessageBox.Show("Không thể lấy mã nhân viên!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
                     DialogResult dialogResult = MessageBox.Show("Bạn có chắc chắn muốn xóa nhân viên này?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                     if (dialogResult == DialogResult.Yes)
                     {
-                        // Gọi phương thức xóa nhân viên từ BUS (hoặc DAO)
                         bool success = nhanVienBUS.DeleteNhanVien(MaNhanVien);
 
-                        // Kiểm tra kết quả xóa
                         if (success)
                         {
                             MessageBox.Show("Xóa nhân viên thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            LoadData();  // Tải lại dữ liệu sau khi xóa
+                            LoadData();
                         }
                         else
                         {
-                            MessageBox.Show("Xóa nhân viên thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show("Không thể xóa nhân viên. Có thể nhân viên này đang được sử dụng ở bảng khác (ví dụ: Hợp đồng, Bảo hiểm...).", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
                     }
+                }
+                else
+                {
+                    MessageBox.Show("Vui lòng chọn một nhân viên để xóa!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Có lỗi xảy ra: " + ex.Message);
+                MessageBox.Show("Có lỗi xảy ra: " + ex.Message, "Lỗi hệ thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void btn_TimKiem_Click(object sender, EventArgs e)
         {
             string keyword = materialtxtTimKiem.Text.Trim(); // Lấy từ khóa tìm kiếm
@@ -554,30 +583,31 @@ namespace QuanLyNhanSu
             application.Quit();
         }
 
-        private void ImportExcel(string path)
-        {
-           using (ExcelPackage excelPackage = new ExcelPackage(new FileInfo(path)))
-            {
-                ExcelWorksheet excelWorksheet = excelPackage.Workbook.Worksheets[0];
-                DataTable dataTable = new DataTable();
-                for (int i = excelWorksheet.Dimension.Start.Column; i <= excelWorksheet.Dimension.End.Column; i++)
-                {
-                    dataTable.Columns.Add(excelWorksheet.Cells[1, i].Value.ToString());
-                }
-                for (int i = excelWorksheet.Dimension.Start.Row + 1; i <= excelWorksheet.Dimension.End.Row; i++)
-                {
-                    List<string> listRows = new List<string>();
-                    for (int j = excelWorksheet.Dimension.Start.Column; j <= excelWorksheet.Dimension.End.Column; j++)
-                    {
-                        var cellValue = excelWorksheet.Cells[i, j].Value;
-                        listRows.Add(cellValue != null ? cellValue.ToString() : "");
-                    }
-                    dataTable.Rows.Add(listRows.ToArray());
-                }
+        //private void ImportExcel(string path)
+        //{
+           
+        //    using (ExcelPackage excelPackage = new ExcelPackage(new FileInfo(path)))
+        //    {
+        //        ExcelWorksheet excelWorksheet = excelPackage.Workbook.Worksheets[0];
+        //        DataTable dataTable = new DataTable();
+        //        for (int i = excelWorksheet.Dimension.Start.Column; i <= excelWorksheet.Dimension.End.Column; i++)
+        //        {
+        //            dataTable.Columns.Add(excelWorksheet.Cells[1, i].Value.ToString());
+        //        }
+        //        for (int i = excelWorksheet.Dimension.Start.Row + 1; i <= excelWorksheet.Dimension.End.Row; i++)
+        //        {
+        //            List<string> listRows = new List<string>();
+        //            for (int j = excelWorksheet.Dimension.Start.Column; j <= excelWorksheet.Dimension.End.Column; j++)
+        //            {
+        //                var cellValue = excelWorksheet.Cells[i, j].Value;
+        //                listRows.Add(cellValue != null ? cellValue.ToString() : "");
+        //            }
+        //            dataTable.Rows.Add(listRows.ToArray());
+        //        }
 
-                dgvNV.DataSource = dataTable;
-            }
-        }
+        //        dgvNV.DataSource = dataTable;
+        //    }
+        //}
         private void btn_Export_Click(object sender, EventArgs e)
         {
             SaveFileDialog saveFileDialog = new SaveFileDialog();
@@ -597,24 +627,24 @@ namespace QuanLyNhanSu
             }
         }
 
-        private void btn_Import_Click(object sender, EventArgs e)
-        {
-            OpenFileDialog openFileDialog = new OpenFileDialog();
-            openFileDialog.Filter = "Excel Files|*.xlsx";
-            openFileDialog.Title = "Import Excel";
-            if (openFileDialog.ShowDialog() == DialogResult.OK)
-            {
-                try
-                {
-                    ImportExcel(openFileDialog.FileName);
-                    MessageBox.Show("Nhập file thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Có lỗi xảy ra khi nhập file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+        //private void btn_Import_Click(object sender, EventArgs e)
+        //{
+        //    OpenFileDialog openFileDialog = new OpenFileDialog();
+        //    openFileDialog.Filter = "Excel Files|*.xlsx";
+        //    openFileDialog.Title = "Import Excel";
+        //    if (openFileDialog.ShowDialog() == DialogResult.OK)
+        //    {
+        //        try
+        //        {
+        //            ImportExcel(openFileDialog.FileName);
+        //            MessageBox.Show("Nhập file thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            MessageBox.Show("Có lỗi xảy ra khi nhập file: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //        }
 
-            }
-        }
+        //    }
+        //}
     }
 }

@@ -6,7 +6,7 @@ namespace QuanLyNhanSu
 {
     public class ChucNangDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public List<ChucNangDTO> LayDanhSachChucNang()
         {
             List<ChucNangDTO> danhSachChucNang = new List<ChucNangDTO>();

@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
 {
     public static class ThuongDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         // Lấy mã thưởng mới nhất trong DB (theo thứ tự giảm dần)
         public static string LayMaThuongMoiNhat()
         {

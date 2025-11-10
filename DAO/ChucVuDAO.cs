@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
 {
     public class ChucVuDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public List<ChucVuDTO> GetAllChucVu()
         {
             List<ChucVuDTO> result = new List<ChucVuDTO>();

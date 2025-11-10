@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
 {
     public class HopDongDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public List<HopDongDTO> GetAllHopDong()
         {
             List<HopDongDTO> result = new List<HopDongDTO>();

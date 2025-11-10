@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
 {
     public class TrinhDoDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public List<TrinhDoDTO> GetAllTrinhDo()
         {
             List<TrinhDoDTO> result = new List<TrinhDoDTO>();

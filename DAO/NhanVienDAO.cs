@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
 {
     public class NhanVienDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public DataTable GetAllNhanVien()
         {
             DataTable dt = new DataTable();
@@ -16,30 +16,32 @@ namespace QuanLyNhanSu
             {
                 conn.Open();
                 string query = @"
-        SELECT
-            NhanVien.MaNhanVien AS 'MaNhanVien',
-            NhanVien.HoTen AS 'HoTen',
-            NhanVien.CCCD AS 'CCCD',
-            NhanVien.NgayVaoLam AS 'NgayVaoLam',
-            NhanVien.MaHopDong AS 'MaHopDong',
-            NhanVien.AnhNhanVien AS 'AnhNhanVien',
-            NhanVien.NgaySinh AS 'NgaySinh',
-            NhanVien.GioiTinh AS 'GioiTinh',
-            NhanVien.SoDienThoai AS 'SoDienThoai',
-            NhanVien.Email AS 'Email',
-            NhanVien.DiaChi AS 'DiaChi',
-            NhanVien.MaPhongBan AS 'MaPhongBan',
-            PhongBan.TenPhongBan AS 'PhongBan',
-            NhanVien.MaChucVu AS 'MaChucVu',
-            ChucVu.TenChucVu AS 'ChucVu',
-            NhanVien.MaTrinhDo AS 'MaTrinhDo',
-            NhanVien.MaBaoHiem AS 'MaBaoHiem',
-            NhanVien.MaTaiKhoan AS 'MaTaiKhoan'
-        FROM
-            NhanVien
-        LEFT JOIN PhongBan ON NhanVien.MaPhongBan = PhongBan.MaPhongBan
-        LEFT JOIN ChucVu ON NhanVien.MaChucVu = ChucVu.MaChucVu
-        LEFT JOIN TaiKhoan ON NhanVien.MaTaiKhoan = TaiKhoan.MaTaiKhoan
+               SELECT
+                NhanVien.MaNhanVien AS 'MaNhanVien',
+                NhanVien.HoTen AS 'HoTen',
+                NhanVien.CCCD AS 'CCCD',
+                NhanVien.NgayVaoLam AS 'NgayVaoLam',
+                HopDong.TenHopDong AS 'TenHopDong',
+                NhanVien.AnhNhanVien AS 'AnhNhanVien',
+                NhanVien.NgaySinh AS 'NgaySinh',
+                NhanVien.GioiTinh AS 'GioiTinh',
+                NhanVien.SoDienThoai AS 'SoDienThoai',
+                NhanVien.Email AS 'Email',
+                NhanVien.DiaChi AS 'DiaChi',
+                PhongBan.TenPhongBan AS 'TenPhongBan',
+                ChucVu.TenChucVu AS 'TenChucVu',
+                TrinhDo.TenTrinhDo AS 'TenTrinhDo',
+                BaoHiem.TenBaoHiem AS 'TenBaoHiem',
+                NhanVien.MaTaiKhoan AS 'MaTaiKhoan'
+            FROM
+                NhanVien
+            LEFT JOIN PhongBan ON NhanVien.MaPhongBan = PhongBan.MaPhongBan
+            LEFT JOIN ChucVu ON NhanVien.MaChucVu = ChucVu.MaChucVu
+            LEFT JOIN TaiKhoan ON NhanVien.MaTaiKhoan = TaiKhoan.MaTaiKhoan
+            LEFT JOIN TrinhDo ON NhanVien.MaTrinhDo = TrinhDo.MaTrinhDo
+            LEFT JOIN HopDong ON NhanVien.MaHopDong = HopDong.MaHopDong
+            LEFT JOIN BaoHiem ON NhanVien.MaBaoHiem = BaoHiem.MaBaoHiem
+
         ";
 
                 SqlDataAdapter da = new SqlDataAdapter(query, conn);
@@ -56,12 +58,16 @@ namespace QuanLyNhanSu
                 try
                 {
                     sqlConnection.Open();
-                    string query = @"INSERT INTO NhanVien (MaNhanVien, HoTen, CCCD, NgaySinh, SoDienThoai, Email, DiaChi, 
-                                                        NgayVaoLam, MaHopDong, MaPhongBan, 
-                                                        MaChucVu, MaTrinhDo, MaBaoHiem, GioiTinh) 
-                                VALUES (@MaNhanVien, @HoTen, @CCCD, @NgaySinh, @SoDienThoai, @Email, @DiaChi, 
-                                        @NgayVaoLam, @MaHopDong, @MaPhongBan, 
-                                        @MaChucVu, @MaTrinhDo, @MaBaoHiem, @GioiTinh)";
+                    string query = @"INSERT INTO NhanVien (
+                        MaNhanVien, HoTen, CCCD, NgaySinh, SoDienThoai, Email, DiaChi,
+                        NgayVaoLam, MaHopDong, MaPhongBan,
+                        MaChucVu, MaTrinhDo, MaBaoHiem, GioiTinh, MaTaiKhoan, AnhNhanVien
+                    ) VALUES (
+                        @MaNhanVien, @HoTen, @CCCD, @NgaySinh, @SoDienThoai, @Email, @DiaChi,
+                        @NgayVaoLam, @MaHopDong, @MaPhongBan,
+                        @MaChucVu, @MaTrinhDo, @MaBaoHiem, @GioiTinh, @MaTaiKhoan, @AnhNhanVien
+                    )
+                    ";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
@@ -79,6 +85,9 @@ namespace QuanLyNhanSu
                         cmd.Parameters.AddWithValue("@MaTrinhDo", nv.MaTrinhDo);
                         cmd.Parameters.AddWithValue("@MaBaoHiem", nv.MaBaoHiem);
                         cmd.Parameters.AddWithValue("@GioiTinh", nv.GioiTinh);
+                        cmd.Parameters.AddWithValue("@MaTaiKhoan", nv.MaTaiKhoan ?? (object)DBNull.Value);
+                        cmd.Parameters.AddWithValue("@AnhNhanVien", nv.AnhNhanVien ?? (object)DBNull.Value);
+
 
                         int rowsAffected = cmd.ExecuteNonQuery();
                         return rowsAffected > 0;
@@ -100,8 +109,9 @@ namespace QuanLyNhanSu
                     sqlConnection.Open();
                     string query = "UPDATE NhanVien SET HoTen = @HoTen, CCCD = @CCCD, NgaySinh = @NgaySinh, " +
                                    "GioiTinh = @GioiTinh, SoDienThoai = @SoDienThoai, Email = @Email, DiaChi = @DiaChi, AnhNhanVien = @AnhNhanVien, " +
-                                   "MaPhongBan = @MaPhongBan, MaChucVu = @MaChucVu,  MaTaiKhoan = @MaTaiKhoan, MaTrinhDo = @MaTrinhDo, " +
-                                   "MaBaoHiem = @MaBaoHiem WHERE MaNhanVien = @MaNhanVien";
+                                   "MaPhongBan = @MaPhongBan, MaChucVu = @MaChucVu, MaTrinhDo = @MaTrinhDo, MaBaoHiem = @MaBaoHiem, " +
+                                   "MaTaiKhoan = @MaTaiKhoan " + // Giữ 1 dòng duy nhất
+                                   "WHERE MaNhanVien = @MaNhanVien";
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {
@@ -131,6 +141,7 @@ namespace QuanLyNhanSu
                 }
             }
         }
+
         public bool DeleteNhanVien(string MaNhanVien)
         {
             using (SqlConnection sqlConnection = new SqlConnection(connectionString))
@@ -139,6 +150,7 @@ namespace QuanLyNhanSu
                 {
                     sqlConnection.Open();
                     string query = "DELETE FROM NhanVien WHERE MaNhanVien = @MaNhanVien";
+
 
                     using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                     {

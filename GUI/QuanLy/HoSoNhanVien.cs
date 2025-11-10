@@ -29,7 +29,7 @@ namespace QuanLyNhanSu
 
             // Xóa các form con cũ trước khi nạp lại
             panelThongTinNV.Controls.Clear();
-            BangChamCong.Controls.Clear();
+            //BangChamCong.Controls.Clear();
 
             try
             {
@@ -46,7 +46,7 @@ namespace QuanLyNhanSu
                 frmChamCong.TopLevel = false;
                 frmChamCong.FormBorderStyle = FormBorderStyle.None;
                 frmChamCong.Dock = DockStyle.Fill;
-                BangChamCong.Controls.Add(frmChamCong);
+                //BangChamCong.Controls.Add(frmChamCong);
                 frmChamCong.Show();
             }
             catch (Exception ex)

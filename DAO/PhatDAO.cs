@@ -6,7 +6,7 @@ namespace QuanLyNhanSu
 {
     public static class PhatDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public static string TaoMaPhatMoi()
         {
             string maPhat = "MP001";

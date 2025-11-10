@@ -211,11 +211,11 @@
     <Compile Include="GUI\DangNhap.Designer.cs">
       <DependentUpon>DangNhap.cs</DependentUpon>
     </Compile>
-    <Compile Include="GUI\QuanLy\FromChucVu.cs">
+    <Compile Include="GUI\QuanLy\FormChucVu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="GUI\QuanLy\FromChucVu.Designer.cs">
-      <DependentUpon>FromChucVu.cs</DependentUpon>
+    <Compile Include="GUI\QuanLy\FormChucVu.Designer.cs">
+      <DependentUpon>FormChucVu.cs</DependentUpon>
     </Compile>
     <Compile Include="GUI\QuanLy\FormTrinhDo.cs">
       <SubType>Form</SubType>
@@ -278,8 +278,8 @@
       <DependentUpon>FormTinhLuong.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="GUI\QuanLy\FromChucVu.resx">
-      <DependentUpon>FromChucVu.cs</DependentUpon>
+    <EmbeddedResource Include="GUI\QuanLy\FormChucVu.resx">
+      <DependentUpon>FormChucVu.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\QuanLy\FormTrinhDo.resx">
       <DependentUpon>FormTrinhDo.cs</DependentUpon>

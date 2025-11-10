@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
 {
     public class ChamCongDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public static bool DaChamCong(string maNhanVien, DateTime ngay)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
@@ -29,7 +29,7 @@ namespace QuanLyNhanSu
 
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                string query = @"DELETE FROM ChamCong WHERE MaNhanVien = @maNhanVien AND Ngay = @ngay";
+                string query = @"SELECT FROM ChamCong WHERE MaNhanVien = @maNhanVien AND Ngay = @ngay";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
                 conn.Open();

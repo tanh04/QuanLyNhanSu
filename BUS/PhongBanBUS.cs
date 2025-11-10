@@ -8,7 +8,7 @@ namespace QuanLyNhanSu
     public class PhongBanBus
     {
         private PhongBanDAO dao = new PhongBanDAO();
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public DataTable GetAllPhongBan()
         {
             DataTable dt = new DataTable();

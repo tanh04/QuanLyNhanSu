@@ -285,7 +285,6 @@ namespace QuanLyNhanSu
 
             return string.IsNullOrEmpty(errorMessage);
         }
-
         private void btnFirst_Click(object sender, EventArgs e)
         {
             currentPage = 1;
@@ -315,7 +314,5 @@ namespace QuanLyNhanSu
             currentPage = totalPages;
             LoadDataHopDong();
         }
-
-
     }
 }

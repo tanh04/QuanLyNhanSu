@@ -8,7 +8,7 @@ namespace QuanLyNhanSu
     public class BaoHiemBus
     {
         private static BaoHiemDAO dao = new BaoHiemDAO();
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
 
         public DataTable GetAllBaoHiem()
         {

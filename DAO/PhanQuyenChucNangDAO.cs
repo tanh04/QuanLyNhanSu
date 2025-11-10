@@ -6,7 +6,7 @@ namespace QuanLyNhanSu
 {
     public class PhanQuyenChucNangDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         //Phân quyền chức năng
         public List<string> LayDanhSachQuyenTheoTaiKhoan(string maTaiKhoan)
         {

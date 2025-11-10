@@ -5,7 +5,7 @@ using QuanLyNhanSu;
 
 public class DataProvider
 {
-    private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
     private static DataProvider _instance;
     // Phương thức thực thi truy vấn trả về DataTable
     public static DataTable ExecuteQuery(string query, SqlParameter[] parameters = null)

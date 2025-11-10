@@ -8,7 +8,7 @@ namespace QuanLyNhanSu
     public class HopDongBus
     {
         private HopDongDAO dao = new HopDongDAO();
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
         public DataTable GetAllHopDong()
         {
             DataTable dt = new DataTable();

@@ -7,7 +7,7 @@ namespace QuanLyNhanSu
 {
     public class BaoHiemDAO
     {
-        private static string connectionString = Connection.connectionString;
+        private static string connectionString = Connection.ConnectionString;
 
         public List<BaoHiemDTO> GetAllBaoHiem()
         {
